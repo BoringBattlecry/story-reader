@@ -1,0 +1,217 @@
+{
+  "site_title": "BoringBattlecry's Story Reader",
+  "description": "A clean, organized reading index of stories followed and written by @BoringBattlecry on X.",
+  "series": [
+    {
+      "id": "boringbattlecry-x-articles",
+      "title": "BoringBattlecry's X Articles",
+      "author": "BoringBattlecry",
+      "author_handle": "@BoringBattlecry",
+      "author_url": "https://x.com/BoringBattlecry/articles",
+      "source_type": "x-articles",
+      "description": "Ron & Pansy (Ronsy) and Malfoidverse Harry Potter fanfiction published as X Articles by @BoringBattlecry.",
+      "chapters": [
+        {
+          "id": "2115502100440617297",
+          "title": "Missed Opportunity",
+          "url": "https://x.com/BoringBattlecry/status/2115502100440617297",
+          "created_at": "2026-10-28T17:52:59.000Z",
+          "published_date": "2026-10-28",
+          "caption": "",
+          "word_count": 4805,
+          "cover_url": "https://pbs.twimg.com/media/HVu9e0SX0AArdON.jpg"
+        },
+        {
+          "id": "2116213114936971646",
+          "title": "Properly",
+          "url": "https://x.com/BoringBattlecry/status/2116213114936971646",
+          "created_at": "2026-10-30T16:58:18.000Z",
+          "published_date": "2026-10-30",
+          "caption": "",
+          "word_count": 5144,
+          "cover_url": "https://pbs.twimg.com/media/HV5LK72X0AAI4jg.jpg"
+        },
+        {
+          "id": "2117473350230376565",
+          "title": "I will be home by six",
+          "url": "https://x.com/BoringBattlecry/status/2117473350230376565",
+          "created_at": "2026-11-03T04:26:02.000Z",
+          "published_date": "2026-11-02",
+          "caption": "Should be a boring mission",
+          "word_count": 7801,
+          "cover_url": "https://pbs.twimg.com/media/HWLGXLvXkAA5SdU.jpg"
+        },
+        {
+          "id": "2119147300907819163",
+          "title": "Yearning is a two way street",
+          "url": "https://x.com/BoringBattlecry/status/2119147300907819163",
+          "created_at": "2026-11-07T19:17:43.000Z",
+          "published_date": "2026-11-07",
+          "caption": "Dracaena does not remain unaffected when Harry takes a child into his hands competently (prior to their own first born).",
+          "word_count": 3195,
+          "cover_url": "https://pbs.twimg.com/media/HWi5BzFXoAAJ9Um.jpg"
+        },
+        {
+          "id": "2119857310864494647",
+          "title": "Part 1.5 of \"Properly\"",
+          "url": "https://x.com/BoringBattlecry/status/2119857310864494647",
+          "created_at": "2026-11-09T18:19:02.000Z",
+          "published_date": "2026-11-09",
+          "caption": "This happens after Harry asked Lucius Properly but before he actually proposes to Dracaena.",
+          "word_count": 6139,
+          "cover_url": "https://pbs.twimg.com/media/HWs-uF-WUAEIYdt.jpg"
+        },
+        {
+          "id": "2121908440469504186",
+          "title": "Unfinished Story -- Before you go",
+          "url": "https://x.com/BoringBattlecry/status/2121908440469504186",
+          "created_at": "2026-11-15T10:09:30.000Z",
+          "published_date": "2026-11-15",
+          "caption": "It's not always a happy ending.",
+          "word_count": 4476,
+          "cover_url": "https://pbs.twimg.com/media/HXKH0KeXgAAPupw.jpg"
+        },
+        {
+          "id": "2122675249569247718",
+          "title": "Stay a while, part 1",
+          "url": "https://x.com/BoringBattlecry/status/2122675249569247718",
+          "created_at": "2026-11-17T12:56:31.000Z",
+          "published_date": "2026-11-17",
+          "caption": "A Sequel to \"Unfinished Story\" set 10 years in the future. Two parts, best read back to back.",
+          "word_count": 5827,
+          "cover_url": "https://pbs.twimg.com/media/HXVBh3jWAAAZINZ.jpg"
+        },
+        {
+          "id": "2122675490070671545",
+          "title": "Stay a while, part 2",
+          "url": "https://x.com/BoringBattlecry/status/2122675490070671545",
+          "created_at": "2026-11-17T12:57:28.000Z",
+          "published_date": "2026-11-17",
+          "caption": "Stay A While part 2",
+          "word_count": 5022,
+          "cover_url": "https://pbs.twimg.com/media/HXVAsoCXwAA6nxh.jpg"
+        },
+        {
+          "id": "2123151509945045032",
+          "title": "The long way home",
+          "url": "https://x.com/BoringBattlecry/status/2123151509945045032",
+          "created_at": "2026-11-18T20:29:00.000Z",
+          "published_date": "2026-11-18",
+          "caption": "The second date.",
+          "word_count": 7106,
+          "cover_url": "https://pbs.twimg.com/media/HXby0luXYAAC66s.jpg"
+        },
+        {
+          "id": "2124385906031222895",
+          "title": "Settling in, part 1",
+          "url": "https://x.com/BoringBattlecry/status/2124385906031222895",
+          "created_at": "2026-11-22T06:14:03.000Z",
+          "published_date": "2026-11-22",
+          "caption": "Pansy enters the orbit of the extended family. Three parts.",
+          "word_count": 7125,
+          "cover_url": "https://pbs.twimg.com/media/HXtUpgZWQAAxzm2.jpg"
+        },
+        {
+          "id": "2124386015397707789",
+          "title": "Settling in, part 2",
+          "url": "https://x.com/BoringBattlecry/status/2124386015397707789",
+          "created_at": "2026-11-22T06:14:29.000Z",
+          "published_date": "2026-11-22",
+          "caption": "Part 2 of \"Settling in\"",
+          "word_count": 5791,
+          "cover_url": "https://pbs.twimg.com/media/HXtVQATXMAAOOIu.jpg"
+        },
+        {
+          "id": "2124386095810965624",
+          "title": "Settling in, part 3",
+          "url": "https://x.com/BoringBattlecry/status/2124386095810965624",
+          "created_at": "2026-11-22T06:14:49.000Z",
+          "published_date": "2026-11-22",
+          "caption": "Part 3 of Settling in.",
+          "word_count": 9252,
+          "cover_url": "https://pbs.twimg.com/media/HXtVeCAXIAA1Zgm.jpg"
+        },
+        {
+          "id": "2126576964949483944",
+          "title": "An Average Sunday -- Part 1: Breakfast and the Burrow",
+          "url": "https://x.com/BoringBattlecry/status/2126576964949483944",
+          "created_at": "2026-11-28T07:20:32.000Z",
+          "published_date": "2026-11-28",
+          "caption": "An average Sunday. First part of five.",
+          "word_count": null,
+          "cover_url": null
+        },
+        {
+          "id": "2126672315224097058",
+          "title": "An Average Sunday -- Part 2: The Great Conspiracy",
+          "url": "https://x.com/BoringBattlecry/status/2126672315224097058",
+          "created_at": "2026-11-28T13:39:26.000Z",
+          "published_date": "2026-11-28",
+          "caption": "Surprise! Part 2.",
+          "word_count": null,
+          "cover_url": null
+        },
+        {
+          "id": "2126772572503093704",
+          "title": "An Average Sunday - Part 3: Lily and Her Three Gentlemen",
+          "url": "https://x.com/BoringBattlecry/status/2126772572503093704",
+          "created_at": "2026-11-28T20:17:49.000Z",
+          "published_date": "2026-11-28",
+          "caption": "Part 3 of \"An Average Sunday\"",
+          "word_count": null,
+          "cover_url": null
+        },
+        {
+          "id": "2126963559171035466",
+          "title": "An Average Sunday - Part 4: Seven Gowns and a Few Secrets",
+          "url": "https://x.com/BoringBattlecry/status/2126963559171035466",
+          "created_at": "2026-11-29T08:56:44.000Z",
+          "published_date": "2026-11-29",
+          "caption": "Part 4.",
+          "word_count": null,
+          "cover_url": null
+        },
+        {
+          "id": "2127069085049467032",
+          "title": "An Average Sunday - Part V: Recalculating",
+          "url": "https://x.com/BoringBattlecry/status/2127069085049467032",
+          "created_at": "2026-11-29T15:56:03.000Z",
+          "published_date": "2026-11-29",
+          "caption": "Part 5 - Recalculating...",
+          "word_count": null,
+          "cover_url": null
+        },
+        {
+          "id": "2127333144386802099",
+          "title": "An Average Sunday - Part VI: Home at last",
+          "url": "https://x.com/BoringBattlecry/status/2127333144386802099",
+          "created_at": "2026-11-30T09:25:20.000Z",
+          "published_date": "2026-11-30",
+          "caption": "Last chapter of \"Average Sunday\"",
+          "word_count": null,
+          "cover_url": null
+        },
+        {
+          "id": "2127341490556780637",
+          "title": "An Ordinary Sunday - Epilogue",
+          "url": "https://x.com/BoringBattlecry/status/2127341490556780637",
+          "created_at": "2026-11-30T09:58:30.000Z",
+          "published_date": "2026-11-30",
+          "caption": "Hermione & Theodore",
+          "word_count": null,
+          "cover_url": null
+        },
+        {
+          "id": "2128321373676154992",
+          "title": "In Merlin's Name",
+          "url": "https://x.com/BoringBattlecry/status/2128321373676154992",
+          "created_at": "2026-12-03T02:52:12.000Z",
+          "published_date": "2026-12-02",
+          "caption": "First Monday with Pansy.",
+          "word_count": null,
+          "cover_url": null
+        }
+      ]
+    }
+  ]
+}
