@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BoringBattlecry's Story Reader</title>
+  <meta name="description" content="A clean, organized reading index of stories followed and written by @BoringBattlecry on X.">
+  <meta name="theme-color" content="#f4efe6">
+  <meta property="og:title" content="BoringBattlecry's Story Reader">
+  <meta property="og:description" content="A clean, organized reading index of stories followed and written by @BoringBattlecry on X.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238f2f2a'/%3E%3Cpath fill='%23f4efe6' d='M8 7h9.2A2.8 2.8 0 0 1 20 9.8V25H11.2A3.2 3.2 0 0 0 8 28.2V7z'/%3E%3Cpath fill='%23f4efe6' d='M20 25h4V9.8A2.8 2.8 0 0 0 21.2 7H20v18z' opacity='.55'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var theme = "light";
+      try {
+        var stored = localStorage.getItem("story-reader.theme");
+        if (stored === "light" || stored === "dark") theme = stored;
+        else if (window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+      } catch (e) {}
+      var root = document.documentElement;
+      root.setAttribute("data-theme", theme);
+      root.style.colorScheme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#141210" : "#f4efe6");
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-home" data-page="home" data-catalog="data/series.json">
+  <a class="skip" href="#stories">Skip to stories</a>
+
+  <header class="masthead">
+    <div class="wrap">
+      <div class="brand-row">
+        <p class="eyebrow">Reading index</p>
+        <button type="button" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M14.5 2.4a9.2 9.2 0 1 0 7.1 14.6A8.1 8.1 0 0 1 14.5 2.4z"/>
+          </svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="currentColor"/>
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M19.2 4.8l-1.6 1.6M6.4 17.6l-1.6 1.6"/>
+            </g>
+          </svg>
+          <span id="theme-label">Dark theme</span>
+        </button>
+      </div>
+      <h1 id="site-title">BoringBattlecry's Story Reader</h1>
+      <p id="site-description" class="lede">A clean, organized reading index of stories followed and written by @BoringBattlecry on X.</p>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+    </div>
+  </header>
+
+  <p id="status" class="wrap status" role="status">Loading the catalog…</p>
+  <noscript>
+    <p class="wrap status">This reading index needs JavaScript to load the catalog from data/series.json.</p>
+    <style>#status { display: none; }</style>
+  </noscript>
+
+  <main id="app" class="wrap stories" hidden>
+    <div class="section-head">
+      <h2 id="stories">Stories</h2>
+      <p id="story-count" class="story-count"></p>
+    </div>
+    <div id="story-list"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Stories stay on X. This page is a reading index, and your place in each story stays in this browser.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
