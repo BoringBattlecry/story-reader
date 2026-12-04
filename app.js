@@ -93,14 +93,77 @@
     return typeof value === "number" && Number.isFinite(value) && value > 0 ? value : null;
   }
 
+  function totalWords(series) {
+    var total = 0;
+    var any = false;
+    (series.ordered || []).forEach(function (chapter) {
+      var words = positiveCount(chapter.word_count);
+      if (words == null) return;
+      total += words;
+      any = true;
+    });
+    return any ? total : null;
+  }
+
+  // Large Wattpad totals (hundreds of thousands of words) stay short on the index.
+  // The exact grouped count is exposed as the element's title.
+  function formatWordTotal(count) {
+    if (count >= 1000000) return compactUnit(count / 1000000) + "M words";
+    if (count >= 10000) return compactUnit(count / 1000) + "k words";
+    return count.toLocaleString("en-US") + (count === 1 ? " word" : " words");
+  }
+
+  function compactUnit(value) {
+    var rounded = Math.round(value * 10) / 10;
+    return String(rounded);
+  }
+
+  function exactWordLabel(count) {
+    return count.toLocaleString("en-US") + (count === 1 ? " word" : " words");
+  }
+
   function readingMinutes(words) {
     return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
   }
 
-  function sourceLabel(type) {
-    if (type === "x-articles") return "X Articles";
-    if (!type) return "Series";
-    return String(type).replace(/-/g, " ");
+  function isWattpad(series) {
+    return Boolean(series) && (series.source_type === "wattpad" || series.platform === "wattpad");
+  }
+
+  function platformKey(series) {
+    return isWattpad(series) ? "wattpad" : "x";
+  }
+
+  function platformName(series) {
+    return isWattpad(series) ? "Wattpad" : "X";
+  }
+
+  function platformBadge(key) {
+    var name = key === "wattpad" ? "Wattpad" : "X";
+    return el("span", { className: "platform-badge platform-" + key, text: name });
+  }
+
+  function sharedPlatform(items) {
+    if (!items.length) return "";
+    var key = platformKey(items[0]);
+    for (var i = 1; i < items.length; i += 1) {
+      if (platformKey(items[i]) !== key) return "";
+    }
+    return key;
+  }
+
+  function seriesBadgeNodes(series) {
+    var nodes = [];
+    if (typeof series.completed === "boolean") {
+      nodes.push(el("span", {
+        className: "badge " + (series.completed ? "badge-completed" : "badge-ongoing"),
+        text: series.completed ? "Completed" : "Ongoing"
+      }));
+    }
+    if (series.mature === true) {
+      nodes.push(el("span", { className: "badge badge-mature", text: "Mature" }));
+    }
+    return nodes;
   }
 
   function prefersReducedMotion() {
@@ -124,11 +187,14 @@
     return "series/" + encodeURIComponent(id) + "/";
   }
 
-  // Chapter numbers follow publication order and stay put when the list is re-sorted.
+  // Chapter numbers follow reading order and stay put when the list is re-sorted.
   // A Different Kind of Bravery is already in part order. Part 2 is dated a day
   // before Part 1, so that series must keep the catalog sequence.
-  function preservesCatalogOrder(seriesId) {
-    return seriesId === "mattredegar-a-different-kind-of-bravery";
+  // Wattpad parts are the story order. Their dates are not, so never sort them by date.
+  function preservesCatalogOrder(series) {
+    if (!series) return false;
+    if (series.id === "mattredegar-a-different-kind-of-bravery") return true;
+    return isWattpad(series);
   }
 
   function withNumbers(chapters, preserveOrder) {
@@ -263,6 +329,7 @@
   }
 
   function coverUrl(series) {
+    if (isHttp(series.story_cover_url)) return series.story_cover_url;
     var found = "";
     (series.ordered || []).some(function (chapter) {
       if (isHttp(chapter.cover_url)) {
@@ -274,56 +341,95 @@
     return found;
   }
 
-  function storyCard(series) {
+  function thumbFallback(series) {
+    var title = (series.title || "").trim();
+    return el("span", { className: "thumb-fallback", text: title ? title.charAt(0).toUpperCase() : "?" });
+  }
+
+  function thumbFrame(series) {
+    var frame = el("span", { className: "thumb-frame", attrs: { "aria-hidden": "true" } });
+    var cover = coverUrl(series);
+    if (!cover) {
+      frame.append(thumbFallback(series));
+      return frame;
+    }
+    var image = el("img", {
+      className: "thumb",
+      attrs: {
+        src: cover,
+        alt: "",
+        loading: "lazy",
+        decoding: "async",
+        referrerpolicy: "no-referrer"
+      }
+    });
+    image.addEventListener("error", function () {
+      frame.replaceChildren(thumbFallback(series));
+    });
+    frame.append(image);
+    return frame;
+  }
+
+  function addRowMeta(meta, node) {
+    if (meta.childNodes.length) {
+      meta.append(el("span", { className: "sep", text: "·", attrs: { "aria-hidden": "true" } }));
+    }
+    meta.append(node);
+  }
+
+  function seriesRow(series, rowPlatform) {
     var progress = progressOf(series);
     var percent = progress.total ? Math.round((progress.read / progress.total) * 100) : 0;
     var title = series.title || "Untitled story";
-    var cover = coverUrl(series);
-    var image = null;
-    if (cover) {
-      image = el("img", {
-        className: "cover",
-        attrs: { src: cover, alt: "", loading: "lazy", decoding: "async" }
-      });
-      image.addEventListener("error", function () {
-        if (image.parentNode) image.parentNode.remove();
-      });
+    var words = totalWords(series);
+    var href = seriesHref(series.id);
+    var label = title + ", " + chapterCountText(progress.total);
+    if (words != null) label += ", " + exactWordLabel(words);
+    seriesBadgeNodes(series).forEach(function (badge) {
+      label += ", " + badge.textContent;
+    });
+    label += ", " + progressText(progress);
+
+    var meta = el("span", { className: "series-row-meta" });
+    if (rowPlatform) addRowMeta(meta, platformBadge(rowPlatform));
+    addRowMeta(meta, el("span", { text: chapterCountText(progress.total) }));
+    if (words != null) {
+      addRowMeta(meta, el("span", {
+        text: formatWordTotal(words),
+        attrs: { title: exactWordLabel(words) }
+      }));
     }
+    seriesBadgeNodes(series).forEach(function (badge) {
+      addRowMeta(meta, badge);
+    });
+    addRowMeta(meta, el("span", { className: "row-progress", text: progressText(progress) }));
+
     return el("article", {
-      className: "story-card",
+      className: "series-row",
       children: [
-        cover ? el("div", { className: "cover-frame", attrs: { "aria-hidden": "true" }, children: [image] }) : null,
-        el("div", {
-          className: "story-card-body",
+        el("a", {
+          className: "series-open",
+          attrs: { href: href, "aria-label": label },
           children: [
-            el("p", { className: "series-kicker", text: sourceLabel(series.source_type) }),
-            el("h3", {
-              className: "story-title",
+            thumbFrame(series),
+            el("span", {
+              className: "series-row-copy",
               children: [
-                el("a", {
-                  text: title,
-                  attrs: {
-                    href: seriesHref(series.id),
-                    "aria-label": title + ", " + chapterCountText(progress.total)
-                  }
+                el("span", { className: "series-row-title", text: title, attrs: { title: title } }),
+                meta,
+                el("span", {
+                  className: "mini-track",
+                  attrs: { "aria-hidden": "true" },
+                  children: [el("span", { className: "mini-bar", attrs: { style: "width: " + percent + "%" } })]
                 })
               ]
-            }),
-            el("p", { className: "byline", text: series.author_handle || series.author || "" }),
-            series.description ? el("p", { className: "summary", text: series.description }) : null,
-            el("p", {
-              className: "stats",
-              children: [
-                el("span", { text: chapterCountText(progress.total) }),
-                el("span", { className: "stats-progress", text: progressText(progress) })
-              ]
-            }),
-            el("span", {
-              className: "mini-track",
-              attrs: { "aria-hidden": "true" },
-              children: [el("span", { className: "mini-bar", attrs: { style: "width: " + percent + "%" } })]
             })
           ]
+        }),
+        el("a", {
+          className: "row-continue",
+          text: "Continue",
+          attrs: { href: href + "#continue", "aria-label": "Continue " + title }
         })
       ]
     });
@@ -332,31 +438,31 @@
   function renderHome() {
     var list = $("story-list");
     var groups = groupSeries(catalog.series);
-    var grouped = catalog.series.length > 1;
     list.replaceChildren();
-    if (!grouped) {
-      var grid = el("div", { className: "story-grid" });
-      catalog.series.forEach(function (series) {
-        grid.append(storyCard(series));
+    groups.forEach(function (group) {
+      var platform = sharedPlatform(group.items);
+      var rows = el("div", {
+        className: "author-series" + (group.items.length > 1 ? " is-multi" : "")
       });
-      list.append(grid);
-    } else {
-      groups.forEach(function (group) {
-        var cards = el("div", { className: "story-grid" });
-        group.items.forEach(function (series) {
-          cards.append(storyCard(series));
-        });
-        list.append(el("section", {
-          className: "author-group",
-          attrs: { "aria-label": group.author },
-          children: [
-            el("h3", { className: "author-name", text: group.author }),
-            group.handle ? el("p", { className: "author-handle", text: group.handle }) : null,
-            cards
-          ]
-        }));
+      group.items.forEach(function (series) {
+        rows.append(seriesRow(series, platform ? "" : platformKey(series)));
       });
-    }
+      list.append(el("section", {
+        className: "author-block",
+        attrs: { "aria-label": group.author },
+        children: [
+          el("div", {
+            className: "author-head",
+            children: [
+              el("h3", { className: "author-name", text: group.author }),
+              platform ? platformBadge(platform) : null,
+              group.handle ? el("p", { className: "author-handle", text: group.handle }) : null
+            ]
+          }),
+          rows
+        ]
+      }));
+    });
     var count = catalog.series.length;
     $("story-count").textContent = count === 1 ? "1 story" : count + " stories";
     $("site-title").textContent = catalog.site_title || "Story Reader";
@@ -375,6 +481,7 @@
     var percent = progress.total ? Math.round((progress.read / progress.total) * 100) : 0;
     $("series-kicker").textContent = active.author_handle || active.author || "";
     $("series-title").textContent = active.title || "Untitled story";
+    renderSeriesBadges();
     $("series-description").textContent = active.description || "";
     $("progress-label").textContent = progressText(progress);
     var track = $("progress-track");
@@ -389,7 +496,7 @@
       authorLink.href = active.author_url;
       authorLink.setAttribute("target", "_blank");
       authorLink.setAttribute("rel", "noopener noreferrer");
-      authorLink.textContent = (active.author_handle || active.author || "Author") + " on X";
+      authorLink.textContent = (active.author_handle || active.author || "Author") + " on " + platformName(active);
     } else {
       authorLink.hidden = true;
       authorLink.removeAttribute("href");
@@ -470,7 +577,7 @@
     var link = isHttp(chapter.url)
       ? el("a", {
           className: "read-link",
-          text: "Read on X",
+          text: "Read on " + platformName(active),
           attrs: { href: chapter.url, target: "_blank", rel: "noopener noreferrer" }
         })
       : el("span", { className: "read-link", text: "Link unavailable" });
@@ -629,7 +736,7 @@
       var chapters = Array.isArray(series.chapters) ? series.chapters.filter(function (chapter) {
         return chapter && typeof chapter === "object";
       }) : [];
-      series.ordered = withNumbers(chapters, preservesCatalogOrder(series.id));
+      series.ordered = withNumbers(chapters, preservesCatalogOrder(series));
     });
   }
 
@@ -649,6 +756,24 @@
     bindSeries();
     renderReader();
     showPage();
+    if (location.hash === "#continue") {
+      var next = active.ordered.find(function (chapter) {
+        return !isRead(active.id, chapter.id);
+      });
+      if (next) showChapter(next);
+    }
+  }
+
+  function renderSeriesBadges() {
+    var existing = $("series-badges");
+    if (existing) existing.remove();
+    var items = seriesBadgeNodes(active);
+    if (!items.length) return;
+    $("series-title").insertAdjacentElement("afterend", el("div", {
+      className: "series-badges",
+      attrs: { id: "series-badges" },
+      children: items
+    }));
   }
 
   function refresh() {
