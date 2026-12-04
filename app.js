@@ -125,24 +125,31 @@
   }
 
   // Chapter numbers follow publication order and stay put when the list is re-sorted.
-  function withNumbers(chapters) {
-    return chapters
-      .map(function (chapter, index) {
-        return { chapter: chapter, index: index };
-      })
-      .sort(function (a, b) {
+  // A Different Kind of Bravery is already in part order. Part 2 is dated a day
+  // before Part 1, so that series must keep the catalog sequence.
+  function preservesCatalogOrder(seriesId) {
+    return seriesId === "mattredegar-a-different-kind-of-bravery";
+  }
+
+  function withNumbers(chapters, preserveOrder) {
+    var entries = chapters.map(function (chapter, index) {
+      return { chapter: chapter, index: index };
+    });
+    if (!preserveOrder) {
+      entries.sort(function (a, b) {
         var byDate = String(a.chapter.published_date || "").localeCompare(String(b.chapter.published_date || ""));
         if (byDate) return byDate;
         var byCreated = String(a.chapter.created_at || "").localeCompare(String(b.chapter.created_at || ""));
         if (byCreated) return byCreated;
         return a.index - b.index;
-      })
-      .map(function (entry, index) {
-        var chapter = Object.assign({}, entry.chapter);
-        chapter.id = chapter.id == null || chapter.id === "" ? "chapter-" + (index + 1) : String(chapter.id);
-        chapter.number = index + 1;
-        return chapter;
       });
+    }
+    return entries.map(function (entry, index) {
+      var chapter = Object.assign({}, entry.chapter);
+      chapter.id = chapter.id == null || chapter.id === "" ? "chapter-" + (index + 1) : String(chapter.id);
+      chapter.number = index + 1;
+      return chapter;
+    });
   }
 
   function progressOf(series) {
@@ -622,7 +629,7 @@
       var chapters = Array.isArray(series.chapters) ? series.chapters.filter(function (chapter) {
         return chapter && typeof chapter === "object";
       }) : [];
-      series.ordered = withNumbers(chapters);
+      series.ordered = withNumbers(chapters, preservesCatalogOrder(series.id));
     });
   }
 
