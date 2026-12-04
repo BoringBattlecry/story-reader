@@ -1,6 +1,6 @@
 {
   "site_title": "BoringBattlecry's Story Reader",
-  "description": "A clean, organized reading index of stories followed and written by @BoringBattlecry on X and Wattpad.",
+  "description": "A clean, organized reading index of stories followed and written by BB and friends.",
   "series": [
     {
       "id": "boringbattlecry-x-articles",
@@ -4802,6 +4802,421 @@
           "caption": "",
           "word_count": 7667,
           "cover_url": "https://img.wattpad.com/story_parts/1667444769/images/18e2dcd5cec7a4dc558357079759.png"
+        }
+      ]
+    },
+    {
+      "id": "wattpad-lazandlaffi-draconia-malfoy-the-snake-and-the-lion",
+      "title": "Draconia Malfoy - The Snake and the Lion",
+      "author": "LeaningLazarus",
+      "author_handle": "LazAndLaffi",
+      "author_url": "https://www.wattpad.com/user/LazAndLaffi",
+      "source_type": "wattpad",
+      "platform": "wattpad",
+      "wattpad_story_id": "417353659",
+      "story_url": "https://www.wattpad.com/story/417353659-draconia-malfoy-the-snake-and-the-lion",
+      "story_cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg",
+      "completed": false,
+      "mature": false,
+      "tags": [
+        "drama",
+        "genderbend",
+        "harrypotter",
+        "hpfanfic",
+        "malfoid",
+        "romance"
+      ],
+      "description": "A Malfoid (Harry Potter/Draconia Malfoy) fanfiction in which Draconia, heir to the Malfoy family, begins to question her upbringing after meeting Harry Potter, told across multiple Hogwarts-year books.",
+      "chapters": [
+        {
+          "id": "1663236992",
+          "title": "Prologue: Life of an Heiress",
+          "url": "https://www.wattpad.com/1663236992-draconia-malfoy-the-snake-and-the-lion-prologue",
+          "created_at": "2026-10-11T20:36:06.000Z",
+          "published_date": "2026-10-11",
+          "caption": "",
+          "word_count": 2625,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1663496492",
+          "title": "Book 1 - Draconia Malfoy and the Lion - Chapter 1 - A Sunny Meeting",
+          "url": "https://www.wattpad.com/1663496492-draconia-malfoy-the-snake-and-the-lion-book-1",
+          "created_at": "2026-10-12T22:31:40.000Z",
+          "published_date": "2026-10-12",
+          "caption": "",
+          "word_count": 2273,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1663671180",
+          "title": "Book 1 - Chapter 2 - Rejection and a Frog",
+          "url": "https://www.wattpad.com/1663671180-draconia-malfoy-the-snake-and-the-lion-book-1",
+          "created_at": "2026-10-13T17:28:54.000Z",
+          "published_date": "2026-10-13",
+          "caption": "",
+          "word_count": 1356,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1663918721",
+          "title": "Book 1 - Chapter 3 - The Right Sort",
+          "url": "https://www.wattpad.com/1663918721-draconia-malfoy-the-snake-and-the-lion-book-1",
+          "created_at": "2026-10-14T18:29:20.000Z",
+          "published_date": "2026-10-14",
+          "caption": "",
+          "word_count": 2554,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1663958365",
+          "title": "Book 1 - Chapter 4 - Of Glass and Broom",
+          "url": "https://www.wattpad.com/1663958365-draconia-malfoy-the-snake-and-the-lion-book-1",
+          "created_at": "2026-10-15T12:05:15.000Z",
+          "published_date": "2026-10-15",
+          "caption": "",
+          "word_count": 5968,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1664116845",
+          "title": "Book 1 - Chapter 5 - Duel",
+          "url": "https://www.wattpad.com/1664116845-draconia-malfoy-the-snake-and-the-lion-book-1",
+          "created_at": "2026-10-15T18:02:12.000Z",
+          "published_date": "2026-10-15",
+          "caption": "",
+          "word_count": 2530,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1664191144",
+          "title": "Book 1 - Chapter 6 - Snakebites & Trolls",
+          "url": "https://www.wattpad.com/1664191144-draconia-malfoy-the-snake-and-the-lion-book-1",
+          "created_at": "2026-10-16T16:57:24.000Z",
+          "published_date": "2026-10-16",
+          "caption": "",
+          "word_count": 5159,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1664566691",
+          "title": "Book 1 - Chapter 7 - A Cursed Match",
+          "url": "https://www.wattpad.com/1664566691-draconia-malfoy-the-snake-and-the-lion-book-1",
+          "created_at": "2026-10-17T19:18:23.000Z",
+          "published_date": "2026-10-17",
+          "caption": "",
+          "word_count": 2486,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1664817104",
+          "title": "Book 1 - Chapter 8 - Holiday",
+          "url": "https://www.wattpad.com/1664817104-draconia-malfoy-the-snake-and-the-lion-book-1",
+          "created_at": "2026-10-18T18:39:39.000Z",
+          "published_date": "2026-10-18",
+          "caption": "",
+          "word_count": 2777,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1665117235",
+          "title": "Book 1 - Chapter 9 - The Princess and the Dragon",
+          "url": "https://www.wattpad.com/1665117235-draconia-malfoy-the-snake-and-the-lion-book-1",
+          "created_at": "2026-10-19T21:11:27.000Z",
+          "published_date": "2026-10-19",
+          "caption": "",
+          "word_count": 5409,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1665365627",
+          "title": "Book 1 - Chapter 10 - The Princess' Knight",
+          "url": "https://www.wattpad.com/1665365627-draconia-malfoy-the-snake-and-the-lion-book-1",
+          "created_at": "2026-10-20T20:56:29.000Z",
+          "published_date": "2026-10-20",
+          "caption": "",
+          "word_count": 6652,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1665830993",
+          "title": "Book 1 - Chapter 11 - The Missing Seeker",
+          "url": "https://www.wattpad.com/1665830993-draconia-malfoy-the-snake-and-the-lion-book-1",
+          "created_at": "2026-10-23T16:53:07.000Z",
+          "published_date": "2026-10-23",
+          "caption": "",
+          "word_count": 5033,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1666839463",
+          "title": "Book 2 - Draconia and the Year of the Serpent - Chapter 1 - Birthday",
+          "url": "https://www.wattpad.com/1666839463-draconia-malfoy-the-snake-and-the-lion-book-2",
+          "created_at": "2026-10-26T20:45:08.000Z",
+          "published_date": "2026-10-26",
+          "caption": "",
+          "word_count": 4897,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1667088901",
+          "title": "Book 2 - Chapter 2 - Books and Witches",
+          "url": "https://www.wattpad.com/1667088901-draconia-malfoy-the-snake-and-the-lion-book-2",
+          "created_at": "2026-10-27T20:21:11.000Z",
+          "published_date": "2026-10-27",
+          "caption": "",
+          "word_count": 3816,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1667351748",
+          "title": "Book 2 - Chapter 3 - The Quidditch Quagmire",
+          "url": "https://www.wattpad.com/1667351748-draconia-malfoy-the-snake-and-the-lion-book-2",
+          "created_at": "2026-10-29T12:10:29.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 3212,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1667602475",
+          "title": "Book 2 - Chapter 4 - Frozen",
+          "url": "https://www.wattpad.com/1667602475-draconia-malfoy-the-snake-and-the-lion-book-2",
+          "created_at": "2026-10-30T15:57:26.000Z",
+          "published_date": "2026-10-30",
+          "caption": "",
+          "word_count": 5488,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1667894634",
+          "title": "Book 2 - Chapter 5 - A Bludger's Chance",
+          "url": "https://www.wattpad.com/1667894634-draconia-malfoy-the-snake-and-the-lion-book-2",
+          "created_at": "2026-10-31T17:49:01.000Z",
+          "published_date": "2026-10-31",
+          "caption": "",
+          "word_count": 3604,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1668315457",
+          "title": "Book 2 - Chapter 6 - Heart to Heart",
+          "url": "https://www.wattpad.com/1668315457-draconia-malfoy-the-snake-and-the-lion-book-2",
+          "created_at": "2026-11-01T15:16:01.000Z",
+          "published_date": "2026-11-01",
+          "caption": "",
+          "word_count": 3199,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1668698337",
+          "title": "Book 2 - Chapter 7 - Dark Wizard Power Couple",
+          "url": "https://www.wattpad.com/1668698337-draconia-malfoy-the-snake-and-the-lion-book-2",
+          "created_at": "2026-11-03T21:25:22.000Z",
+          "published_date": "2026-11-03",
+          "caption": "",
+          "word_count": 5685,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1669333361",
+          "title": "Book 2 - Chapter 8 - The Polyjuice Plot",
+          "url": "https://www.wattpad.com/1669333361-draconia-malfoy-the-snake-and-the-lion-book-2",
+          "created_at": "2026-11-05T19:48:39.000Z",
+          "published_date": "2026-11-05",
+          "caption": "",
+          "word_count": 7063,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1669731290",
+          "title": "Book 2 - Chapter 9 - Be My Potter",
+          "url": "https://www.wattpad.com/1669731290-draconia-malfoy-the-snake-and-the-lion-book-2",
+          "created_at": "2026-11-06T16:41:54.000Z",
+          "published_date": "2026-11-06",
+          "caption": "",
+          "word_count": 3282,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1670002372",
+          "title": "Book 2 - Chapter 10 - Lights in the Dark",
+          "url": "https://www.wattpad.com/1670002372-draconia-malfoy-the-snake-and-the-lion-book-2",
+          "created_at": "2026-11-07T20:19:46.000Z",
+          "published_date": "2026-11-07",
+          "caption": "",
+          "word_count": 4926,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1670228958",
+          "title": "Book 2 - Chapter 11 - A Boy with No Armour",
+          "url": "https://www.wattpad.com/1670228958-draconia-malfoy-the-snake-and-the-lion-book-2",
+          "created_at": "2026-11-09T19:49:47.000Z",
+          "published_date": "2026-11-09",
+          "caption": "",
+          "word_count": 10494,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1670752074",
+          "title": "Book 3 - Draconia and the Year of Silver - Chapter 1 - Friend",
+          "url": "https://www.wattpad.com/1670752074-draconia-malfoy-the-snake-and-the-lion-book-3",
+          "created_at": "2026-11-10T20:58:26.000Z",
+          "published_date": "2026-11-10",
+          "caption": "",
+          "word_count": 4005,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1670994579",
+          "title": "Book 3 - Chapter 2 - A Chilling Train Ride",
+          "url": "https://www.wattpad.com/1670994579-draconia-malfoy-the-snake-and-the-lion-book-3",
+          "created_at": "2026-11-12T11:43:19.000Z",
+          "published_date": "2026-11-12",
+          "caption": "",
+          "word_count": 4522,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1671208707",
+          "title": "Book 3 - Chapter 3 - Twice Bitten",
+          "url": "https://www.wattpad.com/1671208707-draconia-malfoy-the-snake-and-the-lion-book-3",
+          "created_at": "2026-11-12T22:58:12.000Z",
+          "published_date": "2026-11-12",
+          "caption": "",
+          "word_count": 6020,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1671378447",
+          "title": "Book 3 - Chapter 4 - The Absence of Fear",
+          "url": "https://www.wattpad.com/1671378447-draconia-malfoy-the-snake-and-the-lion-book-3",
+          "created_at": "2026-11-14T11:50:52.000Z",
+          "published_date": "2026-11-14",
+          "caption": "",
+          "word_count": 4000,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1671664711",
+          "title": "Book 3 - Chapter 5 - Facing Your Fears",
+          "url": "https://www.wattpad.com/1671664711-draconia-malfoy-the-snake-and-the-lion-book-3",
+          "created_at": "2026-11-15T14:46:04.000Z",
+          "published_date": "2026-11-15",
+          "caption": "",
+          "word_count": 5241,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1671955128",
+          "title": "Book 3 - Chapter 6 - Damned if You Do",
+          "url": "https://www.wattpad.com/1671955128-draconia-malfoy-the-snake-and-the-lion-book-3",
+          "created_at": "2026-11-17T21:12:29.000Z",
+          "published_date": "2026-11-17",
+          "caption": "",
+          "word_count": 4806,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1672667247",
+          "title": "Book 3 - Chapter 7 - The Banshee Alarm",
+          "url": "https://www.wattpad.com/1672667247-draconia-malfoy-the-snake-and-the-lion-book-3",
+          "created_at": "2026-11-19T19:59:35.000Z",
+          "published_date": "2026-11-19",
+          "caption": "",
+          "word_count": 7818,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1673069205",
+          "title": "Book 3 - Chapter 8 - A Flash of Light",
+          "url": "https://www.wattpad.com/1673069205-draconia-malfoy-the-snake-and-the-lion-book-3",
+          "created_at": "2026-11-20T20:53:17.000Z",
+          "published_date": "2026-11-20",
+          "caption": "",
+          "word_count": 4948,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1673334157",
+          "title": "Book 3 - Chapter 9 - Butterbeer and Snowballs",
+          "url": "https://www.wattpad.com/1673334157-draconia-malfoy-the-snake-and-the-lion-book-3",
+          "created_at": "2026-11-21T20:22:49.000Z",
+          "published_date": "2026-11-21",
+          "caption": "",
+          "word_count": 6101,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1673568951",
+          "title": "Book 3 - Chapter 10 - Fear Itself",
+          "url": "https://www.wattpad.com/1673568951-draconia-malfoy-the-snake-and-the-lion-book-3",
+          "created_at": "2026-11-22T22:52:46.000Z",
+          "published_date": "2026-11-22",
+          "caption": "",
+          "word_count": 6706,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1673887618",
+          "title": "Book 3 - Chapter 11 - Truth",
+          "url": "https://www.wattpad.com/1673887618-draconia-malfoy-the-snake-and-the-lion-book-3",
+          "created_at": "2026-11-24T20:37:59.000Z",
+          "published_date": "2026-11-24",
+          "caption": "",
+          "word_count": 4806,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1674309169",
+          "title": "Book 3 - Chapter 12 - Reconciliation",
+          "url": "https://www.wattpad.com/1674309169-draconia-malfoy-the-snake-and-the-lion-book-3",
+          "created_at": "2026-11-26T15:48:58.000Z",
+          "published_date": "2026-11-26",
+          "caption": "",
+          "word_count": 6806,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1674559603",
+          "title": "Book 3 - Chapter 13 - Introspection",
+          "url": "https://www.wattpad.com/1674559603-draconia-malfoy-the-snake-and-the-lion-book-3",
+          "created_at": "2026-11-27T22:17:13.000Z",
+          "published_date": "2026-11-27",
+          "caption": "",
+          "word_count": 4111,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1674931902",
+          "title": "Book 3 - Chapter 14 - Silver",
+          "url": "https://www.wattpad.com/1674931902-draconia-malfoy-the-snake-and-the-lion-book-3",
+          "created_at": "2026-11-29T16:12:42.000Z",
+          "published_date": "2026-11-29",
+          "caption": "",
+          "word_count": 14317,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1675434863",
+          "title": "Book 4 - Draconia and the Year of Trials - Chapter 1 - Boyfriend",
+          "url": "https://www.wattpad.com/1675434863-draconia-malfoy-the-snake-and-the-lion-book-4",
+          "created_at": "2026-12-01T22:40:57.000Z",
+          "published_date": "2026-12-01",
+          "caption": "",
+          "word_count": 9784,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
+        },
+        {
+          "id": "1675821103",
+          "title": "Book 4 - Chapter 2 - Preparations",
+          "url": "https://www.wattpad.com/1675821103-draconia-malfoy-the-snake-and-the-lion-book-4",
+          "created_at": "2026-12-04T20:18:25.000Z",
+          "published_date": "2026-12-04",
+          "caption": "",
+          "word_count": 10003,
+          "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
         }
       ]
     }
