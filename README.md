@@ -49,7 +49,7 @@ Progress keys, shared by the index and every story page:
 
 ## Catalog schema
 
-Edit `data/series.json`. Keep the file as JSON (no comments). Chapter order in the file does not matter: the site sorts by `published_date`, then `created_at`, and numbers chapters from the oldest.
+Edit `data/series.json`. Keep the file as JSON (no comments). Chapter order in the file does not matter: the site sorts by `published_date`, then `created_at`, and numbers chapters from the oldest. `mattredegar-a-different-kind-of-bravery` is the exception. Its chapters stay in the listed part order, because Part 2 is dated a day before Part 1.
 
 ```json
 {
