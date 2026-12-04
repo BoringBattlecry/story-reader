@@ -1,6 +1,6 @@
 # BoringBattlecry's Story Reader
 
-A fast, static reading index for stories published as X Articles. The master page lists every story in `data/series.json`. Each story has its own chapter page. Progress stays in this browser, and every chapter links out to the original post on X.
+A fast, static reading index for stories published as X Articles and on Wattpad. The master page lists every story in `data/series.json`. Each story has its own chapter page. Progress stays in this browser, and every chapter links out to the original post on X or Wattpad.
 
 There is no build step and no dependency. Paths are relative, so GitHub Pages can serve the repository from `https://boringbattlecry.github.io/story-reader/` without rewriting URLs.
 
@@ -8,7 +8,7 @@ There is no build step and no dependency. Paths are relative, so GitHub Pages ca
 
 | Page | Role |
 | --- | --- |
-| `index.html` | Master index. One card per story: summary, chapter count, and “X of Y read”. The card opens that story. |
+| `index.html` | Master index, grouped by author. Each story is a compact row: cover, title, chapter count, total words, status, and “X of Y read”, plus a Continue link. |
 | `series/<id>/index.html` | Chapter list for one story. Includes **← All Stories** back to the master index. |
 
 The series page reads its id from the folder name (`series/boringbattlecry-x-articles/` loads the series with that `id`). The HTML shell is the same for every story.
@@ -30,14 +30,14 @@ Fetch will not load the catalog from a `file://` URL. From the repository root:
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/`, then open a story card. The chapter page should load styles, script, and `data/series.json` from relative paths, and **← All Stories** should return to the index.
+Open `http://localhost:8000/`, then open a story. The chapter page should load styles, script, and `data/series.json` from relative paths, and **← All Stories** should return to the index. To preview the GitHub Pages subpath, serve the parent directory and open `/story-reader/`.
 
 ## What the chapter page does
 
-- Chronological chapter numbers, title, published date, caption, word count, and estimated reading time (230 words per minute, only when `word_count` is a positive number).
-- **Read on X** opens the original post in a new tab.
+- Chapter numbers, title, published date, caption, word count, and estimated reading time (230 words per minute, only when `word_count` is a positive number). X series are numbered in publication order. Wattpad series keep the catalog order.
+- **Read on X** or **Read on Wattpad** opens the original post in a new tab. The author link uses `author_url`.
 - Light and dark themes. The first visit follows `prefers-color-scheme`; the toggle stores `light` or `dark` in `localStorage` and applies on both pages.
-- Reading progress in `localStorage`: mark a chapter read or unread, see “X of Y read” on the story page and on its index card, filter All / Unread / Read, search titles and captions, and sort oldest or newest first.
+- Reading progress in `localStorage`: mark a chapter read or unread, see “X of Y read” on the story page and on its index row, filter All / Unread / Read, search titles and captions, and sort oldest or newest first. On Wattpad series, newest-first reverses the catalog order. It does not sort by date.
 - **Continue reading** jumps to the earliest unread chapter.
 
 Progress keys, shared by the index and every story page:
@@ -49,7 +49,7 @@ Progress keys, shared by the index and every story page:
 
 ## Catalog schema
 
-Edit `data/series.json`. Keep the file as JSON (no comments). Chapter order in the file does not matter: the site sorts by `published_date`, then `created_at`, and numbers chapters from the oldest. `mattredegar-a-different-kind-of-bravery` is the exception. Its chapters stay in the listed part order, because Part 2 is dated a day before Part 1.
+Edit `data/series.json`. Keep the file as JSON (no comments). For X series, chapter order in the file does not matter: the site sorts by `published_date`, then `created_at`, and numbers chapters from the oldest. Two catalogs keep the listed order instead: `mattredegar-a-different-kind-of-bravery` (Part 2 is dated a day before Part 1) and every `source_type` of `wattpad` (parts are already in reading order).
 
 ```json
 {
@@ -85,14 +85,16 @@ Edit `data/series.json`. Keep the file as JSON (no comments). Chapter order in t
 | --- | --- |
 | `series[].id` | Stable id. The folder `series/<id>/` must use this exact id. Reading progress is stored under it. |
 | `author`, `author_handle`, `author_url` | Shown on the index and as the outbound author link. `author_url` must be `http` or `https`. |
-| `source_type` | `x-articles` is labeled “X Articles”. Any other short slug is shown with hyphens turned into spaces. |
+| `source_type` | `x-articles` links out with “Read on X”. `wattpad` links out with “Read on Wattpad” and keeps chapter order. |
+| `platform`, `completed`, `mature` | Wattpad fields. `completed` shows Ongoing or Completed. `mature: true` shows a Mature badge. Omitted on X series. |
+| `story_cover_url` | Wattpad cover used on the index. X series use the first chapter `cover_url`. |
 | `chapters[].id` | Stable id, unique inside the series. |
-| `url` | “Read on X” target. Must be `http` or `https`. |
+| `url` | “Read on X” or “Read on Wattpad” target. Must be `http` or `https`. |
 | `published_date` | `YYYY-MM-DD`. This is the date on the card. |
 | `created_at` | ISO timestamp used as a tiebreaker when two chapters share a date. |
 | `caption` | Blurb under the title. An empty string hides it. |
 | `word_count` | Number, or `null` when unknown. `null` hides both the count and the reading time. |
-| `cover_url` | Optional image URL, or `null`. A failed image falls back to the chapter number. The index uses the first available cover. |
+| `cover_url` | Optional image URL, or `null`. A failed image falls back to the chapter number. On the index, X series use the first available chapter cover. |
 
 ### Add a story
 
