@@ -8,7 +8,7 @@ There is no build step and no dependency. Paths are relative, so GitHub Pages ca
 
 | Page | Role |
 | --- | --- |
-| `index.html` | Master index, grouped by author. Each story is a compact row: cover, title, chapter count, total words, status, and “X of Y read”, plus a Continue link. |
+| `index.html` | Master index, grouped by author. Author groups follow the newest chapter in the group, and stories inside a group follow that story’s newest chapter (`published_date`, then `created_at`). Each story is a compact row: cover, title, chapter count, total words, status, and “X of Y read”, plus a Continue link. |
 | `series/<id>/index.html` | Chapter list for one story. Includes **← All Stories** back to the master index. |
 
 The series page reads its id from the folder name (`series/boringbattlecry-x-articles/` loads the series with that `id`). The HTML shell is the same for every story.
@@ -37,8 +37,8 @@ Open `http://localhost:8000/`, then open a story. The chapter page should load s
 - Chapter numbers, title, published date, caption, word count, and estimated reading time (230 words per minute, only when `word_count` is a positive number). X series are numbered in publication order. Wattpad series keep the catalog order.
 - **Read on X** or **Read on Wattpad** opens the original post in a new tab. The author link uses `author_url`.
 - Light and dark themes. The first visit follows `prefers-color-scheme`; the toggle stores `light` or `dark` in `localStorage` and applies on both pages.
-- Reading progress in `localStorage`: mark a chapter read or unread, see “X of Y read” on the story page and on its index row, filter All / Unread / Read, search titles and captions, and sort oldest or newest first. On Wattpad series, newest-first reverses the catalog order. It does not sort by date.
-- **Continue reading** jumps to the earliest unread chapter.
+- Reading progress in `localStorage`: mark a chapter read or unread, see “X of Y read” on the story page and on its index row, filter All / Unread / Read, and search titles and captions. The sort control defaults to **Newest first**. **Oldest first** is still the reading order. Choosing a sort applies for that view only; it is not stored. On X series, newest-first is most recent `published_date`, then `created_at`. On Wattpad series and A Different Kind of Bravery, newest-first reverses the catalog order. It does not sort those by date, and it does not renumber chapters.
+- **Continue reading** jumps to the earliest unread chapter in reading order. The sort control does not change that.
 
 Progress keys, shared by the index and every story page:
 

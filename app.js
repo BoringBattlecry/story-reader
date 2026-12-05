@@ -11,7 +11,9 @@
   var active = null;
   var readState = loadRead();
   var filter = "all";
-  var sort = "oldest";
+  // No saved sort preference. Newest is the default; Oldest first applies only
+  // after an explicit choice in the series-page control, for this page view.
+  var sort = "newest";
   var query = "";
   var highlightToken = 0;
   var bound = false;
@@ -311,6 +313,37 @@
     status.classList.toggle("is-error", Boolean(isError));
   }
 
+  // published_date, then created_at. Empty values sort before any real timestamp.
+  function compareByDate(a, b) {
+    var left = a || {};
+    var right = b || {};
+    var byDate = String(left.published_date || "").localeCompare(String(right.published_date || ""));
+    if (byDate) return byDate;
+    return String(left.created_at || "").localeCompare(String(right.created_at || ""));
+  }
+
+  function newestChapter(series) {
+    var chapters = series.ordered || series.chapters || [];
+    var best = null;
+    chapters.forEach(function (chapter) {
+      if (!best || compareByDate(best, chapter) < 0) best = chapter;
+    });
+    return best;
+  }
+
+  // Render-only. catalog.series and data/series.json stay in file order.
+  function seriesByNewest(seriesList) {
+    return seriesList.map(function (series, index) {
+      return { series: series, index: index };
+    }).sort(function (a, b) {
+      var byDate = compareByDate(newestChapter(a.series), newestChapter(b.series));
+      if (byDate) return -byDate;
+      return a.index - b.index;
+    }).map(function (entry) {
+      return entry.series;
+    });
+  }
+
   function groupSeries(series) {
     var groups = [];
     var map = new Map();
@@ -437,7 +470,7 @@
 
   function renderHome() {
     var list = $("story-list");
-    var groups = groupSeries(catalog.series);
+    var groups = groupSeries(seriesByNewest(catalog.series));
     list.replaceChildren();
     groups.forEach(function (group) {
       var platform = sharedPlatform(group.items);
@@ -715,8 +748,10 @@
       $("count-read").textContent = String(counts.read);
     });
 
-    $("sort").addEventListener("change", function (event) {
-      sort = event.target.value === "newest" ? "newest" : "oldest";
+    var sortControl = $("sort");
+    sortControl.value = sort;
+    sortControl.addEventListener("change", function (event) {
+      sort = event.target.value === "oldest" ? "oldest" : "newest";
       renderChapters();
     });
 
