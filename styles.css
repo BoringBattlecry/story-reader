@@ -512,19 +512,6 @@ h1 {
   font-size: 0.7rem;
 }
 
-@media (min-width: 980px) {
-  .page-home #story-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.32rem 1.15rem;
-    align-items: start;
-  }
-
-  .page-home .author-block + .author-block {
-    margin-top: 0;
-  }
-}
-
 .mini-track,
 .progress-track {
   height: 4px;
