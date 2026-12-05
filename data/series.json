@@ -5299,6 +5299,648 @@
           "cover_url": "https://img.wattpad.com/cover/417353659-256-k824706.jpg"
         }
       ]
+    },
+    {
+      "id": "wattpad-nomdyplume-my-father-must-never-hear-about-this",
+      "title": "My Father Must NEVER Hear About This!",
+      "author": "NomdyPlume",
+      "author_handle": "NomdyPlume",
+      "author_url": "https://www.wattpad.com/user/NomdyPlume",
+      "source_type": "wattpad",
+      "platform": "wattpad",
+      "wattpad_story_id": "418462564",
+      "story_url": "https://www.wattpad.com/story/418462564-my-father-must-never-hear-about-this",
+      "story_cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg",
+      "completed": false,
+      "mature": false,
+      "tags": [
+        "allsevenyearns",
+        "harrypotter",
+        "malfoid"
+      ],
+      "description": "Dracona Malfoy is off to Hogwarts. As fate would have it, so is Harry Potter. Well, if ever there were an opportunity to make sure the savior of the wizarding world got off on the right foot with the right sort, this is it! And who better to show him what makes a proper witch or wizard than the self-anointed flower of magical Britain, Dracona Malfoy?",
+      "chapters": [
+        {
+          "id": "1667688095",
+          "title": "Salutations & Sortings",
+          "url": "https://www.wattpad.com/1667688095-my-father-must-never-hear-about-this-salutations",
+          "created_at": "2026-10-30T00:26:32.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 4081,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667689571",
+          "title": "Remembralls & Revenge",
+          "url": "https://www.wattpad.com/1667689571-my-father-must-never-hear-about-this-remembralls",
+          "created_at": "2026-10-30T00:33:54.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 3411,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667689890",
+          "title": "Hexes & Holidays",
+          "url": "https://www.wattpad.com/1667689890-my-father-must-never-hear-about-this-hexes",
+          "created_at": "2026-10-30T00:36:03.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 3163,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667690078",
+          "title": "Detentions & Deceptions",
+          "url": "https://www.wattpad.com/1667690078-my-father-must-never-hear-about-this-detentions",
+          "created_at": "2026-10-30T00:40:18.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 4169,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667690386",
+          "title": "Larks & Lapses",
+          "url": "https://www.wattpad.com/1667690386-my-father-must-never-hear-about-this-larks-lapses",
+          "created_at": "2026-10-30T00:41:24.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 2780,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667692548",
+          "title": "Borgins & Broomsticks",
+          "url": "https://www.wattpad.com/1667692548-my-father-must-never-hear-about-this-borgins",
+          "created_at": "2026-10-30T00:44:00.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 3778,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667692682",
+          "title": "Mayhem & Mudbloods",
+          "url": "https://www.wattpad.com/1667692682-my-father-must-never-hear-about-this-mayhem",
+          "created_at": "2026-10-30T00:46:39.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 3806,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667692848",
+          "title": "Petrifications & Parseltongue",
+          "url": "https://www.wattpad.com/1667692848-my-father-must-never-hear-about-this",
+          "created_at": "2026-10-30T00:48:29.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 4221,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667693062",
+          "title": "Exasperation & Espionage",
+          "url": "https://www.wattpad.com/1667693062-my-father-must-never-hear-about-this-exasperation",
+          "created_at": "2026-10-30T00:52:32.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 2956,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667693200",
+          "title": "Valentines & Vexations",
+          "url": "https://www.wattpad.com/1667693200-my-father-must-never-hear-about-this-valentines",
+          "created_at": "2026-10-30T01:38:02.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 3450,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667693338",
+          "title": "Notices & Nonsense",
+          "url": "https://www.wattpad.com/1667693338-my-father-must-never-hear-about-this-notices",
+          "created_at": "2026-10-30T01:39:54.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 4553,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667697425",
+          "title": "Answers & Allowances ",
+          "url": "https://www.wattpad.com/1667697425-my-father-must-never-hear-about-this-answers",
+          "created_at": "2026-10-30T01:41:35.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 4062,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667697623",
+          "title": "Fears & Friendships",
+          "url": "https://www.wattpad.com/1667697623-my-father-must-never-hear-about-this-fears",
+          "created_at": "2026-10-30T01:43:37.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 4236,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667697837",
+          "title": "Confessions & Consequences",
+          "url": "https://www.wattpad.com/1667697837-my-father-must-never-hear-about-this-confessions",
+          "created_at": "2026-10-30T01:45:29.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 4089,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667698858",
+          "title": "Quills & Quidditch",
+          "url": "https://www.wattpad.com/1667698858-my-father-must-never-hear-about-this-quills",
+          "created_at": "2026-10-30T01:49:29.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 4106,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667699507",
+          "title": "Oaths & Owls",
+          "url": "https://www.wattpad.com/1667699507-my-father-must-never-hear-about-this-oaths-owls",
+          "created_at": "2026-10-30T01:51:19.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 4012,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667700985",
+          "title": "Interlude I: A Very Malfoy Christmas",
+          "url": "https://www.wattpad.com/1667700985-my-father-must-never-hear-about-this-interlude-i-a",
+          "created_at": "2026-10-30T01:53:29.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 3677,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667699647",
+          "title": "Kindling & Killjoys",
+          "url": "https://www.wattpad.com/1667699647-my-father-must-never-hear-about-this-kindling",
+          "created_at": "2026-10-30T01:54:45.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 3534,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667701891",
+          "title": "Inquiries & Insults",
+          "url": "https://www.wattpad.com/1667701891-my-father-must-never-hear-about-this-inquiries",
+          "created_at": "2026-10-30T01:56:55.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 4421,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667720643",
+          "title": "Gryffindors & Grims",
+          "url": "https://www.wattpad.com/1667720643-my-father-must-never-hear-about-this-gryffindors",
+          "created_at": "2026-10-30T02:02:13.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 5576,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667721884",
+          "title": "Twists & Time-Turners (Part 1)",
+          "url": "https://www.wattpad.com/1667721884-my-father-must-never-hear-about-this-twists-time",
+          "created_at": "2026-10-30T02:04:48.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 5120,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667722383",
+          "title": "Twists & Time-Turners (Part 2)",
+          "url": "https://www.wattpad.com/1667722383-my-father-must-never-hear-about-this-twists-time",
+          "created_at": "2026-10-30T02:07:42.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 5415,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667722844",
+          "title": "Wrath & Witches",
+          "url": "https://www.wattpad.com/1667722844-my-father-must-never-hear-about-this-wrath-witches",
+          "created_at": "2026-10-30T02:09:45.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 3255,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667723438",
+          "title": "Interlude II: A Very Malfoy Conundrum",
+          "url": "https://www.wattpad.com/1667723438-my-father-must-never-hear-about-this-interlude-ii",
+          "created_at": "2026-10-30T02:12:50.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 3493,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667709704",
+          "title": "Journeys & Japes",
+          "url": "https://www.wattpad.com/1667709704-my-father-must-never-hear-about-this-journeys",
+          "created_at": "2026-10-30T00:57:06.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 3721,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667710640",
+          "title": "Uncertainties & Umbrellas",
+          "url": "https://www.wattpad.com/1667710640-my-father-must-never-hear-about-this-uncertainties",
+          "created_at": "2026-10-30T01:03:41.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 3557,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667715559",
+          "title": "Feasts & Ferrets",
+          "url": "https://www.wattpad.com/1667715559-my-father-must-never-hear-about-this-feasts",
+          "created_at": "2026-10-30T01:31:52.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 5459,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1667982106",
+          "title": "Apprenticeships & Anguish",
+          "url": "https://www.wattpad.com/1667982106-my-father-must-never-hear-about-this",
+          "created_at": "2026-10-31T01:54:36.000Z",
+          "published_date": "2026-10-30",
+          "caption": "",
+          "word_count": 4393,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1668263728",
+          "title": "Graveyards & Goblets",
+          "url": "https://www.wattpad.com/1668263728-my-father-must-never-hear-about-this-graveyards",
+          "created_at": "2026-11-01T04:08:38.000Z",
+          "published_date": "2026-11-01",
+          "caption": "",
+          "word_count": 5003,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1668459917",
+          "title": "Letters & Lakes",
+          "url": "https://www.wattpad.com/1668459917-my-father-must-never-hear-about-this-letters-lakes",
+          "created_at": "2026-11-01T20:52:25.000Z",
+          "published_date": "2026-11-01",
+          "caption": "",
+          "word_count": 4553,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1669041152",
+          "title": "Badges & Beavers",
+          "url": "https://www.wattpad.com/1669041152-my-father-must-never-hear-about-this-badges",
+          "created_at": "2026-11-03T20:11:56.000Z",
+          "published_date": "2026-11-03",
+          "caption": "",
+          "word_count": 4149,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1669675114",
+          "title": "Walks & Waters",
+          "url": "https://www.wattpad.com/1669675114-my-father-must-never-hear-about-this-walks-waters",
+          "created_at": "2026-11-06T01:33:17.000Z",
+          "published_date": "2026-11-05",
+          "caption": "",
+          "word_count": 5548,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1670096587",
+          "title": "Dragons & Dungeons",
+          "url": "https://www.wattpad.com/1670096587-my-father-must-never-hear-about-this-dragons",
+          "created_at": "2026-11-07T20:56:04.000Z",
+          "published_date": "2026-11-07",
+          "caption": "",
+          "word_count": 5207,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1670324553",
+          "title": "Nobodies & Newspapers",
+          "url": "https://www.wattpad.com/1670324553-my-father-must-never-hear-about-this-nobodies",
+          "created_at": "2026-11-08T19:09:03.000Z",
+          "published_date": "2026-11-08",
+          "caption": "",
+          "word_count": 4393,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1671545277",
+          "title": "Yearnings & Yuleballs (Part 1)",
+          "url": "https://www.wattpad.com/1671545277-my-father-must-never-hear-about-this-yearnings",
+          "created_at": "2026-11-14T02:09:00.000Z",
+          "published_date": "2026-11-13",
+          "caption": "",
+          "word_count": 5415,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1671779485",
+          "title": "Yearnings & Yuleballs (Part 2)",
+          "url": "https://www.wattpad.com/1671779485-my-father-must-never-hear-about-this-yearnings",
+          "created_at": "2026-11-15T01:00:40.000Z",
+          "published_date": "2026-11-14",
+          "caption": "",
+          "word_count": 4921,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1672550556",
+          "title": "Charms & Chills",
+          "url": "https://www.wattpad.com/1672550556-my-father-must-never-hear-about-this-charms-chills",
+          "created_at": "2026-11-18T02:21:14.000Z",
+          "published_date": "2026-11-17",
+          "caption": "",
+          "word_count": 4825,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1673044132",
+          "title": "Substitutes & Scapegoats",
+          "url": "https://www.wattpad.com/1673044132-my-father-must-never-hear-about-this-substitutes",
+          "created_at": "2026-11-20T03:34:55.000Z",
+          "published_date": "2026-11-19",
+          "caption": "",
+          "word_count": 5008,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1673252659",
+          "title": "Author's Note: Revision to Twists & Time-Turners",
+          "url": "https://www.wattpad.com/1673252659-my-father-must-never-hear-about-this-author%27s-note",
+          "created_at": "2026-11-21T00:43:56.000Z",
+          "published_date": "2026-11-20",
+          "caption": "",
+          "word_count": 321,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1673453148",
+          "title": "Hogsmeade & Horizons",
+          "url": "https://www.wattpad.com/1673453148-my-father-must-never-hear-about-this-hogsmeade",
+          "created_at": "2026-11-21T21:58:13.000Z",
+          "published_date": "2026-11-21",
+          "caption": "",
+          "word_count": 4300,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1673679369",
+          "title": "Rooms & Requirements",
+          "url": "https://www.wattpad.com/1673679369-my-father-must-never-hear-about-this-rooms",
+          "created_at": "2026-11-22T19:42:44.000Z",
+          "published_date": "2026-11-22",
+          "caption": "",
+          "word_count": 4034,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        },
+        {
+          "id": "1675739553",
+          "title": "Terrors & Tribulations",
+          "url": "https://www.wattpad.com/1675739553-my-father-must-never-hear-about-this-terrors",
+          "created_at": "2026-12-02T00:55:27.000Z",
+          "published_date": "2026-12-01",
+          "caption": "",
+          "word_count": 4464,
+          "cover_url": "https://img.wattpad.com/cover/418462564-256-k327018.jpg"
+        }
+      ]
+    },
+    {
+      "id": "wattpad-nomdyplume-malfoids-from-another-world",
+      "title": "Malfoids From Another World",
+      "author": "NomdyPlume",
+      "author_handle": "NomdyPlume",
+      "author_url": "https://www.wattpad.com/user/NomdyPlume",
+      "source_type": "wattpad",
+      "platform": "wattpad",
+      "wattpad_story_id": "420508788",
+      "story_url": "https://www.wattpad.com/story/420508788-malfoids-from-another-world",
+      "story_cover_url": "https://img.wattpad.com/cover/420508788-256-kfff35a.jpg",
+      "completed": false,
+      "mature": false,
+      "tags": [
+        "harrypotter",
+        "malfoid"
+      ],
+      "description": "These are all scenes from other people's stories that I read, and then needed to just write these scenes out to get them out of my head. They should not be taken as how I think the scenes will go, nor how I necessarily want the scenes to go. They are just possibilities that I found myself unable to stop tinkering with. Please take them in the spirit they are intended, of all the really great...",
+      "chapters": [
+        {
+          "id": "1674751556",
+          "title": "G. K. Masterson - Yule Ball",
+          "url": "https://www.wattpad.com/1674751556-malfoids-from-another-world-g-k-masterson-yule",
+          "created_at": "2026-11-27T17:07:46.000Z",
+          "published_date": "2026-11-27",
+          "caption": "",
+          "word_count": 2851,
+          "cover_url": "https://img.wattpad.com/cover/420508788-256-kfff35a.jpg"
+        },
+        {
+          "id": "1674754967",
+          "title": "ThanksForTheMemeries- Between Second/Third Task",
+          "url": "https://www.wattpad.com/1674754967-malfoids-from-another-world-thanksforthememeries",
+          "created_at": "2026-11-27T17:17:38.000Z",
+          "published_date": "2026-11-27",
+          "caption": "",
+          "word_count": 602,
+          "cover_url": "https://img.wattpad.com/cover/420508788-256-kfff35a.jpg"
+        }
+      ]
+    },
+    {
+      "id": "wattpad-nomdyplume-lessons-my-dada-professors-taught-me",
+      "title": "Lessons My DADA Professors Taught Me",
+      "author": "NomdyPlume",
+      "author_handle": "NomdyPlume",
+      "author_url": "https://www.wattpad.com/user/NomdyPlume",
+      "source_type": "wattpad",
+      "platform": "wattpad",
+      "wattpad_story_id": "420267809",
+      "story_url": "https://www.wattpad.com/story/420267809-lessons-my-dada-professors-taught-me",
+      "story_cover_url": "https://img.wattpad.com/cover/420267809-256-k400216.jpg",
+      "completed": true,
+      "mature": false,
+      "tags": [
+        "harrypotter",
+        "malfoid"
+      ],
+      "description": "Note: This is more a 'test of concept' than a true story. Wanted to do something for years where we see Harry actually take away lessons from his DADA professors that they did not intend for him to take. I think it works really well with Malfoid, and this is a legitimate, complete one-shot, but maybe one day I'll flesh out into a full story beyond that.",
+      "chapters": [
+        {
+          "id": "1673756266",
+          "title": "Lessons My DADA Professors Taught Me",
+          "url": "https://www.wattpad.com/1673756266-lessons-my-dada-professors-taught-me",
+          "created_at": "2026-11-23T02:16:59.000Z",
+          "published_date": "2026-11-22",
+          "caption": "",
+          "word_count": 8035,
+          "cover_url": "https://img.wattpad.com/cover/420267809-256-k400216.jpg"
+        }
+      ]
+    },
+    {
+      "id": "wattpad-nomdyplume-enthralled-at-the-ball",
+      "title": "Enthralled at the Ball",
+      "author": "NomdyPlume",
+      "author_handle": "NomdyPlume",
+      "author_url": "https://www.wattpad.com/user/NomdyPlume",
+      "source_type": "wattpad",
+      "platform": "wattpad",
+      "wattpad_story_id": "419424251",
+      "story_url": "https://www.wattpad.com/story/419424251-enthralled-at-the-ball",
+      "story_cover_url": "https://img.wattpad.com/cover/419424251-256-kfe6acc.jpg",
+      "completed": false,
+      "mature": false,
+      "tags": [
+        "dracaenamalfoy",
+        "harrypotter",
+        "malfoid"
+      ],
+      "description": "Yule Ball story. Harry notices Malfoy. He's not pleased with this discovery. He's less pleased when Malfoy finds out.",
+      "chapters": [
+        {
+          "id": "1670765252",
+          "title": "Noticing",
+          "url": "https://www.wattpad.com/1670765252-enthralled-at-the-ball-noticing",
+          "created_at": "2026-11-10T16:36:31.000Z",
+          "published_date": "2026-11-10",
+          "caption": "",
+          "word_count": 2600,
+          "cover_url": "https://img.wattpad.com/cover/419424251-256-kfe6acc.jpg"
+        },
+        {
+          "id": "1670826128",
+          "title": "Offering",
+          "url": "https://www.wattpad.com/1670826128-enthralled-at-the-ball-offering",
+          "created_at": "2026-11-10T22:35:38.000Z",
+          "published_date": "2026-11-10",
+          "caption": "",
+          "word_count": 3761,
+          "cover_url": "https://img.wattpad.com/cover/419424251-256-kfe6acc.jpg"
+        }
+      ]
+    },
+    {
+      "id": "wattpad-nomdyplume-greens-for-the-gold",
+      "title": "Greens for the Gold",
+      "author": "NomdyPlume",
+      "author_handle": "NomdyPlume",
+      "author_url": "https://www.wattpad.com/user/NomdyPlume",
+      "source_type": "wattpad",
+      "platform": "wattpad",
+      "wattpad_story_id": "418895281",
+      "story_url": "https://www.wattpad.com/story/418895281-greens-for-the-gold",
+      "story_cover_url": "https://img.wattpad.com/cover/418895281-256-k7810.jpg",
+      "completed": false,
+      "mature": false,
+      "tags": [
+        "dracaenamalfoy",
+        "harrypotter",
+        "humor",
+        "malfoid",
+        "pansyparkinson",
+        "ronweasley"
+      ],
+      "description": "Now that Harry has proved himself a champion, this would be the perfect time to swoop in and be by his side. It is not quite so easy as all that.",
+      "chapters": [
+        {
+          "id": "1669113139",
+          "title": "A Horrible Realization",
+          "url": "https://www.wattpad.com/1669113139-greens-for-the-gold-a-horrible-realization",
+          "created_at": "2026-11-04T01:22:37.000Z",
+          "published_date": "2026-11-03",
+          "caption": "",
+          "word_count": 3178,
+          "cover_url": "https://img.wattpad.com/cover/418895281-256-k7810.jpg"
+        },
+        {
+          "id": "1669618551",
+          "title": "Hogsmeade",
+          "url": "https://www.wattpad.com/1669618551-greens-for-the-gold-hogsmeade",
+          "created_at": "2026-11-05T20:13:09.000Z",
+          "published_date": "2026-11-05",
+          "caption": "",
+          "word_count": 4221,
+          "cover_url": "https://img.wattpad.com/cover/418895281-256-k7810.jpg"
+        },
+        {
+          "id": "1669843942",
+          "title": "Fleur to the Rescue",
+          "url": "https://www.wattpad.com/1669843942-greens-for-the-gold-fleur-to-the-rescue",
+          "created_at": "2026-11-06T19:47:10.000Z",
+          "published_date": "2026-11-06",
+          "caption": "",
+          "word_count": 4094,
+          "cover_url": "https://img.wattpad.com/cover/418895281-256-k7810.jpg"
+        }
+      ]
+    },
+    {
+      "id": "wattpad-nomdyplume-snake-charmer",
+      "title": "Snake Charmer",
+      "author": "NomdyPlume",
+      "author_handle": "NomdyPlume",
+      "author_url": "https://www.wattpad.com/user/NomdyPlume",
+      "source_type": "wattpad",
+      "platform": "wattpad",
+      "wattpad_story_id": "418476844",
+      "story_url": "https://www.wattpad.com/story/418476844-snake-charmer",
+      "story_cover_url": "https://img.wattpad.com/cover/418476844-256-k329964.jpg",
+      "completed": true,
+      "mature": false,
+      "tags": [
+        "harrypotter",
+        "malfoid"
+      ],
+      "description": "Harry is a parseltongue, but it is Dracina Malfoy who has the magic charm. As told by Ron Weasley.",
+      "chapters": [
+        {
+          "id": "1667733357",
+          "title": "Snake Charmer",
+          "url": "https://www.wattpad.com/1667733357-snake-charmer",
+          "created_at": "2026-10-30T03:07:12.000Z",
+          "published_date": "2026-10-29",
+          "caption": "",
+          "word_count": 3662,
+          "cover_url": "https://img.wattpad.com/cover/418476844-256-k329964.jpg"
+        }
+      ]
     }
   ]
 }

@@ -361,6 +361,27 @@
     return groups;
   }
 
+  function handleKey(handle) {
+    return String(handle || "").replace(/^@+/, "").trim().toLowerCase();
+  }
+
+  // Index only. Pin @BoringBattlecry, then sort other authors by display name.
+  // Items inside a group keep the newest-chapter order from seriesByNewest.
+  function orderAuthorGroups(groups) {
+    return groups.map(function (group, index) {
+      return { group: group, index: index };
+    }).sort(function (a, b) {
+      var aOwner = handleKey(a.group.handle) === "boringbattlecry" ? 0 : 1;
+      var bOwner = handleKey(b.group.handle) === "boringbattlecry" ? 0 : 1;
+      if (aOwner !== bOwner) return aOwner - bOwner;
+      var byName = String(a.group.author || "").toLowerCase().localeCompare(String(b.group.author || "").toLowerCase());
+      if (byName) return byName;
+      return a.index - b.index;
+    }).map(function (entry) {
+      return entry.group;
+    });
+  }
+
   function coverUrl(series) {
     if (isHttp(series.story_cover_url)) return series.story_cover_url;
     var found = "";
@@ -470,7 +491,7 @@
 
   function renderHome() {
     var list = $("story-list");
-    var groups = groupSeries(seriesByNewest(catalog.series));
+    var groups = orderAuthorGroups(groupSeries(seriesByNewest(catalog.series)));
     list.replaceChildren();
     groups.forEach(function (group) {
       var platform = sharedPlatform(group.items);
