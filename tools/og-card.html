@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BoringBattlecry's Story Reader</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --surface: #fffdf8;
+      --ink: #1f1a16;
+      --muted: #5c5348;
+      --faint: #85796c;
+      --line: #e4d9c8;
+      --accent: #8f2f2a;
+      --serif: "Liberation Serif", "Nimbus Roman", Georgia, "Times New Roman", serif;
+      --sans: "Liberation Sans", "Nimbus Sans", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 1200px;
+      height: 630px;
+      margin: 0;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    body {
+      color: var(--ink);
+      font-family: var(--sans);
+      border-top: 14px solid var(--accent);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(980px 460px at 0% -8%, rgba(255, 253, 248, 0.96), transparent 68%),
+        radial-gradient(640px 520px at 108% 118%, rgba(143, 47, 42, 0.07), transparent 58%);
+    }
+
+    .frame {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 48px 76px 36px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .mark {
+      display: block;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+    }
+
+    h1 {
+      margin: 20px 0 0;
+      max-width: 980px;
+      font-family: var(--serif);
+      font-size: 76px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 0.98;
+    }
+
+    .lede {
+      margin: 22px 0 0;
+      max-width: 860px;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 30px;
+      line-height: 1.35;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 26px;
+      color: var(--accent);
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      width: 48px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.75;
+    }
+
+    .ornament i {
+      width: 8px;
+      height: 8px;
+      background: currentColor;
+      transform: rotate(45deg);
+    }
+
+    .authors {
+      margin: 22px 0 0;
+      max-width: 1048px;
+      color: var(--ink);
+      font-size: 22px;
+      line-height: 1.55;
+    }
+
+    .authors .name {
+      white-space: nowrap;
+    }
+
+    .authors .dot {
+      color: var(--accent);
+    }
+
+    .grow {
+      flex: 1 1 auto;
+    }
+
+    .url {
+      margin: 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 20px;
+      letter-spacing: 0.045em;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="4" fill="#8f2f2a"/>
+        <path fill="#f4efe6" d="M8 7h9.2A2.8 2.8 0 0 1 20 9.8V25H11.2A3.2 3.2 0 0 0 8 28.2V7z"/>
+        <path fill="#f4efe6" d="M20 25h4V9.8A2.8 2.8 0 0 0 21.2 7H20v18z" opacity=".55"/>
+      </svg>
+      Reading index
+    </p>
+    <h1>BoringBattlecry's<br>Story Reader</h1>
+    <p class="lede">A clean, organized reading index of stories followed and written by BB and friends.</p>
+    <div class="ornament" aria-hidden="true"><i></i></div>
+    <p class="authors">{{AUTHORS}}</p>
+    <div class="grow"></div>
+    <p class="url">boringbattlecry.github.io/story-reader</p>
+  </div>
+</body>
+</html>

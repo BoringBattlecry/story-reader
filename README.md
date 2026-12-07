@@ -4,6 +4,8 @@ A fast, static reading index for stories published as X Articles and on Wattpad.
 
 There is no build step and no dependency. Paths are relative, so GitHub Pages can serve the repository from `https://boringbattlecry.github.io/story-reader/` without rewriting URLs.
 
+Link previews use `assets/og-image.png` (1200×630). Regenerate that banner with `python3 tools/render-og-image.py` after author names in `data/series.json` change. The script needs Chrome or Chromium.
+
 ## Pages
 
 | Page | Role |
@@ -99,6 +101,6 @@ Edit `data/series.json`. Keep the file as JSON (no comments). For X series, chap
 ### Add a story
 
 1. Append a series object to `data/series.json`.
-2. Copy `series/boringbattlecry-x-articles/index.html` to `series/<id>/index.html`. Leave the HTML unchanged. The folder name is the series id.
+2. Copy `series/boringbattlecry-x-articles/index.html` to `series/<id>/index.html`. Set `og:url` to `https://boringbattlecry.github.io/story-reader/series/<id>/` and leave the rest of the HTML unchanged. The folder name is the series id.
 
 Add a chapter by appending an object to that series’ `chapters`. Reload; no other file needs to change.
