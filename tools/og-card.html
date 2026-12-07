@@ -43,7 +43,18 @@
       display: flex;
       flex-direction: column;
       height: 100%;
-      padding: 48px 76px 36px;
+      padding: 32px 52px 28px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .copy {
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     .eyebrow {
@@ -65,29 +76,44 @@
     }
 
     h1 {
-      margin: 20px 0 0;
-      max-width: 980px;
+      margin: 16px 0 0;
       font-family: var(--serif);
-      font-size: 76px;
+      font-size: 54px;
       font-weight: 600;
       letter-spacing: -0.025em;
-      line-height: 0.98;
+      line-height: 1.02;
     }
 
     .lede {
-      margin: 22px 0 0;
-      max-width: 860px;
+      margin: 16px 0 0;
       color: var(--muted);
       font-family: var(--serif);
-      font-size: 30px;
+      font-size: 24px;
       line-height: 1.35;
+    }
+
+    .art {
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 7px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(70, 46, 22, 0.16);
+    }
+
+    .art img {
+      display: block;
+      width: {{ART_WIDTH}}px;
+      height: auto;
+      border-radius: 8px;
     }
 
     .ornament {
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-top: 26px;
+      margin-top: 18px;
       color: var(--accent);
     }
 
@@ -108,8 +134,7 @@
     }
 
     .authors {
-      margin: 22px 0 0;
-      max-width: 1048px;
+      margin: 20px 0 0;
       color: var(--ink);
       font-size: 22px;
       line-height: 1.55;
@@ -138,18 +163,25 @@
   </style>
 </head>
 <body>
-  <div class="frame">
-    <p class="eyebrow">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="4" fill="#8f2f2a"/>
-        <path fill="#f4efe6" d="M8 7h9.2A2.8 2.8 0 0 1 20 9.8V25H11.2A3.2 3.2 0 0 0 8 28.2V7z"/>
-        <path fill="#f4efe6" d="M20 25h4V9.8A2.8 2.8 0 0 0 21.2 7H20v18z" opacity=".55"/>
-      </svg>
-      Reading index
-    </p>
-    <h1>BoringBattlecry's<br>Story Reader</h1>
-    <p class="lede">A clean, organized reading index of stories followed and written by BB and friends.</p>
-    <div class="ornament" aria-hidden="true"><i></i></div>
+    <div class="frame">
+    <div class="hero">
+      <div class="copy">
+        <p class="eyebrow">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="4" fill="#8f2f2a"/>
+            <path fill="#f4efe6" d="M8 7h9.2A2.8 2.8 0 0 1 20 9.8V25H11.2A3.2 3.2 0 0 0 8 28.2V7z"/>
+            <path fill="#f4efe6" d="M20 25h4V9.8A2.8 2.8 0 0 0 21.2 7H20v18z" opacity=".55"/>
+          </svg>
+          Reading index
+        </p>
+        <h1>BoringBattlecry's<br>Story Reader</h1>
+        <p class="lede">A clean, organized reading index of stories followed and written by BB and friends.</p>
+        <div class="ornament" aria-hidden="true"><i></i></div>
+      </div>
+      <figure class="art">
+        <img src="og-art.png" width="{{ART_WIDTH}}" alt="A red-haired young man reading a book titled I should not procrastinate on a leather couch.">
+      </figure>
+    </div>
     <p class="authors">{{AUTHORS}}</p>
     <div class="grow"></div>
     <p class="url">boringbattlecry.github.io/story-reader</p>

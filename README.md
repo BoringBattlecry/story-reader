@@ -4,7 +4,7 @@ A fast, static reading index for stories published as X Articles and on Wattpad.
 
 There is no build step and no dependency. Paths are relative, so GitHub Pages can serve the repository from `https://boringbattlecry.github.io/story-reader/` without rewriting URLs.
 
-Link previews use `assets/og-image.png` (1200×630). Regenerate that banner with `python3 tools/render-og-image.py` after author names in `data/series.json` change. The script needs Chrome or Chromium.
+Link previews use `assets/og-image.png` (1200×630). The portrait on that banner is `assets/og-art.png`. Regenerate the banner with `python3 tools/render-og-image.py` after author names in `data/series.json` change. The script needs Chrome or Chromium.
 
 ## Pages
 

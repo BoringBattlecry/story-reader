@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Render assets/og-image.png from tools/og-card.html and data/series.json.
 
-The banner uses the site palette and the same author order as the index:
-BoringBattlecry first, then other authors by display name. Requires
-Chrome or Chromium on PATH.
+The banner uses the site palette, assets/og-art.png on the right of the title,
+and the same author order as the index: BoringBattlecry first, then other
+authors by display name. Requires Chrome or Chromium on PATH. ffmpeg is used
+when present so the artwork is scaled once with Lanczos instead of in the browser.
 
     python3 tools/render-og-image.py
 """
@@ -25,9 +26,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "data" / "series.json"
 TEMPLATE = ROOT / "tools" / "og-card.html"
+ART = ROOT / "assets" / "og-art.png"
 OUTPUT = ROOT / "assets" / "og-image.png"
 WIDTH = 1200
 HEIGHT = 630
+# Display width for the 414px-wide artwork. 468px is about 1.13x, under the 1.3x cap.
+ART_DISPLAY_WIDTH = 468
+MAX_ART_SCALE = 1.3
 MAX_BYTES = 1_000_000
 
 BROWSERS = (
@@ -97,6 +102,43 @@ def png_size(path: Path) -> tuple[int, int]:
         raise SystemExit(f"{path} is not a PNG")
     width, height = struct.unpack(">II", data[16:24])
     return width, height
+
+
+def stage_art(dest: Path) -> int:
+    """Place the artwork beside the card HTML at ART_DISPLAY_WIDTH pixels wide."""
+    if not ART.is_file():
+        raise SystemExit("Missing artwork at %s" % ART.relative_to(ROOT))
+    source_width, source_height = png_size(ART)
+    if source_width < 1 or source_height < 1:
+        raise SystemExit("Artwork has no pixels")
+    scale = ART_DISPLAY_WIDTH / source_width
+    if scale > MAX_ART_SCALE:
+        raise SystemExit(
+            "Refusing to draw %s at %dpx (%.2fx). The cap is %.1fx."
+            % (ART.name, ART_DISPLAY_WIDTH, scale, MAX_ART_SCALE)
+        )
+    ffmpeg = shutil.which("ffmpeg")
+    if ffmpeg:
+        subprocess.run(
+            [
+                ffmpeg,
+                "-y",
+                "-loglevel",
+                "error",
+                "-i",
+                str(ART),
+                "-vf",
+                "scale=%d:-1:flags=lanczos" % ART_DISPLAY_WIDTH,
+                str(dest),
+            ],
+            check=True,
+        )
+        drawn_width, drawn_height = png_size(dest)
+        if drawn_width != ART_DISPLAY_WIDTH or drawn_height < 1:
+            raise SystemExit("Scaled artwork is %dx%d, expected width %d" % (drawn_width, drawn_height, ART_DISPLAY_WIDTH))
+        return drawn_width
+    shutil.copyfile(ART, dest)
+    return source_width
 
 
 def find_browser() -> str:
@@ -174,14 +216,19 @@ def main() -> int:
         raise SystemExit("No authors found in data/series.json")
 
     markup = TEMPLATE.read_text(encoding="utf-8").replace("{{AUTHORS}}", author_html(names))
-    if "{{AUTHORS}}" in markup:
-        raise SystemExit("Author placeholder was not replaced")
+    markup = markup.replace("{{ART_WIDTH}}", str(ART_DISPLAY_WIDTH))
+    if "{{AUTHORS}}" in markup or "{{ART_WIDTH}}" in markup:
+        raise SystemExit("A template placeholder was not replaced")
 
     browser = find_browser()
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="og-card-") as tmp:
         page = Path(tmp) / "og-card.html"
         shot = Path(tmp) / "og-image.png"
+        art_width = stage_art(Path(tmp) / "og-art.png")
+        if art_width != ART_DISPLAY_WIDTH:
+            markup = markup.replace('width="%d"' % ART_DISPLAY_WIDTH, 'width="%d"' % art_width)
+            markup = markup.replace("width: %dpx" % ART_DISPLAY_WIDTH, "width: %dpx" % art_width)
         page.write_text(markup, encoding="utf-8")
         render(browser, page, shot)
         width, height = png_size(shot)
