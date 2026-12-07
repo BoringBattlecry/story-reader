@@ -6031,6 +6031,78 @@
           "cover_url": "https://img.wattpad.com/cover/418476844-256-k329964.jpg"
         }
       ]
+    },
+    {
+      "id": "wattpad-legyarn-the-girl-who-noticed",
+      "title": "The Girl Who Noticed",
+      "author": "Legyarn",
+      "author_handle": "Legyarn",
+      "author_url": "https://www.wattpad.com/user/Legyarn",
+      "source_type": "wattpad",
+      "platform": "wattpad",
+      "wattpad_story_id": "420941974",
+      "story_url": "https://www.wattpad.com/story/420941974-the-girl-who-noticed",
+      "story_cover_url": "https://img.wattpad.com/cover/420941974-256-k519758.jpg",
+      "completed": false,
+      "mature": false,
+      "tags": [
+        "harrypotter",
+        "lunalovegood",
+        "nevillelongbottom"
+      ],
+      "description": "He was the boy who never believed he was enough. She was the girl who never felt the need to be anyone but herself. Among the corridors of Hogwarts, an unlikely friendship blossoms between Neville Longbottom and Luna Lovegood. Through awkward conversations, peculiar adventures, heartfelt letters, and stolen moments beneath the moonlight, two overlooked souls discover something extraordinary in...",
+      "chapters": [
+        {
+          "id": "1676567544",
+          "title": "\"The Boy Who Stood Beside Her\"",
+          "url": "https://www.wattpad.com/1676567544-the-girl-who-noticed-the-boy-who-stood-beside-her",
+          "created_at": "2026-12-05T22:09:36.000Z",
+          "published_date": "2026-12-05",
+          "caption": "",
+          "word_count": 2747,
+          "cover_url": "https://img.wattpad.com/story_parts/1676567544/images/18ee7287fd93033e332621027894.jpg"
+        },
+        {
+          "id": "1676586061",
+          "title": "\"A Potion for the Heart\"",
+          "url": "https://www.wattpad.com/1676586061-the-girl-who-noticed-a-potion-for-the-heart",
+          "created_at": "2026-12-05T22:10:08.000Z",
+          "published_date": "2026-12-05",
+          "caption": "",
+          "word_count": 4180,
+          "cover_url": "https://img.wattpad.com/story_parts/1676586061/images/18ee7b1f13f88778239557621884.jpg"
+        },
+        {
+          "id": "1676597427",
+          "title": "\"A Rather Questionable Relationship Expert\"",
+          "url": "https://www.wattpad.com/1676597427-the-girl-who-noticed-a-rather-questionable",
+          "created_at": "2026-12-05T22:10:49.000Z",
+          "published_date": "2026-12-05",
+          "caption": "",
+          "word_count": 1776,
+          "cover_url": "https://img.wattpad.com/story_parts/1676597427/images/18ee7b18fd93ad89224912197282.jpg"
+        },
+        {
+          "id": "1676599590",
+          "title": "\"The Letters That Changed Everything\"",
+          "url": "https://www.wattpad.com/1676599590-the-girl-who-noticed-the-letters-that-changed",
+          "created_at": "2026-12-06T12:00:22.000Z",
+          "published_date": "2026-12-06",
+          "caption": "",
+          "word_count": 3298,
+          "cover_url": "https://img.wattpad.com/story_parts/1676599590/images/18ee7d98120617aa175962521623.jpg"
+        },
+        {
+          "id": "1676625539",
+          "title": "\"A Little World of Their Own\"",
+          "url": "https://www.wattpad.com/1676625539-the-girl-who-noticed-a-little-world-of-their-own",
+          "created_at": "2026-12-06T18:53:32.000Z",
+          "published_date": "2026-12-06",
+          "caption": "",
+          "word_count": 5804,
+          "cover_url": "https://img.wattpad.com/story_parts/1676625539/images/18ee840ccff13aff510286046544.jpg"
+        }
+      ]
     }
   ]
 }
