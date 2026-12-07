@@ -188,8 +188,71 @@ h1 {
   line-height: 1.08;
 }
 
-.page-home .brand-row {
+.page-home .home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "copy toggle"
+    "copy art";
+  column-gap: 1.75rem;
+  row-gap: 0.55rem;
+  align-items: start;
+}
+
+.page-home .home-hero-copy {
+  grid-area: copy;
+  align-self: center;
+  min-width: 0;
+}
+
+.page-home .home-hero-copy .eyebrow {
   margin-bottom: 0.35rem;
+}
+
+.page-home .home-hero > #theme-toggle {
+  grid-area: toggle;
+  justify-self: end;
+}
+
+.page-home .masthead-art {
+  grid-area: art;
+  justify-self: end;
+  width: 272px;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgba(31, 26, 22, 0.06),
+    0 10px 24px rgba(70, 46, 22, 0.12);
+}
+
+[data-theme="dark"] .page-home .masthead-art {
+  border-color: rgba(244, 239, 230, 0.2);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 639px) {
+  .page-home .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "toggle"
+      "copy"
+      "art";
+    row-gap: 0.75rem;
+  }
+
+  .page-home .home-hero-copy {
+    align-self: start;
+  }
+
+  .page-home .masthead-art {
+    justify-self: start;
+    width: min(240px, 100%);
+  }
 }
 
 .page-home .lede {
@@ -200,7 +263,7 @@ h1 {
 }
 
 .page-home .masthead {
-  padding: 0.55rem 0 0;
+  padding: 0.55rem 0 1rem;
 }
 
 .page-home .ornament {
