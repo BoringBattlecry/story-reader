@@ -128,6 +128,7 @@
     return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
   }
 
+  // x-articles, x-posts (long posts), and x-posts-and-articles all link out as X.
   function isWattpad(series) {
     return Boolean(series) && (series.source_type === "wattpad" || series.platform === "wattpad");
   }

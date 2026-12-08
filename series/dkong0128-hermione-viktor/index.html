@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story</title>
+  <meta name="description" content="Chapter index for a story in BoringBattlecry's Story Reader.">
+  <meta name="theme-color" content="#f4efe6">
+  <meta property="og:title" content="BoringBattlecry's Story Reader">
+  <meta property="og:description" content="A clean, organized reading index of stories followed and written by BB and friends.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BoringBattlecry's Story Reader">
+  <meta property="og:url" content="https://boringbattlecry.github.io/story-reader/series/dkong0128-hermione-viktor/">
+  <meta property="og:image" content="https://boringbattlecry.github.io/story-reader/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parchment banner for BoringBattlecry's Story Reader, with the title, subtitle, a red-haired reader on a couch, the author names, and the site address.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BoringBattlecry's Story Reader">
+  <meta name="twitter:description" content="A clean, organized reading index of stories followed and written by BB and friends.">
+  <meta name="twitter:image" content="https://boringbattlecry.github.io/story-reader/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Parchment banner for BoringBattlecry's Story Reader, with the title, subtitle, a red-haired reader on a couch, the author names, and the site address.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238f2f2a'/%3E%3Cpath fill='%23f4efe6' d='M8 7h9.2A2.8 2.8 0 0 1 20 9.8V25H11.2A3.2 3.2 0 0 0 8 28.2V7z'/%3E%3Cpath fill='%23f4efe6' d='M20 25h4V9.8A2.8 2.8 0 0 0 21.2 7H20v18z' opacity='.55'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var theme = "light";
+      try {
+        var stored = localStorage.getItem("story-reader.theme");
+        if (stored === "light" || stored === "dark") theme = stored;
+        else if (window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+      } catch (e) {}
+      var root = document.documentElement;
+      root.setAttribute("data-theme", theme);
+      root.style.colorScheme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#141210" : "#f4efe6");
+    })();
+  </script>
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<!--
+  Generic series page. The folder name must match a series id in data/series.json.
+  Copy this file to series/<new-id>/index.html when adding a story.
+  Set og:url to https://boringbattlecry.github.io/story-reader/series/<new-id>/ and leave the rest unchanged.
+-->
+<body class="page-series" data-page="series" data-catalog="../../data/series.json">
+  <a class="skip" href="#chapters">Skip to chapters</a>
+
+  <header class="masthead">
+    <div class="wrap">
+      <div class="brand-row">
+        <a class="back" href="../../index.html">← All Stories</a>
+        <button type="button" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M14.5 2.4a9.2 9.2 0 1 0 7.1 14.6A8.1 8.1 0 0 1 14.5 2.4z"/>
+          </svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="currentColor"/>
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M19.2 4.8l-1.6 1.6M6.4 17.6l-1.6 1.6"/>
+            </g>
+          </svg>
+          <span id="theme-label">Dark theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <p id="status" class="wrap status" role="status">Loading chapters…</p>
+  <noscript>
+    <p class="wrap status">This chapter index needs JavaScript to load the catalog.</p>
+    <style>#status { display: none; }</style>
+  </noscript>
+
+  <main id="app" class="wrap reader" hidden>
+    <header class="reader-head">
+      <div class="reader-copy">
+        <p class="eyebrow" id="series-kicker"></p>
+        <h1 id="series-title"></h1>
+        <p class="series-description" id="series-description"></p>
+        <p id="progress-label" aria-live="polite"></p>
+        <div id="progress-track" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-labelledby="progress-label">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </div>
+      <div class="reader-actions">
+        <a id="author-link" class="button" hidden>Author on X</a>
+        <button type="button" class="button primary" id="continue">Continue reading</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="segment" role="group" aria-label="Filter chapters">
+        <button type="button" data-filter="all" aria-pressed="true">All <span class="count" id="count-all">0</span></button>
+        <button type="button" data-filter="unread" aria-pressed="false">Unread <span class="count" id="count-unread">0</span></button>
+        <button type="button" data-filter="read" aria-pressed="false">Read <span class="count" id="count-read">0</span></button>
+      </div>
+      <label class="search">
+        <span class="visually-hidden">Search chapters</span>
+        <input id="search" type="search" placeholder="Search titles and captions" autocomplete="off" enterkeyhint="search">
+      </label>
+      <label class="sort">
+        <span class="visually-hidden">Sort order</span>
+        <select id="sort">
+          <option value="oldest">Oldest first</option>
+          <option value="newest" selected>Newest first</option>
+        </select>
+      </label>
+    </div>
+
+    <p id="result-count" class="result-count"></p>
+    <div id="chapters" class="chapters"></div>
+    <p id="empty" class="empty" hidden></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Stories stay on X and Wattpad. Marking a chapter read only updates this browser.</p>
+    </div>
+  </footer>
+
+  <script src="../../app.js"></script>
+</body>
+</html>

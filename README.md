@@ -87,7 +87,7 @@ Edit `data/series.json`. Keep the file as JSON (no comments). For X series, chap
 | --- | --- |
 | `series[].id` | Stable id. The folder `series/<id>/` must use this exact id. Reading progress is stored under it. |
 | `author`, `author_handle`, `author_url` | Shown on the index and as the outbound author link. `author_url` must be `http` or `https`. |
-| `source_type` | `x-articles` links out with “Read on X”. `wattpad` links out with “Read on Wattpad” and keeps chapter order. |
+| `source_type` | `x-articles`, `x-posts`, and `x-posts-and-articles` link out with “Read on X”. `x-posts` uses the same X label as long posts. `wattpad` links out with “Read on Wattpad” and keeps chapter order. |
 | `platform`, `completed`, `mature` | Wattpad fields. `completed` shows Ongoing or Completed. `mature: true` shows a Mature badge. Omitted on X series. |
 | `story_cover_url` | Wattpad cover used on the index. X series use the first chapter `cover_url`. |
 | `chapters[].id` | Stable id, unique inside the series. |
