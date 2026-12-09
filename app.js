@@ -368,6 +368,7 @@
 
   // Index only. Pin @BoringBattlecry, then sort other authors by display name.
   // Items inside a group keep the newest-chapter order from seriesByNewest.
+  // Nate's trilogy stays in catalog order: Wedding Day, Honeymoon, First Year.
   function orderAuthorGroups(groups) {
     return groups.map(function (group, index) {
       return { group: group, index: index };
@@ -380,6 +381,17 @@
       return a.index - b.index;
     }).map(function (entry) {
       return entry.group;
+    });
+  }
+
+  function itemsForGroup(group) {
+    if (handleKey(group.handle) !== "cristotheranger") return group.items;
+    var rank = new Map();
+    (catalog.series || []).forEach(function (series, index) {
+      rank.set(series.id, index);
+    });
+    return group.items.slice().sort(function (a, b) {
+      return (rank.get(a.id) || 0) - (rank.get(b.id) || 0);
     });
   }
 
@@ -495,11 +507,12 @@
     var groups = orderAuthorGroups(groupSeries(seriesByNewest(catalog.series)));
     list.replaceChildren();
     groups.forEach(function (group) {
-      var platform = sharedPlatform(group.items);
+      var items = itemsForGroup(group);
+      var platform = sharedPlatform(items);
       var rows = el("div", {
-        className: "author-series" + (group.items.length > 1 ? " is-multi" : "")
+        className: "author-series" + (items.length > 1 ? " is-multi" : "")
       });
-      group.items.forEach(function (series) {
+      items.forEach(function (series) {
         rows.append(seriesRow(series, platform ? "" : platformKey(series)));
       });
       list.append(el("section", {
