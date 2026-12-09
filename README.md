@@ -10,7 +10,7 @@ Link previews use `assets/og-image.png` (1200×630). The portrait on that banner
 
 | Page | Role |
 | --- | --- |
-| `index.html` | Master index, grouped by author. BoringBattlecry stays at the top; every other author group is alphabetical by display name (case-insensitive). Stories inside a group follow that story’s newest chapter (`published_date`, then `created_at`). Each story is a compact row: cover, title, chapter count, total words, status, and “X of Y read”, plus a Continue link. |
+| `index.html` | Master index, grouped by author. BoringBattlecry stays at the top; every other author group is alphabetical by display name (case-insensitive). Stories inside a group follow that story’s newest chapter (`published_date`, then `created_at`), except Nate (@CristoTheRanger), whose trilogy stays in catalog order: Wedding Day, Honeymoon, then First Year of Marriage. Each story is a compact row: cover, title, chapter count, total words, status, and “X of Y read”, plus a Continue link. |
 | `series/<id>/index.html` | Chapter list for one story. Includes **← All Stories** back to the master index. |
 
 The series page reads its id from the folder name (`series/boringbattlecry-x-articles/` loads the series with that `id`). The HTML shell is the same for every story.
