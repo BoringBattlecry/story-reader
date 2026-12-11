@@ -7590,6 +7590,38 @@
           "cover_url": "https://pbs.twimg.com/media/HZDsC7zWIAAOuPK.jpg"
         }
       ]
+    },
+    {
+      "id": "wattpad-gregorylemon-the-forgotten-one-remembers",
+      "title": "The Forgotten One Remembers",
+      "author": "Gregory Lemon",
+      "author_handle": "GregoryLemon",
+      "author_url": "https://www.wattpad.com/user/GregoryLemon",
+      "source_type": "wattpad",
+      "platform": "wattpad",
+      "wattpad_story_id": "421227718",
+      "story_url": "https://www.wattpad.com/story/421227718-the-forgotten-one-remembers",
+      "story_cover_url": "https://img.wattpad.com/cover/421227718-256-k920231.jpg",
+      "completed": false,
+      "mature": false,
+      "tags": [
+        "malfoid",
+        "nevillelongbottom",
+        "shipping"
+      ],
+      "description": "Professor Neville Longbottom wakes up on Halloween 1981. Can he save his parents or the Potters? No. With 140 years of life within him, Neville will set things right but may discover new dangers in the wizarding and muggle worlds.",
+      "chapters": [
+        {
+          "id": "1677702227",
+          "title": "Waking Up",
+          "url": "https://www.wattpad.com/1677702227-the-forgotten-one-remembers-waking-up",
+          "created_at": "2026-12-10T16:40:42.000Z",
+          "published_date": "2026-12-10",
+          "caption": "",
+          "word_count": 1217,
+          "cover_url": "https://img.wattpad.com/story_parts/1677702227/images/18eff16dd272e871999463031061.jpg"
+        }
+      ]
     }
   ]
 }
