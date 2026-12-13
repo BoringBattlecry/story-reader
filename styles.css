@@ -781,6 +781,39 @@ h1 {
   box-shadow: 0 0 0 2px var(--accent);
 }
 
+.chapter.is-comic {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.comic-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.comic-page {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.comic-missing {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.chapter.is-comic .caption {
+  white-space: pre-line;
+}
+
 .chapter .cover,
 .cover-fallback {
   width: 100%;
