@@ -107,6 +107,37 @@
     return any ? total : null;
   }
 
+  // Image comics store every page in image_urls. A missing or unusable list
+  // falls back to cover_url. Prose chapters omit image_urls and keep the thumbnail.
+  function chapterImageUrls(chapter) {
+    var urls = [];
+    if (Array.isArray(chapter.image_urls)) {
+      chapter.image_urls.forEach(function (url) {
+        if (isHttp(url)) urls.push(url);
+      });
+    }
+    if (!urls.length && Array.isArray(chapter.image_urls) && isHttp(chapter.cover_url)) {
+      urls.push(chapter.cover_url);
+    }
+    return urls;
+  }
+
+  function pageCountText(count) {
+    return count === 1 ? "1 page" : count.toLocaleString("en-US") + " pages";
+  }
+
+  function totalPages(series) {
+    var total = 0;
+    var any = false;
+    (series.ordered || []).forEach(function (chapter) {
+      var pages = chapterImageUrls(chapter);
+      if (!pages.length) return;
+      total += pages.length;
+      any = true;
+    });
+    return any ? total : null;
+  }
+
   // Large Wattpad totals (hundreds of thousands of words) stay short on the index.
   // The exact grouped count is exposed as the element's title.
   function formatWordTotal(count) {
@@ -449,9 +480,11 @@
     var percent = progress.total ? Math.round((progress.read / progress.total) * 100) : 0;
     var title = series.title || "Untitled story";
     var words = totalWords(series);
+    var pages = words == null ? totalPages(series) : null;
     var href = seriesHref(series.id);
     var label = title + ", " + chapterCountText(progress.total);
     if (words != null) label += ", " + exactWordLabel(words);
+    else if (pages != null) label += ", " + pageCountText(pages);
     seriesBadgeNodes(series).forEach(function (badge) {
       label += ", " + badge.textContent;
     });
@@ -464,6 +497,11 @@
       addRowMeta(meta, el("span", {
         text: formatWordTotal(words),
         attrs: { title: exactWordLabel(words) }
+      }));
+    } else if (pages != null) {
+      addRowMeta(meta, el("span", {
+        text: pageCountText(pages),
+        attrs: { title: pageCountText(pages) }
       }));
     }
     seriesBadgeNodes(series).forEach(function (badge) {
@@ -611,8 +649,8 @@
     }
 
     empty.hidden = true;
-    chapters.forEach(function (chapter) {
-      host.append(renderChapter(chapter));
+    chapters.forEach(function (chapter, index) {
+      host.append(renderChapter(chapter, index));
     });
   }
 
@@ -623,9 +661,10 @@
     meta.append(node);
   }
 
-  function renderChapter(chapter) {
+  function renderChapter(chapter, displayIndex) {
     var read = isRead(active.id, chapter.id);
     var words = positiveCount(chapter.word_count);
+    var pages = chapterImageUrls(chapter);
     var meta = el("p", { className: "meta" });
     var published = formatDate(chapter.published_date);
     if (published) addMeta(meta, el("time", { text: published, attrs: { datetime: chapter.published_date } }));
@@ -635,6 +674,8 @@
         text: "~" + readingMinutes(words) + " min read",
         attrs: { title: "Estimated at " + WORDS_PER_MINUTE + " words per minute" }
       }));
+    } else if (pages.length) {
+      addMeta(meta, el("span", { text: pageCountText(pages.length) }));
     }
 
     var kicker = el("p", { className: "chapter-kicker" });
@@ -650,42 +691,69 @@
         })
       : el("span", { className: "read-link", text: "Link unavailable" });
 
+    var body = el("div", {
+      className: "chapter-body",
+      children: [
+        kicker,
+        el("h2", { className: "chapter-title", text: chapter.title || "Untitled chapter", attrs: { id: "title-" + chapter.id, tabindex: "-1" } }),
+        meta.childNodes.length ? meta : null,
+        caption ? el("p", { className: "caption", text: caption }) : null,
+        el("div", {
+          className: "chapter-actions",
+          children: [
+            el("button", {
+              className: "read-toggle",
+              text: read ? "Mark as unread" : "Mark as read",
+              attrs: {
+                type: "button",
+                id: "toggle-" + chapter.id,
+                "data-toggle": chapter.id,
+                "aria-pressed": read ? "true" : "false"
+              }
+            }),
+            link
+          ]
+        })
+      ]
+    });
+
     return el("article", {
-      className: "chapter",
+      className: pages.length ? "chapter is-comic" : "chapter",
       attrs: {
         id: "chapter-" + chapter.id,
         "data-read": read ? "true" : "false",
         "data-chapter": chapter.id
       },
-      children: [
-        coverNode(chapter),
-        el("div", {
-          className: "chapter-body",
-          children: [
-            kicker,
-            el("h2", { className: "chapter-title", text: chapter.title || "Untitled chapter", attrs: { id: "title-" + chapter.id, tabindex: "-1" } }),
-            meta.childNodes.length ? meta : null,
-            caption ? el("p", { className: "caption", text: caption }) : null,
-            el("div", {
-              className: "chapter-actions",
-              children: [
-                el("button", {
-                  className: "read-toggle",
-                  text: read ? "Mark as unread" : "Mark as read",
-                  attrs: {
-                    type: "button",
-                    id: "toggle-" + chapter.id,
-                    "data-toggle": chapter.id,
-                    "aria-pressed": read ? "true" : "false"
-                  }
-                }),
-                link
-              ]
-            })
-          ]
-        })
-      ]
+      children: pages.length ? [body, comicGallery(chapter, pages, displayIndex)] : [coverNode(chapter), body]
     });
+  }
+
+  function comicGallery(chapter, urls, displayIndex) {
+    var gallery = el("div", { className: "comic-pages" });
+    var title = chapter.title || "Comic";
+    urls.forEach(function (url, index) {
+      var alt = urls.length > 1
+        ? title + ", page " + (index + 1) + " of " + urls.length
+        : title;
+      var image = el("img", {
+        className: "comic-page",
+        attrs: {
+          src: url,
+          alt: alt,
+          loading: displayIndex > 1 || index > 0 ? "lazy" : "eager",
+          decoding: "async",
+          referrerpolicy: "no-referrer"
+        }
+      });
+      image.addEventListener("error", function () {
+        image.replaceWith(el("p", {
+          className: "comic-missing",
+          text: "Page " + (index + 1) + " could not be loaded."
+        }));
+      });
+      gallery.append(image);
+    });
+    return gallery;
   }
 
   function coverNode(chapter) {

@@ -10,7 +10,7 @@ Link previews use `assets/og-image.png` (1200×630). The portrait on that banner
 
 | Page | Role |
 | --- | --- |
-| `index.html` | Master index, grouped by author. BoringBattlecry stays at the top; every other author group is alphabetical by display name (case-insensitive). Stories inside a group follow that story’s newest chapter (`published_date`, then `created_at`), except Nate (@CristoTheRanger), whose trilogy stays in catalog order: Wedding Day, Honeymoon, then First Year of Marriage. Each story is a compact row: cover, title, chapter count, total words, status, and “X of Y read”, plus a Continue link. |
+| `index.html` | Master index, grouped by author. BoringBattlecry stays at the top; every other author group is alphabetical by display name (case-insensitive). Stories inside a group follow that story’s newest chapter (`published_date`, then `created_at`), except Nate (@CristoTheRanger), whose trilogy stays in catalog order: Wedding Day, Honeymoon, then First Year of Marriage. Each story is a compact row: cover, title, chapter count, total words (or total pages, when the story has image pages and no positive word count), status, and “X of Y read”, plus a Continue link. |
 | `series/<id>/index.html` | Chapter list for one story. Includes **← All Stories** back to the master index. |
 
 The series page reads its id from the folder name (`series/boringbattlecry-x-articles/` loads the series with that `id`). The HTML shell is the same for every story.
@@ -36,7 +36,7 @@ Open `http://localhost:8000/`, then open a story. The chapter page should load s
 
 ## What the chapter page does
 
-- Chapter numbers, title, published date, caption, word count, and estimated reading time (230 words per minute, only when `word_count` is a positive number). X series are numbered in publication order. Wattpad series keep the catalog order.
+- Chapter numbers, title, published date, caption, word count, and estimated reading time (230 words per minute, only when `word_count` is a positive number). A chapter with no positive word count and an `image_urls` list shows “N pages” instead, and the card shows every image in that list (or `cover_url` when none of those URLs can be used). X series are numbered in publication order. Wattpad series keep the catalog order.
 - **Read on X** or **Read on Wattpad** opens the original post in a new tab. The author link uses `author_url`.
 - Light and dark themes. The first visit follows `prefers-color-scheme`; the toggle stores `light` or `dark` in `localStorage` and applies on both pages.
 - Reading progress in `localStorage`: mark a chapter read or unread, see “X of Y read” on the story page and on its index row, filter All / Unread / Read, and search titles and captions. The sort control defaults to **Newest first**. **Oldest first** is still the reading order. Choosing a sort applies for that view only; it is not stored. On X series, newest-first is most recent `published_date`, then `created_at`. On Wattpad series and A Different Kind of Bravery, newest-first reverses the catalog order. It does not sort those by date, and it does not renumber chapters.
@@ -95,8 +95,9 @@ Edit `data/series.json`. Keep the file as JSON (no comments). For X series, chap
 | `published_date` | `YYYY-MM-DD`. This is the date on the card. |
 | `created_at` | ISO timestamp used as a tiebreaker when two chapters share a date. |
 | `caption` | Blurb under the title. An empty string hides it. |
-| `word_count` | Number, or `null` when unknown. `null` hides both the count and the reading time. |
+| `word_count` | Number, or `null` when unknown. A positive number shows the count and the reading time. `null` and `0` hide both. `0` with `image_urls` shows “N pages” instead, and a story whose chapters are all like that shows a page total on the index instead of a word total. |
 | `cover_url` | Optional image URL, or `null`. A failed image falls back to the chapter number. On the index, X series use the first available chapter cover. |
+| `image_urls` | Optional list of image URLs for an image chapter, such as a comic. The chapter card shows each `http` or `https` URL, full width, in order. If the list is present but none of the URLs can be used, the card uses `cover_url`. Prose chapters omit this field and keep the small cover thumbnail. |
 
 ### Add a story
 
