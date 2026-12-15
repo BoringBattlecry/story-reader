@@ -415,6 +415,17 @@ h1 {
   font-size: 0.84rem;
 }
 
+.author-wattpad {
+  font-size: 0.84rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.author-wattpad:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
 .author-series {
   display: grid;
   gap: 0.28rem;
