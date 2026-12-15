@@ -3594,6 +3594,16 @@
           "caption": "",
           "word_count": 26337,
           "cover_url": "https://img.wattpad.com/cover/419676466-256-k690690.jpg"
+        },
+        {
+          "id": "1678816064",
+          "title": "How Are the Mighty Fallen",
+          "url": "https://www.wattpad.com/1678816064-harry-potter-and-the-girl-of-fire-how-are-the",
+          "created_at": "2026-12-15T16:56:20.000Z",
+          "published_date": "2026-12-15",
+          "caption": "",
+          "word_count": 22708,
+          "cover_url": "https://img.wattpad.com/cover/419676466-256-k690690.jpg"
         }
       ]
     },
@@ -9005,6 +9015,16 @@
           "caption": "",
           "word_count": 5934,
           "cover_url": "https://img.wattpad.com/story_parts/1677875507/images/18f0337f90cc6359246450185444.jpg"
+        },
+        {
+          "id": "1678808466",
+          "title": "For You",
+          "url": "https://www.wattpad.com/1678808466-the-star-that-guides-the-boy-who-lived-for-you",
+          "created_at": "2026-12-15T16:42:54.000Z",
+          "published_date": "2026-12-15",
+          "caption": "",
+          "word_count": 6365,
+          "cover_url": "https://img.wattpad.com/story_parts/1678808466/images/18f179bb6aaa007d947465070509.png"
         }
       ]
     },
@@ -9159,6 +9179,38 @@
           "caption": "",
           "word_count": 12342,
           "cover_url": "https://img.wattpad.com/cover/420174945-256-k303001.jpg"
+        }
+      ]
+    },
+    {
+      "id": "legyarn6480-little-hogwarts-adventures",
+      "title": "Little Hogwarts Adventures",
+      "author": "Legyarn",
+      "author_handle": "@Legyarn6480",
+      "author_url": "https://x.com/Legyarn6480",
+      "source_type": "x-posts",
+      "tags": [
+        "harrypotter",
+        "nevillelongbottom",
+        "lunalovegood",
+        "comics"
+      ],
+      "description": "Illustrated comics by Legyarn exploring Neville and Luna's earlier Hogwarts years, a side project for The Girl Who Noticed, posted on X.",
+      "chapters": [
+        {
+          "id": "2132867749189718119",
+          "title": "The Great Trevor Escape",
+          "url": "https://x.com/Legyarn6480/status/2132867749189718119",
+          "created_at": "2026-12-15T15:57:52.000Z",
+          "published_date": "2026-12-15",
+          "caption": "I’ve started a little side project for The Girl Who Noticed! \n\nIntroducing Little Hogwarts Adventures — a series of illustrated comics exploring Neville and Luna’s earlier school years.\n\nI wanted to create something fun that gives readers a chance to get to know these characters beyond the main story. Little adventures filled with humour, friendship, magical mishaps and heartfelt moments, showing who they were before everything else unfolded.\n\nEach comic will tell its own little story, with recurring jokes, familiar faces and callbacks along the way.\n\nWe’re starting with Neville’s first year, and naturally, Trevor has already started causing trouble. 😂\n\nI hope you’ll enjoy following these little adventures as much as I enjoy creating them!\n\nAnd if you haven’t read The Girl Who Noticed yet, perhaps this will be your introduction. 💜\n\nRead the original story:\nhttps://t.co/1nvwjQb57G\n\n#TheGirlWhoNoticed #Malfoid #Malfoidverse #AIArt #Fanart #Fanfic #NevilleAndLuna",
+          "word_count": 0,
+          "cover_url": "https://pbs.twimg.com/media/HZl36cxWcAIHzVi.jpg",
+          "image_urls": [
+            "https://pbs.twimg.com/media/HZl36cxWcAIHzVi.jpg",
+            "https://pbs.twimg.com/media/HZl36c3WUAAFkp8.jpg",
+            "https://pbs.twimg.com/media/HZl36csWQAAjLGZ.jpg"
+          ]
         }
       ]
     }
