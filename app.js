@@ -177,6 +177,33 @@
     return el("span", { className: "platform-badge platform-" + key, text: name });
   }
 
+  // Optional companion to an X series. Other Wattpad stories already link out
+  // through their chapter URLs, so this stays off unless wattpad_url is set.
+  function wattpadUrls(items) {
+    var seen = Object.create(null);
+    var urls = [];
+    items.forEach(function (series) {
+      var url = series && series.wattpad_url;
+      if (!isHttp(url) || seen[url]) return;
+      seen[url] = true;
+      urls.push(url);
+    });
+    return urls;
+  }
+
+  function wattpadLink(url, className) {
+    return el("a", {
+      className: className,
+      text: "Wattpad",
+      attrs: {
+        href: url,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        "aria-label": "Wattpad story"
+      }
+    });
+  }
+
   function sharedPlatform(items) {
     if (!items.length) return "";
     var key = platformKey(items[0]);
@@ -553,17 +580,21 @@
       items.forEach(function (series) {
         rows.append(seriesRow(series, platform ? "" : platformKey(series)));
       });
+      var head = [
+        el("h3", { className: "author-name", text: group.author }),
+        platform ? platformBadge(platform) : null
+      ];
+      wattpadUrls(items).forEach(function (url) {
+        head.push(wattpadLink(url, "author-wattpad"));
+      });
+      if (group.handle) head.push(el("p", { className: "author-handle", text: group.handle }));
       list.append(el("section", {
         className: "author-block",
         attrs: { "aria-label": group.author },
         children: [
           el("div", {
             className: "author-head",
-            children: [
-              el("h3", { className: "author-name", text: group.author }),
-              platform ? platformBadge(platform) : null,
-              group.handle ? el("p", { className: "author-handle", text: group.handle }) : null
-            ]
+            children: head
           }),
           rows
         ]
@@ -606,6 +637,20 @@
     } else {
       authorLink.hidden = true;
       authorLink.removeAttribute("href");
+    }
+
+    var wattpad = $("wattpad-link");
+    if (isHttp(active.wattpad_url)) {
+      if (!wattpad) {
+        wattpad = wattpadLink(active.wattpad_url, "button");
+        wattpad.id = "wattpad-link";
+        authorLink.insertAdjacentElement("afterend", wattpad);
+      }
+      wattpad.hidden = false;
+      wattpad.href = active.wattpad_url;
+    } else if (wattpad) {
+      wattpad.hidden = true;
+      wattpad.removeAttribute("href");
     }
 
     var next = active.ordered.find(function (chapter) {
