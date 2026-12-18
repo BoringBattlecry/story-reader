@@ -9686,6 +9686,47 @@
           ]
         }
       ]
+    },
+    {
+      "id": "storiesforroad-holly-potter",
+      "title": "Holly Potter",
+      "author": "Stories for the Road",
+      "author_handle": "@StoriesforRoad",
+      "author_url": "https://x.com/StoriesforRoad",
+      "source_type": "x-articles",
+      "description": "Holly Potter (\"The Girl Who Lived\") Harry Potter fanfiction drabbles by @StoriesforRoad on X: an abandoned \"What If?\" concept in which Harry is born a girl, Holly, in an enemies-to-lovers romance with Draco Malfoy. Includes early-draft scenes from the original story brief and a new Yule Ball drabble.",
+      "chapters": [
+        {
+          "id": "2132631203714871672",
+          "title": "A Story Left Untold",
+          "url": "https://x.com/StoriesforRoad/status/2132631203714871672",
+          "created_at": "2026-12-15T00:17:55.000Z",
+          "published_date": "2026-12-14",
+          "caption": "Holly Potter has attracted some unexpected interest, so I dug into the archives! \n\nHere's a complete scene from my original story brief. It's an early draft of a tale that never quite got told.\n\nHope you enjoy this glimpse of what might have been!",
+          "word_count": 656,
+          "cover_url": "https://pbs.twimg.com/media/HZifx0PWcAAFxtb.jpg"
+        },
+        {
+          "id": "2133394592275828863",
+          "title": "A Thorn in His Side",
+          "url": "https://x.com/StoriesforRoad/status/2133394592275828863",
+          "created_at": "2026-12-17T02:51:22.000Z",
+          "published_date": "2026-12-16",
+          "caption": "Going through the brief again, I found another early draft of a scene.  Totally not my style, but I guess a few of these scenes spoke to me enough at the time to fully write them.\n\nStill very early draft and obviously never pursued.\n\nImage is new. though",
+          "word_count": 1048,
+          "cover_url": "https://pbs.twimg.com/media/HZtWgEsWUAANuuf.jpg"
+        },
+        {
+          "id": "2133548959872221346",
+          "title": "Practically My Sister",
+          "url": "https://x.com/StoriesforRoad/status/2133548959872221346",
+          "created_at": "2026-12-17T13:04:46.000Z",
+          "published_date": "2026-12-17",
+          "caption": "More Holly Potter drabbles. Unlike the previous two, this one is new, thanks in part to my middle daughter demanding to know how Draco and Holly ended up at the Yule Ball together.\n\nHopefully she ... and all of you out there enjoy it!",
+          "word_count": 358,
+          "cover_url": "https://pbs.twimg.com/media/HZvg6ruXoAAzuRR.jpg"
+        }
+      ]
     }
   ]
 }
