@@ -37,7 +37,7 @@ Open `http://localhost:8000/`, then open a story. The chapter page should load s
 ## What the chapter page does
 
 - Chapter numbers, title, published date, caption, word count, and estimated reading time (230 words per minute, only when `word_count` is a positive number). A chapter with no positive word count and an `image_urls` list shows “N pages” instead, and the card shows every image in that list (or `cover_url` when none of those URLs can be used). X series are numbered in publication order. Wattpad series keep the catalog order.
-- **Read on X** or **Read on Wattpad** opens the original post in a new tab. The author link uses `author_url`. A series may also set `wattpad_url`; that story is a **Wattpad** link beside the author link, and in the author’s section on the index.
+- **Read on X** or **Read on Wattpad** opens the original post in a new tab. The author link uses `author_url`. A series may also set `wattpad_url`; that story is a **Wattpad** link beside the author link, and in the author’s section on the index. An X chapter may set its own `wattpad_url`; the card then shows **Read on Wattpad** beside **Read on X**.
 - Light and dark themes. The first visit follows `prefers-color-scheme`; the toggle stores `light` or `dark` in `localStorage` and applies on both pages.
 - Reading progress in `localStorage`: mark a chapter read or unread, see “X of Y read” on the story page and on its index row, filter All / Unread / Read, and search titles and captions. The sort control defaults to **Newest first**. **Oldest first** is still the reading order. Choosing a sort applies for that view only; it is not stored. On X series, newest-first is most recent `published_date`, then `created_at`. On Wattpad series and A Different Kind of Bravery, newest-first reverses the catalog order. It does not sort those by date, and it does not renumber chapters.
 - **Continue reading** jumps to the earliest unread chapter in reading order. The sort control does not change that.
@@ -93,6 +93,7 @@ Edit `data/series.json`. Keep the file as JSON (no comments). For X series, chap
 | `story_cover_url` | Wattpad cover used on the index. X series use the first chapter `cover_url`. |
 | `chapters[].id` | Stable id, unique inside the series. |
 | `url` | “Read on X” or “Read on Wattpad” target. Must be `http` or `https`. |
+| `chapters[].wattpad_url` | Optional `http` or `https` mirror on an X chapter. The card shows **Read on Wattpad** beside **Read on X**. Omitted on Wattpad series, which already use `url`. |
 | `published_date` | `YYYY-MM-DD`. This is the date on the card. |
 | `created_at` | ISO timestamp used as a tiebreaker when two chapters share a date. |
 | `caption` | Blurb under the title. An empty string hides it. |

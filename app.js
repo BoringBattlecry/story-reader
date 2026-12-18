@@ -735,6 +735,15 @@
           attrs: { href: chapter.url, target: "_blank", rel: "noopener noreferrer" }
         })
       : el("span", { className: "read-link", text: "Link unavailable" });
+    // Optional per-chapter mirror. Series-level wattpad_url stays the story link
+    // beside the author. Wattpad series already label chapter.url as Wattpad.
+    var wattpadChapter = !isWattpad(active) && isHttp(chapter.wattpad_url)
+      ? el("a", {
+          className: "read-link",
+          text: "Read on Wattpad",
+          attrs: { href: chapter.wattpad_url, target: "_blank", rel: "noopener noreferrer" }
+        })
+      : null;
 
     var body = el("div", {
       className: "chapter-body",
@@ -756,7 +765,8 @@
                 "aria-pressed": read ? "true" : "false"
               }
             }),
-            link
+            link,
+            wattpadChapter
           ]
         })
       ]
