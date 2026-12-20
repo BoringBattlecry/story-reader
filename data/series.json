@@ -9929,6 +9929,68 @@
           "cover_url": "https://pbs.twimg.com/media/HZvg6ruXoAAzuRR.jpg"
         }
       ]
+    },
+    {
+      "id": "iampadg-i-should-be-so-lucky",
+      "title": "I Should Be So Lucky",
+      "author": "QXR Game Master",
+      "author_handle": "@iampadg",
+      "author_url": "https://x.com/iampadg",
+      "source_type": "x-posts-and-articles",
+      "description": "A Ron Weasley/Pansy Parkinson (Ronsy) Harry Potter fanfiction by @iampadg, set six years after the Battle of Hogwarts, beginning at Harry and Dracey's wedding.",
+      "chapters": [
+        {
+          "id": "2134304288142926169",
+          "title": "Chapter 1 – A Splendid Affair",
+          "url": "https://x.com/iampadg/status/2134304288142926169",
+          "created_at": "2026-12-19T15:06:10.000Z",
+          "published_date": "2026-12-19",
+          "caption": "",
+          "word_count": 2076,
+          "cover_url": "https://pbs.twimg.com/media/HZ6Mt3daQAEgO6q.jpg"
+        },
+        {
+          "id": "2134307094874779862",
+          "title": "Chapter 2: The Morning After",
+          "url": "https://x.com/iampadg/status/2134307094874779862",
+          "created_at": "2026-12-19T15:17:19.000Z",
+          "published_date": "2026-12-19",
+          "caption": "",
+          "word_count": 1344,
+          "cover_url": "https://pbs.twimg.com/media/HZ6TQK_aEAA-e-e.jpg"
+        },
+        {
+          "id": "2134468266584367579",
+          "title": "Chapter 3: A Minor Scandal",
+          "url": "https://x.com/iampadg/status/2134468266584367579",
+          "created_at": "2026-12-20T01:57:45.000Z",
+          "published_date": "2026-12-19",
+          "caption": "",
+          "word_count": 2285,
+          "cover_url": "https://pbs.twimg.com/media/HZ8l13HbgAAq3YS.jpg"
+        }
+      ]
+    },
+    {
+      "id": "iampadg-the-dark-mark",
+      "title": "The Dark Mark",
+      "author": "QXR Game Master",
+      "author_handle": "@iampadg",
+      "author_url": "https://x.com/iampadg",
+      "source_type": "x-posts",
+      "description": "A Harry/Draceana Malfoid one-shot by @iampadg, posted inline on X.",
+      "chapters": [
+        {
+          "id": "2116223219464290806",
+          "title": "The Dark Mark",
+          "url": "https://x.com/iampadg/status/2116223219464290806",
+          "created_at": "2026-10-30T17:38:27.000Z",
+          "published_date": "2026-10-30",
+          "caption": "",
+          "word_count": 1609,
+          "cover_url": null
+        }
+      ]
     }
   ]
 }
