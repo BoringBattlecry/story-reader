@@ -9196,6 +9196,19 @@
           "image_urls": [
             "https://pbs.twimg.com/media/HZ8fdXqbkAASR6E.jpg"
           ]
+        },
+        {
+          "id": "2134664880536141879",
+          "title": "Showing off her Christmas super ppwer.",
+          "url": "https://x.com/CliffC27812/status/2134664880536141879",
+          "created_at": "2026-12-20T14:59:02.000Z",
+          "published_date": "2026-12-20",
+          "caption": "#malfoid\nShowing off her Christmas super ppwer.",
+          "word_count": 0,
+          "cover_url": "https://pbs.twimg.com/media/HZ_aPdcaQAA7bIR.jpg",
+          "image_urls": [
+            "https://pbs.twimg.com/media/HZ_aPdcaQAA7bIR.jpg"
+          ]
         }
       ]
     },
@@ -9877,6 +9890,40 @@
           "caption": "",
           "word_count": 12342,
           "cover_url": "https://img.wattpad.com/cover/420174945-256-k303001.jpg"
+        }
+      ]
+    },
+    {
+      "id": "wattpad-marfigdan-the-lion-and-the-serpent-a-value-of-blood-a-harry",
+      "title": "The Lion and the Serpent - A Value of Blood: A Harry Potter and Draconia Malfoy",
+      "author": "Hulk7d3",
+      "author_handle": "Marfigdan",
+      "author_url": "https://www.wattpad.com/user/Marfigdan",
+      "source_type": "wattpad",
+      "platform": "wattpad",
+      "wattpad_story_id": "421681443",
+      "story_url": "https://www.wattpad.com/story/421681443-the-lion-and-the-serpent-a-value-of-blood-a-harry",
+      "story_cover_url": "https://img.wattpad.com/cover/421681443-256-k784352.jpg",
+      "completed": false,
+      "mature": false,
+      "tags": [
+        "draconiamalfoid",
+        "draconiamalfoy",
+        "harry",
+        "malfoid",
+        "potter"
+      ],
+      "description": "Sequel to \"The Lion and The Serpent\". As Voldemort returns and the wizarding world grows increasingly divided, Harry Potter finds himself estranged from Draconia Malfoy, the girl he loves.",
+      "chapters": [
+        {
+          "id": "1679886490",
+          "title": "CHAPTER 01 - TORMENT",
+          "url": "https://www.wattpad.com/1679886490-the-lion-and-the-serpent-a-value-of-blood-a-harry",
+          "created_at": "2026-12-20T16:33:59Z",
+          "published_date": "2026-12-20",
+          "caption": "",
+          "word_count": 14222,
+          "cover_url": "https://img.wattpad.com/story_parts/1679886490/images/18f303679b710039768297991635.png"
         }
       ]
     },
