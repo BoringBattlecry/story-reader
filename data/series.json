@@ -10573,6 +10573,58 @@
           "cover_url": null
         }
       ]
+    },
+    {
+      "id": "wattpad-mattredegar-the-price-of-bravery",
+      "title": "The Price of Bravery",
+      "author": "Mathias",
+      "author_handle": "@mattredegar",
+      "author_url": "https://x.com/mattredegar",
+      "source_type": "wattpad",
+      "platform": "wattpad",
+      "wattpad_story_id": "421817507",
+      "story_url": "https://www.wattpad.com/story/421817507-the-price-of-bravery",
+      "story_cover_url": "https://img.wattpad.com/cover/421817507-256-k31754.jpg",
+      "completed": false,
+      "mature": false,
+      "tags": [
+        "angst",
+        "bloodtraitor",
+        "dark",
+        "drama",
+        "enemiestolovers",
+        "fanfiction",
+        "femdraco",
+        "gryffindor",
+        "harrypotter",
+        "harrypotterau",
+        "harrypotterfanfiction",
+        "hogwarts",
+        "malfoid",
+        "pansyparkinson",
+        "rarepair",
+        "romance",
+        "ronsy",
+        "ronweasley",
+        "ronxpansy",
+        "secondwizardingwar",
+        "slytherin",
+        "war",
+        "wizardingworld"
+      ],
+      "description": "This is a direct sequel to \"A Different Kind of Bravery\" in my profile.\n\nRon and Pansy have endured many trials during the events of the Tri-Wizard Tournament. Yet with the return of Voldemort and on the precipice of the 2nd Wizarding War, will what they have endure until the end?\n\nDisclaimer: Art is AI (I'm no artist). The written work is the product of my human mind typed with my human hands. All mistakes are entirely my fault.",
+      "chapters": [
+        {
+          "id": "1680553028",
+          "title": "A Mother's Sacrifice",
+          "url": "https://www.wattpad.com/1680553028-the-price-of-bravery-a-mother%27s-sacrifice",
+          "created_at": "2026-12-23T19:57:05Z",
+          "published_date": "2026-12-23",
+          "caption": "",
+          "word_count": 5194,
+          "cover_url": "https://img.wattpad.com/cover/421817507-256-k31754.jpg"
+        }
+      ]
     }
   ]
 }
