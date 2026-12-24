@@ -744,8 +744,14 @@
           attrs: { href: chapter.wattpad_url, target: "_blank", rel: "noopener noreferrer" }
         })
       : null;
-    // Hosted copies exist only for the site owner's own X Articles.
-    var hostedChapter = active.id === "boringbattlecry-x-articles"
+    // Hosted copies exist for the site owner's X Articles and for Legyarn's
+    // cataloged stories, which the author allowed this site to host.
+    var hostedSeries = {
+      "boringbattlecry-x-articles": true,
+      "wattpad-legyarn-the-girl-who-noticed": true,
+      "legyarn6480-little-hogwarts-adventures": true
+    };
+    var hostedChapter = hostedSeries[active.id]
       ? el("a", {
           className: "read-link",
           text: "Read here",
