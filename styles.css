@@ -947,8 +947,8 @@ footer[lang="zh-Hans"] {
   width: min(40rem, calc(100% - 2rem));
   margin: 0 auto;
   padding: 1.35rem 0 3rem;
-  border-top: 1px solid var(--line);
-  color: var(--ink);
+  color: var(--bg);
+  caret-color: var(--bg);
   font-family: var(--serif), "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "WenQuanYi Micro Hei", "Droid Sans Fallback", serif;
   font-size: 1.05rem;
   line-height: 1.7;
@@ -958,9 +958,25 @@ footer[lang="zh-Hans"] p + p {
   margin-top: 1.05rem;
 }
 
-footer[lang="zh-Hans"] a {
-  color: var(--accent);
-  text-underline-offset: 0.16em;
+footer[lang="zh-Hans"] a,
+footer[lang="zh-Hans"] a:link,
+footer[lang="zh-Hans"] a:visited,
+footer[lang="zh-Hans"] a:hover,
+footer[lang="zh-Hans"] a:active,
+footer[lang="zh-Hans"] a:focus,
+footer[lang="zh-Hans"] a:focus-visible {
+  color: var(--bg);
+  background: transparent;
+  text-decoration: none;
+  outline: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+footer[lang="zh-Hans"] ::selection,
+footer[lang="zh-Hans"] a::selection {
+  background: var(--bg);
+  color: var(--bg);
 }
 
 .story-main {
