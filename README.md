@@ -1,6 +1,6 @@
 # BoringBattlecry's Story Reader
 
-A fast, static reading index for stories published as X Articles and on Wattpad. The master page lists every story in `data/series.json`. Each story has its own chapter page. Progress stays in this browser, and every chapter links out to the original post on X or Wattpad. BoringBattlecry's own X Articles also have hosted reading pages on this site, with the original text and inline pictures.
+A fast, static reading index for stories published as X Articles and on Wattpad. The master page lists every story in `data/series.json`. Each story has its own chapter page. Progress stays in this browser, and every chapter links out to the original post on X or Wattpad. BoringBattlecry's own X Articles, Legyarn's Wattpad story *The Girl Who Noticed*, and Legyarn's *Little Hogwarts Adventures* comics also have hosted reading pages on this site, with the original text and pictures.
 
 There is no build step and no dependency. Paths are relative, so GitHub Pages can serve the repository from `https://boringbattlecry.github.io/story-reader/` without rewriting URLs.
 
@@ -12,7 +12,7 @@ Link previews use `assets/og-image.png` (1200×630). The portrait on that banner
 | --- | --- |
 | `index.html` | Master index, grouped by author. BoringBattlecry stays at the top; every other author group is alphabetical by display name (case-insensitive). Stories inside a group follow that story’s newest chapter (`published_date`, then `created_at`), except Nate (@CristoTheRanger), whose trilogy stays in catalog order: Wedding Day, Honeymoon, then First Year of Marriage. Each story is a compact row: cover, title, chapter count, total words (or total pages, when the story has image pages and no positive word count), status, and “X of Y read”, plus a Continue link. |
 | `series/<id>/index.html` | Chapter list for one story. Includes **← All Stories** back to the master index. |
-| `read/<chapter id>/index.html` | Hosted reading page for one of BoringBattlecry's X Articles. Other authors' chapters stay link-out only. |
+| `read/<chapter id>/index.html` | Hosted reading page for one of BoringBattlecry's X Articles, a chapter of Legyarn's *The Girl Who Noticed*, or a *Little Hogwarts Adventures* comic. Other authors' chapters stay link-out only. |
 
 The series page reads its id from the folder name (`series/boringbattlecry-x-articles/` loads the series with that `id`). The HTML shell is the same for every story.
 
@@ -38,7 +38,7 @@ Open `http://localhost:8000/`, then open a story. The chapter page should load s
 ## What the chapter page does
 
 - Chapter numbers, title, published date, caption, word count, and estimated reading time (230 words per minute, only when `word_count` is a positive number). A chapter with no positive word count and an `image_urls` list shows “N pages” instead, and the card shows every image in that list (or `cover_url` when none of those URLs can be used). X series are numbered in publication order. Wattpad series keep the catalog order.
-- **Read on X** or **Read on Wattpad** opens the original post in a new tab. The author link uses `author_url`. A series may also set `wattpad_url`; that story is a **Wattpad** link beside the author link, and in the author’s section on the index. An X chapter may set its own `wattpad_url`; the card then shows **Read on Wattpad** beside **Read on X**. On BoringBattlecry's X Articles, each card also shows **Read here**, which opens the hosted page at `read/<chapter id>/`.
+- **Read on X** or **Read on Wattpad** opens the original post in a new tab. The author link uses `author_url`. A series may also set `wattpad_url`; that story is a **Wattpad** link beside the author link, and in the author’s section on the index. An X chapter may set its own `wattpad_url`; the card then shows **Read on Wattpad** beside **Read on X**. On BoringBattlecry's X Articles and on Legyarn's two series, each card also shows **Read here**, which opens the hosted page at `read/<chapter id>/`.
 - Light and dark themes. The first visit follows `prefers-color-scheme`; the toggle stores `light` or `dark` in `localStorage` and applies on both pages.
 - Reading progress in `localStorage`: mark a chapter read or unread, see “X of Y read” on the story page and on its index row, filter All / Unread / Read, and search titles and captions. The sort control defaults to **Newest first**. **Oldest first** is still the reading order. Choosing a sort applies for that view only; it is not stored. On X series, newest-first is most recent `published_date`, then `created_at`. On Wattpad series and A Different Kind of Bravery, newest-first reverses the catalog order. It does not sort those by date, and it does not renumber chapters.
 - **Continue reading** jumps to the earliest unread chapter in reading order. The sort control does not change that.
@@ -110,3 +110,5 @@ Edit `data/series.json`. Keep the file as JSON (no comments). For X series, chap
 Add a chapter by appending an object to that series’ `chapters`. Reload; no other file needs to change.
 
 Hosted pages for `boringbattlecry-x-articles` are generated with `python3 tools/build-hosted-chapters.py`. That script reads each original X Article through the public fxtwitter copy, stores the cover and inline images under `read/<chapter id>/images/`, and writes `read/<chapter id>/index.html`. After adding a chapter to that series, run the script so the new hosted page and the previous/next links stay in reading order.
+
+Hosted pages for `wattpad-legyarn-the-girl-who-noticed` and `legyarn6480-little-hogwarts-adventures` are generated with `python3 tools/build-legyarn-hosted-chapters.py`. That script reads each Wattpad chapter from the public storytext copy, stores chapter covers and inline pictures locally, and reads each comic post through the public fxtwitter copy so the comic images can be stored in reading order. After adding a chapter to either series, run the script so the new hosted page and the previous/next links stay in reading order.

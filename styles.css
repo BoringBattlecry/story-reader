@@ -888,6 +888,10 @@ h1 {
   line-height: 1.5;
 }
 
+.page-read .caption {
+  white-space: pre-line;
+}
+
 .chapter-actions {
   display: flex;
   flex-wrap: wrap;
