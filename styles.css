@@ -939,6 +939,30 @@ h1 {
   font-size: 0.95rem;
 }
 
+.page-home .site-footer {
+  padding-bottom: 1.15rem;
+}
+
+footer[lang="zh-Hans"] {
+  width: min(40rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.35rem 0 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--serif), "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "WenQuanYi Micro Hei", "Droid Sans Fallback", serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+footer[lang="zh-Hans"] p + p {
+  margin-top: 1.05rem;
+}
+
+footer[lang="zh-Hans"] a {
+  color: var(--accent);
+  text-underline-offset: 0.16em;
+}
+
 .story-main {
   padding: 0.4rem 0 1rem;
 }
@@ -1027,6 +1051,10 @@ h3.story-heading {
     width: min(var(--wrap), calc(100% - 1.25rem));
   }
 
+  footer[lang="zh-Hans"] {
+    width: min(40rem, calc(100% - 1.25rem));
+  }
+
   .reader-head {
     display: block;
   }
@@ -1099,7 +1127,8 @@ h3.story-heading {
   .read-toggle,
   .back,
   .story-nav,
-  .site-footer {
+  .site-footer,
+  footer[lang="zh-Hans"] {
     display: none !important;
   }
 
