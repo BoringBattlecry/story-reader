@@ -744,6 +744,14 @@
           attrs: { href: chapter.wattpad_url, target: "_blank", rel: "noopener noreferrer" }
         })
       : null;
+    // Hosted copies exist only for the site owner's own X Articles.
+    var hostedChapter = active.id === "boringbattlecry-x-articles"
+      ? el("a", {
+          className: "read-link",
+          text: "Read here",
+          attrs: { href: "../../read/" + encodeURIComponent(chapter.id) + "/" }
+        })
+      : null;
 
     var body = el("div", {
       className: "chapter-body",
@@ -765,6 +773,7 @@
                 "aria-pressed": read ? "true" : "false"
               }
             }),
+            hostedChapter,
             link,
             wattpadChapter
           ]
