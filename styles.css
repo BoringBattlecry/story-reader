@@ -640,6 +640,7 @@ h1 {
   color: var(--muted);
   font-size: 1.08rem;
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 #progress-label {
