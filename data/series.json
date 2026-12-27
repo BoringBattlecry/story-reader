@@ -4891,7 +4891,7 @@
       "wattpad_story_id": "420835372",
       "story_url": "https://www.wattpad.com/story/420835372-a-world-where-we-never-existed",
       "story_cover_url": "https://img.wattpad.com/cover/420835372-256-k343943.jpg",
-      "completed": false,
+      "completed": true,
       "mature": false,
       "tags": [
         "alternateuniverse",
@@ -10559,6 +10559,44 @@
           "caption": "",
           "word_count": 6212,
           "cover_url": "https://img.wattpad.com/story_parts/1679877083/images/18f2ffc5ffbd8355704740735755.png"
+        }
+      ]
+    },
+    {
+      "id": "wattpad-kanzaki_nami-wizard-chess-on-my-mind",
+      "title": "Wizard Chess On My Mind",
+      "author": "Kanzaki Nami",
+      "author_handle": "kanzaki_nami",
+      "author_url": "https://www.wattpad.com/user/kanzaki_nami",
+      "source_type": "wattpad",
+      "platform": "wattpad",
+      "wattpad_story_id": "421775175",
+      "story_url": "https://www.wattpad.com/story/421775175-wizard-chess-on-my-mind",
+      "story_cover_url": "https://img.wattpad.com/cover/421775175-256-k950803.jpg",
+      "completed": false,
+      "mature": true,
+      "tags": [
+        "halfbloodprince",
+        "harrypotter",
+        "hogwarts",
+        "hospital",
+        "pansyparkinson",
+        "pansyxron",
+        "recovery",
+        "ronsy",
+        "ronweasley"
+      ],
+      "description": "Every Thursday for the last four years, Pansy Parkinson played chess with Ron Weasley. It was their best kept secret and it turned into a favourite pastime.\n\nThen on his seventeenth birthday, they made a toast with a glass of mead. Turns out, the mead was poisoned.\n\nRon got the bezoar in thirty seconds. It saved his life. Pansy got hers in three minutes after. It makes all the difference.\n\nNow she lies in St Mungo's. Her hands won't listen, her words come out wrong, and her mind is full of static. She keeps waiting for Thursday but she doesn't know why. I remembers there was a boy and she was supposed to tell him something.\n\nAll she has left is -rhn-",
+      "chapters": [
+        {
+          "id": "1680335256",
+          "title": "Happy Birthday, Weasley",
+          "url": "https://www.wattpad.com/1680335256-wizard-chess-on-my-mind-happy-birthday-weasley",
+          "created_at": "2026-12-27T12:43:18Z",
+          "published_date": "2026-12-27",
+          "caption": "",
+          "word_count": 5492,
+          "cover_url": "https://img.wattpad.com/story_parts/1680335256/images/18f41b332d279d0b579751792792.jpg"
         }
       ]
     },
