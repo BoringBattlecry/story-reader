@@ -161,6 +161,7 @@
 
   // x-articles, x-posts (long posts), and x-posts-and-articles all link out as X.
   // plasticskillet is a download-page source and must not be labeled as X.
+  // ao3 is Archive of Our Own and must not be labeled as X or Wattpad.
   function isWattpad(series) {
     return Boolean(series) && (series.source_type === "wattpad" || series.platform === "wattpad");
   }
@@ -169,9 +170,14 @@
     return Boolean(series) && (series.source_type === "plasticskillet" || series.platform === "plasticskillet");
   }
 
+  function isAo3(series) {
+    return Boolean(series) && (series.source_type === "ao3" || series.platform === "ao3");
+  }
+
   function platformKey(series) {
     if (isWattpad(series)) return "wattpad";
     if (isPlasticSkillet(series)) return "plasticskillet";
+    if (isAo3(series)) return "ao3";
     return "x";
   }
 
@@ -179,11 +185,12 @@
     var key = platformKey(series);
     if (key === "wattpad") return "Wattpad";
     if (key === "plasticskillet") return "Plastic Skillet";
+    if (key === "ao3") return "AO3";
     return "X";
   }
 
   function platformBadge(key) {
-    var name = key === "wattpad" ? "Wattpad" : key === "plasticskillet" ? "Plastic Skillet" : "X";
+    var name = key === "wattpad" ? "Wattpad" : key === "plasticskillet" ? "Plastic Skillet" : key === "ao3" ? "AO3" : "X";
     return el("span", { className: "platform-badge platform-" + key, text: name });
   }
 
@@ -192,6 +199,7 @@
   function authorPlatformName(series) {
     var url = String((series && series.author_url) || "");
     if (/wattpad\.com/i.test(url)) return "Wattpad";
+    if (/archiveofourown\.org/i.test(url)) return "AO3";
     if (/(?:^|\/\/|\.)(?:x|twitter)\.com\//i.test(url)) return "X";
     return platformName(series);
   }
@@ -271,10 +279,11 @@
   // A Different Kind of Bravery is already in part order. Part 2 is dated a day
   // before Part 1, so that series must keep the catalog sequence.
   // Wattpad parts are the story order. Their dates are not, so never sort them by date.
+  // AO3 chapters are already in reading order, and several can share a date.
   function preservesCatalogOrder(series) {
     if (!series) return false;
     if (series.id === "mattredegar-a-different-kind-of-bravery") return true;
-    return isWattpad(series);
+    return isWattpad(series) || isAo3(series);
   }
 
   function withNumbers(chapters, preserveOrder) {
