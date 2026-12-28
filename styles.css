@@ -1045,6 +1045,10 @@ h3.story-heading {
   font-size: 1.28rem;
 }
 
+h4.story-heading {
+  font-size: 1.16rem;
+}
+
 .story-nav {
   display: flex;
   flex-wrap: wrap;

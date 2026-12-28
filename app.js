@@ -162,6 +162,7 @@
   // x-articles, x-posts (long posts), and x-posts-and-articles all link out as X.
   // plasticskillet is a download-page source and must not be labeled as X.
   // ao3 is Archive of Our Own and must not be labeled as X or Wattpad.
+  // googledocs is a published Google Doc and must not be labeled as Wattpad.
   function isWattpad(series) {
     return Boolean(series) && (series.source_type === "wattpad" || series.platform === "wattpad");
   }
@@ -174,10 +175,15 @@
     return Boolean(series) && (series.source_type === "ao3" || series.platform === "ao3");
   }
 
+  function isGoogleDocs(series) {
+    return Boolean(series) && (series.source_type === "googledocs" || series.platform === "googledocs");
+  }
+
   function platformKey(series) {
     if (isWattpad(series)) return "wattpad";
     if (isPlasticSkillet(series)) return "plasticskillet";
     if (isAo3(series)) return "ao3";
+    if (isGoogleDocs(series)) return "googledocs";
     return "x";
   }
 
@@ -186,11 +192,12 @@
     if (key === "wattpad") return "Wattpad";
     if (key === "plasticskillet") return "Plastic Skillet";
     if (key === "ao3") return "AO3";
+    if (key === "googledocs") return "Google Docs";
     return "X";
   }
 
   function platformBadge(key) {
-    var name = key === "wattpad" ? "Wattpad" : key === "plasticskillet" ? "Plastic Skillet" : key === "ao3" ? "AO3" : "X";
+    var name = key === "wattpad" ? "Wattpad" : key === "plasticskillet" ? "Plastic Skillet" : key === "ao3" ? "AO3" : key === "googledocs" ? "Google Docs" : "X";
     return el("span", { className: "platform-badge platform-" + key, text: name });
   }
 
@@ -280,10 +287,11 @@
   // before Part 1, so that series must keep the catalog sequence.
   // Wattpad parts are the story order. Their dates are not, so never sort them by date.
   // AO3 chapters are already in reading order, and several can share a date.
+  // Guardbro's Google Docs books are listed in reading order.
   function preservesCatalogOrder(series) {
     if (!series) return false;
     if (series.id === "mattredegar-a-different-kind-of-bravery") return true;
-    return isWattpad(series) || isAo3(series);
+    return isWattpad(series) || isAo3(series) || isGoogleDocs(series);
   }
 
   function withNumbers(chapters, preserveOrder) {
@@ -773,12 +781,13 @@
         })
       : null;
     // Hosted copies exist for the site owner's X Articles, for Legyarn's
-    // cataloged stories, and for gremfoid's cartoon posts.
+    // cataloged stories, for gremfoid's cartoon posts, and for Guardbro's books.
     var hostedSeries = {
       "boringbattlecry-x-articles": true,
       "wattpad-legyarn-the-girl-who-noticed": true,
       "legyarn6480-little-hogwarts-adventures": true,
-      "gremfoid-gremfoids-cartoons": true
+      "gremfoid-gremfoids-cartoons": true,
+      "wattpad-guardbro-harry-potter-and-the-sorcerers-tsundere": true
     };
     var hostedChapter = hostedSeries[active.id]
       ? el("a", {
