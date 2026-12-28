@@ -1,6 +1,6 @@
 # BoringBattlecry's Story Reader
 
-A fast, static reading index for stories published as X Articles and on Wattpad. The master page lists every story in `data/series.json`. Each story has its own chapter page. Progress stays in this browser, and every chapter links out to the original post on X or Wattpad. BoringBattlecry's own X Articles, Legyarn's Wattpad story *The Girl Who Noticed*, and Legyarn's *Little Hogwarts Adventures* comics also have hosted reading pages on this site, with the original text and pictures.
+A fast, static reading index for stories published as X Articles, on Wattpad, and as Plastic Skillet download pages. The master page lists every story in `data/series.json`. Each story has its own chapter page. Progress stays in this browser, and every chapter links out to the original post on X or Wattpad, or to the Plastic Skillet download page. BoringBattlecry's own X Articles, Legyarn's Wattpad story *The Girl Who Noticed*, and Legyarn's *Little Hogwarts Adventures* comics also have hosted reading pages on this site, with the original text and pictures.
 
 There is no build step and no dependency. Paths are relative, so GitHub Pages can serve the repository from `https://boringbattlecry.github.io/story-reader/` without rewriting URLs.
 
@@ -38,7 +38,7 @@ Open `http://localhost:8000/`, then open a story. The chapter page should load s
 ## What the chapter page does
 
 - Chapter numbers, title, published date, caption, word count, and estimated reading time (230 words per minute, only when `word_count` is a positive number). A chapter with no positive word count and an `image_urls` list shows “N pages” instead, and the card shows every image in that list (or `cover_url` when none of those URLs can be used). X series are numbered in publication order. Wattpad series keep the catalog order.
-- **Read on X** or **Read on Wattpad** opens the original post in a new tab. The author link uses `author_url`. A series may also set `wattpad_url`; that story is a **Wattpad** link beside the author link, and in the author’s section on the index. An X chapter may set its own `wattpad_url`; the card then shows **Read on Wattpad** beside **Read on X**. On BoringBattlecry's X Articles and on Legyarn's two series, each card also shows **Read here**, which opens the hosted page at `read/<chapter id>/`.
+- **Read on X**, **Read on Wattpad**, or **Read on Plastic Skillet** opens the original post or download page in a new tab. The author link uses `author_url`, and its label follows that URL: X or Wattpad. A series may also set `wattpad_url`; that story is a **Wattpad** link beside the author link, and in the author’s section on the index. An X chapter may set its own `wattpad_url`; the card then shows **Read on Wattpad** beside **Read on X**. On BoringBattlecry's X Articles and on Legyarn's two series, each card also shows **Read here**, which opens the hosted page at `read/<chapter id>/`.
 - Light and dark themes. The first visit follows `prefers-color-scheme`; the toggle stores `light` or `dark` in `localStorage` and applies on both pages.
 - Reading progress in `localStorage`: mark a chapter read or unread, see “X of Y read” on the story page and on its index row, filter All / Unread / Read, and search titles and captions. The sort control defaults to **Newest first**. **Oldest first** is still the reading order. Choosing a sort applies for that view only; it is not stored. On X series, newest-first is most recent `published_date`, then `created_at`. On Wattpad series and A Different Kind of Bravery, newest-first reverses the catalog order. It does not sort those by date, and it does not renumber chapters.
 - **Continue reading** jumps to the earliest unread chapter in reading order. The sort control does not change that.
@@ -89,11 +89,11 @@ Edit `data/series.json`. Keep the file as JSON (no comments). For X series, chap
 | `series[].id` | Stable id. The folder `series/<id>/` must use this exact id. Reading progress is stored under it. |
 | `author`, `author_handle`, `author_url` | Shown on the index and as the outbound author link. `author_url` must be `http` or `https`. |
 | `wattpad_url` | Optional `http` or `https` link to a Wattpad story, labeled **Wattpad**. Shown beside the X label in that author’s index section and beside the author link on the story page. |
-| `source_type` | `x-articles`, `x-posts`, and `x-posts-and-articles` link out with “Read on X”. `x-posts` uses the same X label as long posts. `wattpad` links out with “Read on Wattpad” and keeps chapter order. |
+| `source_type` | `x-articles`, `x-posts`, and `x-posts-and-articles` link out with “Read on X”. `x-posts` uses the same X label as long posts. `wattpad` links out with “Read on Wattpad” and keeps chapter order. `plasticskillet` links out with “Read on Plastic Skillet”. |
 | `platform`, `completed`, `mature` | Wattpad fields. `completed` shows Ongoing or Completed. `mature: true` shows a Mature badge. Omitted on X series. |
 | `story_cover_url` | Wattpad cover used on the index. X series use the first chapter `cover_url`. |
 | `chapters[].id` | Stable id, unique inside the series. |
-| `url` | “Read on X” or “Read on Wattpad” target. Must be `http` or `https`. |
+| `url` | “Read on X”, “Read on Wattpad”, or “Read on Plastic Skillet” target. Must be `http` or `https`. |
 | `chapters[].wattpad_url` | Optional `http` or `https` mirror on an X chapter. The card shows **Read on Wattpad** beside **Read on X**. Omitted on Wattpad series, which already use `url`. |
 | `published_date` | `YYYY-MM-DD`. This is the date on the card. |
 | `created_at` | ISO timestamp used as a tiebreaker when two chapters share a date. |

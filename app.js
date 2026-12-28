@@ -160,21 +160,40 @@
   }
 
   // x-articles, x-posts (long posts), and x-posts-and-articles all link out as X.
+  // plasticskillet is a download-page source and must not be labeled as X.
   function isWattpad(series) {
     return Boolean(series) && (series.source_type === "wattpad" || series.platform === "wattpad");
   }
 
+  function isPlasticSkillet(series) {
+    return Boolean(series) && (series.source_type === "plasticskillet" || series.platform === "plasticskillet");
+  }
+
   function platformKey(series) {
-    return isWattpad(series) ? "wattpad" : "x";
+    if (isWattpad(series)) return "wattpad";
+    if (isPlasticSkillet(series)) return "plasticskillet";
+    return "x";
   }
 
   function platformName(series) {
-    return isWattpad(series) ? "Wattpad" : "X";
+    var key = platformKey(series);
+    if (key === "wattpad") return "Wattpad";
+    if (key === "plasticskillet") return "Plastic Skillet";
+    return "X";
   }
 
   function platformBadge(key) {
-    var name = key === "wattpad" ? "Wattpad" : "X";
+    var name = key === "wattpad" ? "Wattpad" : key === "plasticskillet" ? "Plastic Skillet" : "X";
     return el("span", { className: "platform-badge platform-" + key, text: name });
+  }
+
+  // Author pages can live on a different site from the chapters, as with
+  // Plastic Skillet books whose author_url is the writer's X profile.
+  function authorPlatformName(series) {
+    var url = String((series && series.author_url) || "");
+    if (/wattpad\.com/i.test(url)) return "Wattpad";
+    if (/(?:^|\/\/|\.)(?:x|twitter)\.com\//i.test(url)) return "X";
+    return platformName(series);
   }
 
   // Optional companion to an X series. Other Wattpad stories already link out
@@ -633,7 +652,7 @@
       authorLink.href = active.author_url;
       authorLink.setAttribute("target", "_blank");
       authorLink.setAttribute("rel", "noopener noreferrer");
-      authorLink.textContent = (active.author_handle || active.author || "Author") + " on " + platformName(active);
+      authorLink.textContent = (active.author_handle || active.author || "Author") + " on " + authorPlatformName(active);
     } else {
       authorLink.hidden = true;
       authorLink.removeAttribute("href");
