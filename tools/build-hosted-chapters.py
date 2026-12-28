@@ -291,13 +291,13 @@ def page_html(chapter: dict, article: dict, body: str, cover_name: str | None, p
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(title)} · BoringBattlecry's Story Reader</title>
+  <title>{html.escape(title)} · The Malfoiding Malfoiders Story Reader</title>
   <meta name="description" content="{html.escape(description)}">
   <meta name="theme-color" content="#f4efe6">
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(description)}">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="BoringBattlecry's Story Reader">
+  <meta property="og:site_name" content="The Malfoiding Malfoiders Story Reader">
   <meta property="og:url" content="{SITE}/read/{html.escape(post_id)}/">
   <meta property="og:image" content="{html.escape(og_image)}">
   <meta name="twitter:card" content="summary_large_image">
