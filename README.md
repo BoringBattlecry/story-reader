@@ -1,4 +1,4 @@
-# BoringBattlecry's Story Reader
+# The Malfoiding Malfoiders Story Reader
 
 A fast, static reading index for stories published as X Articles, on Wattpad, and as Plastic Skillet download pages. The master page lists every story in `data/series.json`. Each story has its own chapter page. Progress stays in this browser, and every chapter links out to the original post on X or Wattpad, or to the Plastic Skillet download page. BoringBattlecry's own X Articles, Legyarn's Wattpad story *The Girl Who Noticed*, and Legyarn's *Little Hogwarts Adventures* comics also have hosted reading pages on this site, with the original text and pictures.
 
@@ -56,7 +56,7 @@ Edit `data/series.json`. Keep the file as JSON (no comments). For X series, chap
 
 ```json
 {
-  "site_title": "BoringBattlecry's Story Reader",
+  "site_title": "The Malfoiding Malfoiders Story Reader",
   "description": "Short introduction shown under the site title.",
   "series": [
     {
