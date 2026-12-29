@@ -9381,6 +9381,19 @@
           "image_urls": [
             "https://pbs.twimg.com/media/Haq684VbgAAypBK.jpg"
           ]
+        },
+        {
+          "id": "2137947752202113382",
+          "title": "Malfoid goes to America",
+          "url": "https://x.com/CliffC27812/status/2137947752202113382",
+          "created_at": "2026-12-29T16:23:59.000Z",
+          "published_date": "2026-12-29",
+          "caption": "#malfoid goes to America. This'll be a long one. So strap in for the next 2 days.",
+          "word_count": 0,
+          "cover_url": "https://pbs.twimg.com/media/HauD00FbcAQI3xb.jpg",
+          "image_urls": [
+            "https://pbs.twimg.com/media/HauD00FbcAQI3xb.jpg"
+          ]
         }
       ]
     },
@@ -24961,6 +24974,51 @@
           "image_urls": [
             "read/2137757022078816426/images/HarWrO7WkAAdrLE.webp"
           ]
+        },
+        {
+          "id": "2137951220350284281",
+          "title": "Malfoid cartoon, 2026-12-29",
+          "url": "https://x.com/kamikazeeai_art/status/2137951220350284281",
+          "created_at": "2026-12-29T16:37:46.000Z",
+          "published_date": "2026-12-29",
+          "caption": "#malfoid",
+          "word_count": 0,
+          "cover_url": "read/2137951220350284281/images/HauHRlCWIAMAjKZ.webp",
+          "image_urls": [
+            "read/2137951220350284281/images/HauHRlCWIAMAjKZ.webp",
+            "read/2137951220350284281/images/HauHSNeWAAAYKBX.webp",
+            "read/2137951220350284281/images/HauHSygXAAEz-Nb.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wattpad-neilcell-malfoid-confronts-dumbledore-on-the-astronomy",
+      "title": "Malfoid Confronts Dumbledore on the Astronomy Tower",
+      "author": "David Ford",
+      "author_handle": "@NeilCell",
+      "author_url": "https://x.com/NeilCell",
+      "source_type": "wattpad",
+      "platform": "wattpad",
+      "wattpad_story_id": "422061665",
+      "story_url": "https://www.wattpad.com/story/422061665-malfoid-confronts-dumbledore-on-the-astronomy",
+      "story_cover_url": "https://img.wattpad.com/cover/422061665-256-k557100.jpg",
+      "completed": false,
+      "mature": false,
+      "tags": [
+        "malfoid"
+      ],
+      "description": "Dumbledore's last moments on the Astronomy Tower in Half-Blood Prince.",
+      "chapters": [
+        {
+          "id": "1681954622",
+          "title": "Malfoid Confronts Dumbledore on the Astronomy Tower",
+          "url": "https://www.wattpad.com/1681954622-malfoid-confronts-dumbledore-on-the-astronomy",
+          "created_at": "2026-12-29T15:06:55Z",
+          "published_date": "2026-12-29",
+          "caption": "",
+          "word_count": 5236,
+          "cover_url": "https://img.wattpad.com/story_parts/1681954622/images/18f5c18303d30029670916844124.jpg"
         }
       ]
     }
