@@ -797,12 +797,13 @@
         })
       : null;
     // Hosted copies exist for the site owner's X Articles, for Legyarn's
-    // cataloged stories, for gremfoid's cartoon posts, for Kamikazee's
-    // cartoon posts, and for Guardbro's books.
+    // cataloged stories, for PeterC's Wattpad story, for gremfoid's cartoon
+    // posts, for Kamikazee's cartoon posts, and for Guardbro's books.
     var hostedSeries = {
       "boringbattlecry-x-articles": true,
       "wattpad-legyarn-the-girl-who-noticed": true,
       "legyarn6480-little-hogwarts-adventures": true,
+      "wattpad-nomoontwo-draconia-malfoy-and-the-boy-who-said-no": true,
       "gremfoid-gremfoids-cartoons": true,
       "kamikazeeai-art-cartoons": true,
       "wattpad-guardbro-harry-potter-and-the-sorcerers-tsundere": true
