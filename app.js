@@ -57,6 +57,22 @@
     return typeof url === "string" && /^https?:\/\//i.test(url);
   }
 
+  // Hosted archives may store site-root-relative image paths such as
+  // read/<chapter id>/images/<file>.webp so covers keep working if X media URLs break.
+  function isLocalImage(url) {
+    return typeof url === "string" && /^read\/[A-Za-z0-9._-]+\/images\/[A-Za-z0-9._-]+$/.test(url);
+  }
+
+  function isImageSrc(url) {
+    return isHttp(url) || isLocalImage(url);
+  }
+
+  function resolveImageSrc(url) {
+    if (!isLocalImage(url)) return url;
+    if (page === "series") return "../../" + url;
+    return url;
+  }
+
   function el(tag, options) {
     var node = document.createElement(tag);
     var opts = options || {};
@@ -113,11 +129,11 @@
     var urls = [];
     if (Array.isArray(chapter.image_urls)) {
       chapter.image_urls.forEach(function (url) {
-        if (isHttp(url)) urls.push(url);
+        if (isImageSrc(url)) urls.push(resolveImageSrc(url));
       });
     }
-    if (!urls.length && Array.isArray(chapter.image_urls) && isHttp(chapter.cover_url)) {
-      urls.push(chapter.cover_url);
+    if (!urls.length && Array.isArray(chapter.image_urls) && isImageSrc(chapter.cover_url)) {
+      urls.push(resolveImageSrc(chapter.cover_url));
     }
     return urls;
   }
@@ -490,11 +506,11 @@
   }
 
   function coverUrl(series) {
-    if (isHttp(series.story_cover_url)) return series.story_cover_url;
+    if (isImageSrc(series.story_cover_url)) return resolveImageSrc(series.story_cover_url);
     var found = "";
     (series.ordered || []).some(function (chapter) {
-      if (isHttp(chapter.cover_url)) {
-        found = chapter.cover_url;
+      if (isImageSrc(chapter.cover_url)) {
+        found = resolveImageSrc(chapter.cover_url);
         return true;
       }
       return false;
@@ -781,12 +797,14 @@
         })
       : null;
     // Hosted copies exist for the site owner's X Articles, for Legyarn's
-    // cataloged stories, for gremfoid's cartoon posts, and for Guardbro's books.
+    // cataloged stories, for gremfoid's cartoon posts, for Kamikazee's
+    // cartoon posts, and for Guardbro's books.
     var hostedSeries = {
       "boringbattlecry-x-articles": true,
       "wattpad-legyarn-the-girl-who-noticed": true,
       "legyarn6480-little-hogwarts-adventures": true,
       "gremfoid-gremfoids-cartoons": true,
+      "kamikazeeai-art-cartoons": true,
       "wattpad-guardbro-harry-potter-and-the-sorcerers-tsundere": true
     };
     var hostedChapter = hostedSeries[active.id]
@@ -825,14 +843,18 @@
       ]
     });
 
+    // A long hosted comic archive cannot paint every panel on the chapter list.
+    // Kamikazee's 906 cartoons keep full local pages on the reader, and the
+    // series list shows a lazy-loaded cover thumbnail instead.
+    var showGallery = pages.length && active.id !== "kamikazeeai-art-cartoons";
     return el("article", {
-      className: pages.length ? "chapter is-comic" : "chapter",
+      className: showGallery ? "chapter is-comic" : "chapter",
       attrs: {
         id: "chapter-" + chapter.id,
         "data-read": read ? "true" : "false",
         "data-chapter": chapter.id
       },
-      children: pages.length ? [body, comicGallery(chapter, pages, displayIndex)] : [coverNode(chapter), body]
+      children: showGallery ? [body, comicGallery(chapter, pages, displayIndex)] : [coverNode(chapter), body]
     });
   }
 
@@ -850,7 +872,7 @@
           alt: alt,
           loading: displayIndex > 1 || index > 0 ? "lazy" : "eager",
           decoding: "async",
-          referrerpolicy: "no-referrer"
+          referrerpolicy: isHttp(url) ? "no-referrer" : null
         }
       });
       image.addEventListener("error", function () {
@@ -866,13 +888,13 @@
 
   function coverNode(chapter) {
     var frame = el("div", { className: "cover-frame", attrs: { "aria-hidden": "true" } });
-    if (isHttp(chapter.cover_url)) {
+    if (isImageSrc(chapter.cover_url)) {
       var image = el("img", {
         className: "cover",
         attrs: {
-          src: chapter.cover_url,
+          src: resolveImageSrc(chapter.cover_url),
           alt: "",
-          loading: chapter.number > 4 ? "lazy" : "eager",
+          loading: active.id === "kamikazeeai-art-cartoons" || chapter.number > 4 ? "lazy" : "eager",
           decoding: "async"
         }
       });
