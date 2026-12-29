@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="page-home" data-page="home" data-catalog="data/series.json">
-  <a class="skip" href="#stories">Skip to stories</a>
+  <a class="skip" href="#authors">Skip to authors</a>
 
   <header class="masthead">
     <div class="wrap home-hero">
@@ -81,11 +81,27 @@
   </noscript>
 
   <main id="app" class="wrap stories" hidden>
+    <div class="home-toolbar">
+      <label class="search">
+        <span class="visually-hidden">Search authors and stories</span>
+        <input id="home-search" type="search" placeholder="Search authors and stories" autocomplete="off" enterkeyhint="search">
+      </label>
+      <button type="button" id="show-all-stories" class="show-all-stories" aria-pressed="false">Show all stories</button>
+    </div>
     <div class="section-head">
-      <h2 id="stories">Stories</h2>
+      <h2 id="authors">Authors</h2>
       <p id="story-count" class="story-count"></p>
     </div>
-    <div id="story-list"></div>
+    <div id="author-grid" class="author-grid"></div>
+    <p id="author-empty" class="empty" hidden></p>
+    <section id="stories" class="home-stories" hidden>
+      <div class="home-stories-head">
+        <div id="stories-heading" class="home-stories-heading"></div>
+        <a class="back-to-authors" href="#authors">Back to top / All authors</a>
+      </div>
+      <div id="story-list"></div>
+      <p id="story-empty" class="empty" hidden></p>
+    </section>
   </main>
 
   <footer class="site-footer">
