@@ -442,6 +442,18 @@
     return best;
   }
 
+  function isHiddenSeries(series) {
+    return Boolean(series && series.hidden === true);
+  }
+
+  // Index rendering uses only listed series. Hidden series stay in the catalog
+  // so their series pages and hosted books still open from a direct URL.
+  function listedSeries() {
+    return (catalog.series || []).filter(function (series) {
+      return !isHiddenSeries(series);
+    });
+  }
+
   // Render-only. catalog.series and data/series.json stay in file order.
   function seriesByNewest(seriesList) {
     return seriesList.map(function (series, index) {
@@ -621,7 +633,8 @@
 
   function renderHome() {
     var list = $("story-list");
-    var groups = orderAuthorGroups(groupSeries(seriesByNewest(catalog.series)));
+    var listed = listedSeries();
+    var groups = orderAuthorGroups(groupSeries(seriesByNewest(listed)));
     list.replaceChildren();
     groups.forEach(function (group) {
       var items = itemsForGroup(group);
@@ -652,7 +665,7 @@
         ]
       }));
     });
-    var count = catalog.series.length;
+    var count = listed.length;
     $("story-count").textContent = count === 1 ? "1 story" : count + " stories";
     $("site-title").textContent = catalog.site_title || "Story Reader";
     $("site-description").textContent = catalog.description || "";

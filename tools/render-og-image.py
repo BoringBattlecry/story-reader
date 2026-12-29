@@ -51,6 +51,8 @@ def author_names(catalog: dict) -> list[str]:
     groups: list[tuple[str, str]] = []
     seen: set[tuple[str, str]] = set()
     for series in catalog.get("series") or []:
+        if series.get("hidden") is True:
+            continue
         author = str(series.get("author") or "").strip()
         handle = str(series.get("author_handle") or "").strip()
         name = author or handle.lstrip("@")
