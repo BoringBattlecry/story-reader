@@ -811,7 +811,9 @@
       : null;
     // Hosted copies exist for the site owner's X Articles, for Legyarn's
     // cataloged stories, for PeterC's Wattpad story, for gremfoid's cartoon
-    // posts, for Kamikazee's cartoon posts, and for Guardbro's books.
+    // posts, for Kamikazee's cartoon posts, for Guardbro's books, for Eol
+    // Mittnacht's Ronsy series, and for the hosted Wattpad and dual
+    // X/Wattpad stories added with those series.
     var hostedSeries = {
       "boringbattlecry-x-articles": true,
       "wattpad-legyarn-the-girl-who-noticed": true,
@@ -819,7 +821,29 @@
       "wattpad-nomoontwo-draconia-malfoy-and-the-boy-who-said-no": true,
       "gremfoid-gremfoids-cartoons": true,
       "kamikazeeai-art-cartoons": true,
-      "wattpad-guardbro-harry-potter-and-the-sorcerers-tsundere": true
+      "wattpad-guardbro-harry-potter-and-the-sorcerers-tsundere": true,
+      "wattpad-lazandlaffi-draconia-malfoy-the-snake-and-the-lion": true,
+      "wattpad-mattredegar-the-price-of-bravery": true,
+      "mattredegar-a-different-kind-of-bravery": true,
+      "mattredegar-an-orphan-among-vipers": true,
+      "wattpad-outlauzhe-the-golden-stag-the-silver-peacook-year-one-pride": true,
+      "wattpad-rdiavolos-harry-potter-and-the-caged-snake-a-malfoid": true,
+      "wattpad-geagaia-harry-potter-and-the-girl-among-the-snakes": true,
+      "wattpad-tintillor-harry-potter-and-the-emerald-sisters": true,
+      "wattpad-fiction8619-a-world-where-we-never-existed": true,
+      "wattpad-fiction8619-where-love-takes-root": true,
+      "wattpad-fiction8619-the-porcelain-princess-and-the-master-of-death": true,
+      "wattpad-fiction8619-taste-like-you": true,
+      "wattpad-fiction8619-untold-tales-the-hotter-side-of-hogwarts": true,
+      "wattpad-fiction8619-blush-first-kiss-later-18": true,
+      "wattpad-fiction8619-the-arcana-between-us": true,
+      "wattpad-kanzaki_nami-the-star-that-guides-the-boy-who-lived": true,
+      "wattpad-kanzaki_nami-wizard-chess-on-my-mind": true,
+      "wattpad-gregorylemon-the-forgotten-one-remembers": true,
+      "wattpad-marfigdan-the-lion-and-the-serpent-a-harry-potter-fanfic": true,
+      "wattpad-marfigdan-the-lion-and-the-serpent-a-value-of-blood-a-harry": true,
+      "luckhaver-the-long-game": true,
+      "eolmittnacht-ronsy": true
     };
     var hostedChapter = hostedSeries[active.id]
       ? el("a", {
