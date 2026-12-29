@@ -809,11 +809,8 @@
           attrs: { href: chapter.wattpad_url, target: "_blank", rel: "noopener noreferrer" }
         })
       : null;
-    // Hosted copies exist for the site owner's X Articles, for Legyarn's
-    // cataloged stories, for PeterC's Wattpad story, for gremfoid's cartoon
-    // posts, for Kamikazee's cartoon posts, for Guardbro's books, for Eol
-    // Mittnacht's Ronsy series, and for the hosted Wattpad and dual
-    // X/Wattpad stories added with those series.
+    // Hosted copies exist for every cataloged series, including the
+    // remaining authors added after the earlier Wattpad and Ronsy batch.
     var hostedSeries = {
       "boringbattlecry-x-articles": true,
       "wattpad-legyarn-the-girl-who-noticed": true,
@@ -843,7 +840,37 @@
       "wattpad-marfigdan-the-lion-and-the-serpent-a-harry-potter-fanfic": true,
       "wattpad-marfigdan-the-lion-and-the-serpent-a-value-of-blood-a-harry": true,
       "luckhaver-the-long-game": true,
-      "eolmittnacht-ronsy": true
+      "eolmittnacht-ronsy": true,
+      "dkong0128-harry-draconia": true,
+      "dkong0128-ron-pansy": true,
+      "dkong0128-hermione-viktor": true,
+      "dkong0128-ginny": true,
+      "ao3-sketchie71-the-girl-who-loved": true,
+      "cliffc27812-cliffs-comics": true,
+      "cristotheranger-harry-potter-and-his-first-year-of-marriage": true,
+      "cristotheranger-harry-potter-and-his-honeymoon": true,
+      "cristotheranger-harry-potter-and-his-wedding-day": true,
+      "iampadg-i-should-be-so-lucky": true,
+      "iampadg-the-dark-mark": true,
+      "plasticskillet-harry-potter-and-the-serpents-heart": true,
+      "plasticskillet-practical-self-defense-for-young-wizards": true,
+      "shamasharan-defence-against-the-dark-arts": true,
+      "shamasharan-dracena-malfoid-serial": true,
+      "shamasharan-great-american-vacation": true,
+      "storiesforroad-holly-potter": true,
+      "veydrick-love-at-second-sight": true,
+      "wattpad-neilcell-but-i-am-the-chosen-one": true,
+      "wattpad-neilcell-malfoid-accepts-the-yule-ball-invitation-pansy": true,
+      "wattpad-neilcell-malfoid-confronts-dumbledore-on-the-astronomy": true,
+      "wattpad-neilcell-malfoid-in-the-chamber-basilisk-battle": true,
+      "wattpad-neilcell-sectumsempra-on-her-heart": true,
+      "wattpad-nomdyplume-enthralled-at-the-ball": true,
+      "wattpad-nomdyplume-greens-for-the-gold": true,
+      "wattpad-nomdyplume-lessons-my-dada-professors-taught-me": true,
+      "wattpad-nomdyplume-malfoids-from-another-world": true,
+      "wattpad-nomdyplume-my-father-must-never-hear-about-this": true,
+      "wattpad-nomdyplume-not-a-story-the-galleon-landed-on-tails": true,
+      "wattpad-nomdyplume-snake-charmer": true
     };
     var hostedChapter = hostedSeries[active.id]
       ? el("a", {
