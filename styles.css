@@ -282,11 +282,194 @@ h1 {
 }
 
 .page-home .section-head {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.75rem;
 }
 
 .page-home .section-head h2 {
   font-size: 1.3rem;
+}
+
+.home-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.15rem 0 1rem;
+}
+
+.show-all-stories {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+
+.show-all-stories[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.author-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.6rem, 1fr));
+  gap: 0.75rem;
+}
+
+.author-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.55rem;
+  min-height: 11.4rem;
+  height: 100%;
+  padding: 0.95rem 0.65rem 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.author-tile:hover {
+  border-color: var(--accent);
+}
+
+.author-tile.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.author-avatar {
+  display: grid;
+  place-items: center;
+  width: 4.6rem;
+  height: 4.6rem;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--line);
+  background: var(--bg);
+  flex: 0 0 auto;
+}
+
+.author-tile.is-active .author-avatar,
+.home-author-avatar .author-avatar {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.author-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.author-monogram {
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.author-tile-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  width: 100%;
+  min-height: 2.5em;
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.author-tile-meta {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  min-height: 1.3em;
+}
+
+.home-stories {
+  margin-top: 1.35rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 0.85rem;
+}
+
+.home-stories-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.home-stories-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.home-author-avatar .author-avatar {
+  width: 3.4rem;
+  height: 3.4rem;
+}
+
+.home-stories-copy {
+  min-width: 0;
+}
+
+.home-stories-copy h2 {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.home-stories-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.45rem;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.back-to-authors {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.back-to-authors:hover {
+  color: var(--accent);
+}
+
+.page-home .author-block + .author-block {
+  margin-top: 1rem;
 }
 
 .lede,
@@ -1096,6 +1279,21 @@ h4.story-heading {
   .row-continue {
     min-height: 44px;
   }
+
+  .author-grid {
+    grid-template-columns: repeat(auto-fill, minmax(8.4rem, 1fr));
+    gap: 0.6rem;
+  }
+
+  .author-tile {
+    min-height: 10.8rem;
+    padding: 0.85rem 0.5rem 0.7rem;
+  }
+
+  .author-avatar {
+    width: 4.15rem;
+    height: 4.15rem;
+  }
 }
 
 @media (max-width: 520px) {
@@ -1144,9 +1342,11 @@ h4.story-heading {
 
   #theme-toggle,
   .toolbar,
+  .home-toolbar,
   .reader-actions,
   .read-toggle,
   .back,
+  .back-to-authors,
   .story-nav,
   .site-footer,
   footer[lang="zh-Hans"] {
@@ -1154,7 +1354,8 @@ h4.story-heading {
   }
 
   .chapter,
-  .series-row {
+  .series-row,
+  .author-tile {
     break-inside: avoid;
     box-shadow: none;
   }

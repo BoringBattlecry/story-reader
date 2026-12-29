@@ -8,6 +8,7 @@
   var page = document.body.getAttribute("data-page");
   var catalogUrl = document.body.getAttribute("data-catalog") || "data/series.json";
   var catalog = null;
+  var avatars = {};
   var active = null;
   var readState = loadRead();
   var filter = "all";
@@ -15,8 +16,13 @@
   // after an explicit choice in the series-page control, for this page view.
   var sort = "newest";
   var query = "";
+  var homeQuery = "";
+  var selectedAuthorSlug = "";
+  var showAllStories = false;
   var highlightToken = 0;
   var bound = false;
+  var homeBound = false;
+  var homeScrollPending = false;
 
   var $ = function (id) {
     return document.getElementById(id);
@@ -467,19 +473,29 @@
     });
   }
 
+  // Group by the exact catalog author string so one writer with two handles
+  // (Legyarn / @Legyarn6480) still appears as a single author.
   function groupSeries(series) {
     var groups = [];
     var map = new Map();
     series.forEach(function (item) {
       var author = item.author || "Independent";
       var handle = item.author_handle || "";
-      var key = author + "\n" + handle;
-      if (!map.has(key)) {
-        var group = { author: author, handle: handle, items: [] };
-        map.set(key, group);
+      if (!map.has(author)) {
+        var group = {
+          author: author,
+          handle: handle,
+          handles: [],
+          items: [],
+          slug: authorSlug(author)
+        };
+        map.set(author, group);
         groups.push(group);
       }
-      map.get(key).items.push(item);
+      var group = map.get(author);
+      group.items.push(item);
+      if (handle && group.handles.indexOf(handle) === -1) group.handles.push(handle);
+      if (!group.handle && handle) group.handle = handle;
     });
     return groups;
   }
@@ -491,12 +507,24 @@
   // Index only. Pin @BoringBattlecry, then sort other authors by display name.
   // Items inside a group keep the newest-chapter order from seriesByNewest.
   // Nate's trilogy stays in catalog order: Wedding Day, Honeymoon, First Year.
+  function groupHandles(group) {
+    if (group && Array.isArray(group.handles) && group.handles.length) return group.handles;
+    return group && group.handle ? [group.handle] : [];
+  }
+
+  function groupHasHandle(group, handle) {
+    var needle = handleKey(handle);
+    return groupHandles(group).some(function (item) {
+      return handleKey(item) === needle;
+    });
+  }
+
   function orderAuthorGroups(groups) {
     return groups.map(function (group, index) {
       return { group: group, index: index };
     }).sort(function (a, b) {
-      var aOwner = handleKey(a.group.handle) === "boringbattlecry" ? 0 : 1;
-      var bOwner = handleKey(b.group.handle) === "boringbattlecry" ? 0 : 1;
+      var aOwner = groupHasHandle(a.group, "boringbattlecry") || String(a.group.author || "") === "BoringBattlecry" ? 0 : 1;
+      var bOwner = groupHasHandle(b.group, "boringbattlecry") || String(b.group.author || "") === "BoringBattlecry" ? 0 : 1;
       if (aOwner !== bOwner) return aOwner - bOwner;
       var byName = String(a.group.author || "").toLowerCase().localeCompare(String(b.group.author || "").toLowerCase());
       if (byName) return byName;
@@ -507,7 +535,7 @@
   }
 
   function itemsForGroup(group) {
-    if (handleKey(group.handle) !== "cristotheranger") return group.items;
+    if (!groupHasHandle(group, "cristotheranger")) return group.items;
     var rank = new Map();
     (catalog.series || []).forEach(function (series, index) {
       rank.set(series.id, index);
@@ -631,45 +659,398 @@
     });
   }
 
-  function renderHome() {
-    var list = $("story-list");
-    var listed = listedSeries();
-    var groups = orderAuthorGroups(groupSeries(seriesByNewest(listed)));
-    list.replaceChildren();
-    groups.forEach(function (group) {
-      var items = itemsForGroup(group);
-      var platform = sharedPlatform(items);
-      var rows = el("div", {
-        className: "author-series" + (items.length > 1 ? " is-multi" : "")
-      });
-      items.forEach(function (series) {
-        rows.append(seriesRow(series, platform ? "" : platformKey(series)));
-      });
-      var head = [
-        el("h3", { className: "author-name", text: group.author }),
-        platform ? platformBadge(platform) : null
-      ];
-      wattpadUrls(items).forEach(function (url) {
-        head.push(wattpadLink(url, "author-wattpad"));
-      });
-      if (group.handle) head.push(el("p", { className: "author-handle", text: group.handle }));
-      list.append(el("section", {
-        className: "author-block",
-        attrs: { "aria-label": group.author },
-        children: [
-          el("div", {
-            className: "author-head",
-            children: head
-          }),
-          rows
-        ]
-      }));
+  function authorSlug(name) {
+    var slug = String(name || "")
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    return slug || "author";
+  }
+
+  function isAvatarSrc(url) {
+    return typeof url === "string" && /^assets\/avatars\/[a-z0-9-]+\.webp$/.test(url);
+  }
+
+  function lookupAvatar(key) {
+    if (!key || !Object.prototype.hasOwnProperty.call(avatars, key)) return undefined;
+    return avatars[key];
+  }
+
+  function avatarSrcFor(group) {
+    var keys = [group.author].concat(groupHandles(group));
+    for (var i = 0; i < keys.length; i += 1) {
+      var key = keys[i];
+      var found = lookupAvatar(key);
+      if (found === undefined) found = lookupAvatar(String(key || "").replace(/^@+/, ""));
+      if (found === undefined) continue;
+      return isAvatarSrc(found) ? found : "";
+    }
+    return "";
+  }
+
+  function authorInitials(name) {
+    var raw = String(name || "").trim();
+    var spaced = raw.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ");
+    var parts = spaced.split(/\s+/).filter(Boolean);
+    if (!parts.length) return "?";
+    if (parts.length === 1) {
+      var word = parts[0].replace(/[^A-Za-z0-9]/g, "");
+      return (word.slice(0, 2) || parts[0].slice(0, 2) || "?").toUpperCase();
+    }
+    return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+  }
+
+  function avatarNode(group) {
+    var wrap = el("span", { className: "author-avatar", attrs: { "aria-hidden": "true" } });
+    var fallback = el("span", { className: "author-monogram", text: authorInitials(group.author) });
+    var src = avatarSrcFor(group);
+    if (!src) {
+      wrap.append(fallback);
+      return wrap;
+    }
+    var image = el("img", {
+      attrs: {
+        src: src,
+        alt: "",
+        width: "92",
+        height: "92",
+        loading: "lazy",
+        decoding: "async"
+      }
     });
-    var count = listed.length;
-    $("story-count").textContent = count === 1 ? "1 story" : count + " stories";
+    image.addEventListener("error", function () {
+      wrap.replaceChildren(fallback);
+    });
+    wrap.append(image);
+    return wrap;
+  }
+
+  function groupChapterCount(group) {
+    var total = 0;
+    (group.items || []).forEach(function (series) {
+      total += (series.ordered || []).length;
+    });
+    return total;
+  }
+
+  function groupMetaText(group) {
+    var seriesCount = (group.items || []).length;
+    var seriesText = seriesCount === 1 ? "1 series" : seriesCount + " series";
+    if (seriesCount === 1) return seriesText;
+    return seriesText + " · " + groupChapterCount(group) + " ch";
+  }
+
+  function homeGroups() {
+    return orderAuthorGroups(groupSeries(seriesByNewest(listedSeries())));
+  }
+
+  function homeNeedle() {
+    return normalize(homeQuery);
+  }
+
+  function seriesMatchesHomeQuery(series, needle) {
+    if (!needle) return true;
+    var haystack = normalize([
+      series.title,
+      series.author,
+      series.author_handle
+    ].join(" "));
+    return haystack.indexOf(needle) !== -1;
+  }
+
+  function groupMatchesHomeQuery(group, needle) {
+    if (!needle) return true;
+    if (normalize(group.author).indexOf(needle) !== -1) return true;
+    if (groupHandles(group).some(function (handle) {
+      return normalize(handle).indexOf(needle) !== -1;
+    })) return true;
+    return (group.items || []).some(function (series) {
+      return seriesMatchesHomeQuery(series, needle);
+    });
+  }
+
+  function findGroupBySlug(groups, slug) {
+    var needle = String(slug || "");
+    for (var i = 0; i < groups.length; i += 1) {
+      if (groups[i].slug === needle) return groups[i];
+    }
+    return null;
+  }
+
+  function parseHomeHash() {
+    var raw = String(location.hash || "").replace(/^#/, "");
+    if (!raw || raw === "authors" || raw === "stories") {
+      return { slug: "", all: false, stories: raw === "stories" };
+    }
+    if (raw === "all") return { slug: "", all: true, stories: true };
+    if (raw.indexOf("author=") === 0) {
+      var value = raw.slice(7);
+      try {
+        value = decodeURIComponent(value);
+      } catch (error) {}
+      return { slug: value, all: false, stories: true };
+    }
+    return { slug: "", all: false, stories: false };
+  }
+
+  function applyHomeHash() {
+    var parsed = parseHomeHash();
+    selectedAuthorSlug = parsed.slug;
+    showAllStories = parsed.all;
+    return parsed;
+  }
+
+  function setHomeHash(next) {
+    var target = next || "";
+    var current = String(location.hash || "").replace(/^#/, "");
+    if (current === target) {
+      applyHomeHash();
+      renderHome();
+      return;
+    }
+    location.hash = target;
+  }
+
+  function authorTile(group) {
+    var activeTile = Boolean(selectedAuthorSlug) && group.slug === selectedAuthorSlug;
+    var meta = groupMetaText(group);
+    return el("a", {
+      className: "author-tile" + (activeTile ? " is-active" : ""),
+      attrs: {
+        href: "#author=" + encodeURIComponent(group.slug),
+        title: group.author,
+        "aria-label": group.author + ", " + meta,
+        "aria-current": activeTile ? "true" : null
+      },
+      children: [
+        avatarNode(group),
+        el("span", { className: "author-tile-name", text: group.author }),
+        el("span", { className: "author-tile-meta", text: meta })
+      ]
+    });
+  }
+
+  function authorStoryBlock(group, items) {
+    var platform = sharedPlatform(items);
+    var rows = el("div", {
+      className: "author-series" + (items.length > 1 ? " is-multi" : "")
+    });
+    items.forEach(function (series) {
+      rows.append(seriesRow(series, platform ? "" : platformKey(series)));
+    });
+    var head = [
+      el("h3", { className: "author-name", text: group.author }),
+      platform ? platformBadge(platform) : null
+    ];
+    wattpadUrls(items).forEach(function (url) {
+      head.push(wattpadLink(url, "author-wattpad"));
+    });
+    groupHandles(group).forEach(function (handle) {
+      head.push(el("p", { className: "author-handle", text: handle }));
+    });
+    return el("section", {
+      className: "author-block",
+      attrs: { "aria-label": group.author },
+      children: [
+        el("div", {
+          className: "author-head",
+          children: head
+        }),
+        rows
+      ]
+    });
+  }
+
+  function storiesHeading(group, title, metaText) {
+    var children = [];
+    if (group) {
+      children.push(el("span", {
+        className: "home-author-avatar",
+        children: [avatarNode(group)]
+      }));
+    }
+    var copy = [el("h2", { text: title })];
+    if (metaText) copy.push(el("div", { className: "home-stories-meta", children: metaText }));
+    children.push(el("div", { className: "home-stories-copy", children: copy }));
+    return children;
+  }
+
+  function renderHomeStories(groups, needle) {
+    var section = $("stories");
+    var list = $("story-list");
+    var empty = $("story-empty");
+    var heading = $("stories-heading");
+    var selected = selectedAuthorSlug ? findGroupBySlug(groups, selectedAuthorSlug) : null;
+    var searching = Boolean(needle);
+    var showStories = Boolean(selected) || showAllStories || searching;
+    section.hidden = !showStories;
+    list.replaceChildren();
+    heading.replaceChildren();
+    empty.hidden = true;
+    empty.textContent = "";
+    if (!showStories) return;
+
+    var visibleGroups = groups.filter(function (group) {
+      if (selected && group.slug !== selected.slug) return false;
+      return groupMatchesHomeQuery(group, needle);
+    });
+
+    var storyCount = 0;
+    visibleGroups.forEach(function (group) {
+      var items = itemsForGroup(group).filter(function (series) {
+        if (!needle) return true;
+        if (normalize(group.author).indexOf(needle) !== -1) return true;
+        if (groupHandles(group).some(function (handle) {
+          return normalize(handle).indexOf(needle) !== -1;
+        })) return true;
+        return seriesMatchesHomeQuery(series, needle);
+      });
+      if (!items.length) return;
+      storyCount += items.length;
+      if (selected) {
+        var rows = el("div", {
+          className: "author-series" + (items.length > 1 ? " is-multi" : "")
+        });
+        items.forEach(function (series) {
+          rows.append(seriesRow(series, sharedPlatform(items) ? "" : platformKey(series)));
+        });
+        list.append(rows);
+      } else {
+        list.append(authorStoryBlock(group, items));
+      }
+    });
+
+    if (selected) {
+      var meta = [el("span", { text: groupMetaText(selected) })];
+      var platform = sharedPlatform(selected.items);
+      if (platform) meta.push(platformBadge(platform));
+      wattpadUrls(selected.items).forEach(function (url) {
+        meta.push(wattpadLink(url, "author-wattpad"));
+      });
+      groupHandles(selected).forEach(function (handle) {
+        meta.push(el("span", { className: "author-handle", text: handle }));
+      });
+      storiesHeading(selected, selected.author, meta).forEach(function (node) {
+        heading.append(node);
+      });
+    } else if (searching) {
+      storiesHeading(null, "Matching stories", [
+        el("span", { text: storyCount === 1 ? "1 story" : storyCount + " stories" })
+      ]).forEach(function (node) {
+        heading.append(node);
+      });
+    } else {
+      storiesHeading(null, "All stories", [
+        el("span", { text: storyCount === 1 ? "1 story" : storyCount + " stories" })
+      ]).forEach(function (node) {
+        heading.append(node);
+      });
+    }
+
+    if (!storyCount) {
+      empty.hidden = false;
+      if (searching) empty.textContent = "No stories match “" + homeQuery.trim() + "”.";
+      else if (selectedAuthorSlug && !selected) empty.textContent = "That author is not in the catalog.";
+      else empty.textContent = "No stories to show.";
+    }
+  }
+
+  function renderHome() {
+    var listed = listedSeries();
+    var groups = homeGroups();
+    var needle = homeNeedle();
+    var grid = $("author-grid");
+    var empty = $("author-empty");
+    var visibleGroups = groups.filter(function (group) {
+      return groupMatchesHomeQuery(group, needle);
+    });
+    grid.replaceChildren();
+    visibleGroups.forEach(function (group) {
+      grid.append(authorTile(group));
+    });
+    empty.hidden = visibleGroups.length > 0;
+    empty.textContent = visibleGroups.length ? "" : (needle ? "No authors match “" + homeQuery.trim() + "”." : "No authors to show.");
+
+    var authorCount = needle ? visibleGroups.length : groups.length;
+    var storyCount = needle
+      ? visibleGroups.reduce(function (sum, group) { return sum + group.items.length; }, 0)
+      : listed.length;
+    $("story-count").textContent = authorCount + (authorCount === 1 ? " author" : " authors")
+      + " · " + storyCount + (storyCount === 1 ? " story" : " stories");
     $("site-title").textContent = catalog.site_title || "Story Reader";
     $("site-description").textContent = catalog.description || "";
     document.title = catalog.site_title || "Story Reader";
+
+    var showAll = $("show-all-stories");
+    if (showAll) {
+      showAll.setAttribute("aria-pressed", showAllStories ? "true" : "false");
+      showAll.textContent = showAllStories ? "Hide all stories" : "Show all stories";
+    }
+
+    renderHomeStories(groups, needle);
+
+    if (homeScrollPending) {
+      homeScrollPending = false;
+      window.requestAnimationFrame(function () {
+        var stories = $("stories");
+        if (stories && !stories.hidden) {
+          stories.scrollIntoView({
+            block: "start",
+            behavior: prefersReducedMotion() ? "auto" : "smooth"
+          });
+        }
+      });
+    }
+  }
+
+  function bindHome() {
+    if (homeBound) return;
+    homeBound = true;
+    applyHomeHash();
+    if (selectedAuthorSlug || showAllStories) homeScrollPending = true;
+
+    var search = $("home-search");
+    if (search) {
+      search.addEventListener("input", function (event) {
+        homeQuery = event.target.value;
+        renderHome();
+      });
+    }
+
+    var showAll = $("show-all-stories");
+    if (showAll) {
+      showAll.addEventListener("click", function () {
+        setHomeHash(showAllStories ? "" : "all");
+      });
+    }
+
+    var back = document.querySelector(".back-to-authors");
+    if (back) {
+      back.addEventListener("click", function (event) {
+        event.preventDefault();
+        homeQuery = homeQuery;
+        setHomeHash("authors");
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion() ? "auto" : "smooth"
+        });
+      });
+    }
+
+    window.addEventListener("hashchange", function () {
+      if (page !== "home" || !catalog) return;
+      var parsed = applyHomeHash();
+      homeScrollPending = Boolean(parsed.stories && (parsed.slug || parsed.all));
+      renderHome();
+      if (parsed.slug === "" && !parsed.all && String(location.hash || "").replace(/^#/, "") === "authors") {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion() ? "auto" : "smooth"
+        });
+      }
+    });
   }
 
   function syncFilterButtons() {
@@ -1118,18 +1499,29 @@
 
   initTheme();
 
-  fetch(catalogUrl)
-    .then(function (response) {
-      if (!response.ok) throw new Error("Catalog request failed");
+  function loadJson(url) {
+    return fetch(url).then(function (response) {
+      if (!response.ok) throw new Error("Request failed");
       return response.json();
-    })
-    .then(function (data) {
+    });
+  }
+
+  var catalogRequest = loadJson(catalogUrl);
+  var avatarRequest = page === "home"
+    ? loadJson("data/avatars.json").catch(function () { return {}; })
+    : Promise.resolve({});
+
+  Promise.all([catalogRequest, avatarRequest])
+    .then(function (results) {
+      var data = results[0];
+      avatars = results[1] && typeof results[1] === "object" ? results[1] : {};
       if (!data || !Array.isArray(data.series) || !data.series.length) {
         throw new Error("Catalog is empty");
       }
       prepareCatalog(data);
       if (page === "series") openSeries();
       else {
+        bindHome();
         renderHome();
         showPage();
       }
