@@ -346,6 +346,61 @@
     return { read: read, total: chapters.length };
   }
 
+  function seriesAllRead(series) {
+    var progress = progressOf(series);
+    return progress.total > 0 && progress.read === progress.total;
+  }
+
+  function seriesToggleAction(series) {
+    return seriesAllRead(series) ? "Mark all unread" : "Mark all read";
+  }
+
+  function setSeriesRead(series, read) {
+    if (!series) return;
+    var chapters = series.ordered || [];
+    if (read) {
+      if (!chapters.length) return;
+      var bucket = {};
+      chapters.forEach(function (chapter) {
+        bucket[chapter.id] = true;
+      });
+      readState[series.id] = bucket;
+    } else {
+      delete readState[series.id];
+    }
+    saveRead();
+  }
+
+  function toggleSeriesRead(series) {
+    if (!series || !(series.ordered || []).length) return;
+    setSeriesRead(series, !seriesAllRead(series));
+  }
+
+  function syncSeriesToggle(button, series, options) {
+    if (!button || !series) return;
+    var opts = options || {};
+    var allRead = seriesAllRead(series);
+    var action = seriesToggleAction(series);
+    var title = series.title || "this story";
+    button.disabled = !(series.ordered && series.ordered.length);
+    button.setAttribute("aria-pressed", allRead ? "true" : "false");
+    button.setAttribute("aria-label", "Toggle read/unread all for " + title + ". " + action);
+    button.title = action;
+    if (opts.compact) button.textContent = allRead ? "Mark unread" : "Mark read";
+  }
+
+  function seriesToggleButton(series) {
+    var button = el("button", {
+      className: "row-read-toggle",
+      attrs: {
+        type: "button",
+        "data-series-toggle": series.id
+      }
+    });
+    syncSeriesToggle(button, series, { compact: true });
+    return button;
+  }
+
   function progressText(progress) {
     return progress.read + " of " + progress.total + " read";
   }
@@ -650,10 +705,16 @@
             })
           ]
         }),
-        el("a", {
-          className: "row-continue",
-          text: "Continue",
-          attrs: { href: href + "#continue", "aria-label": "Continue " + title }
+        el("span", {
+          className: "row-actions",
+          children: [
+            el("a", {
+              className: "row-continue",
+              text: "Continue",
+              attrs: { href: href + "#continue", "aria-label": "Continue " + title }
+            }),
+            seriesToggleButton(series)
+          ]
         })
       ]
     });
@@ -1039,6 +1100,21 @@
       });
     }
 
+    var storyList = $("story-list");
+    if (storyList) {
+      storyList.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-series-toggle]");
+        if (!button || !catalog) return;
+        var seriesId = button.getAttribute("data-series-toggle");
+        var series = catalog.series.find(function (item) { return item.id === seriesId; });
+        if (!series) return;
+        toggleSeriesRead(series);
+        renderHome();
+        var next = storyList.querySelector('[data-series-toggle="' + seriesId + '"]');
+        if (next) next.focus();
+      });
+    }
+
     window.addEventListener("hashchange", function () {
       if (page !== "home" || !catalog) return;
       var parsed = applyHomeHash();
@@ -1106,6 +1182,7 @@
     continueButton.disabled = !next;
     continueButton.textContent = next ? "Continue reading" : (progress.total ? "All caught up" : "No chapters");
     continueButton.title = next ? "Jump to the earliest unread chapter" : "";
+    syncSeriesToggle(ensureSeriesToggle(), active);
 
     var counts = tally();
     $("count-all").textContent = String(counts.all);
@@ -1440,6 +1517,34 @@
       });
       if (next) showChapter(next);
     });
+
+    var seriesToggle = ensureSeriesToggle();
+    if (seriesToggle) {
+      seriesToggle.addEventListener("click", function () {
+        if (!active) return;
+        toggleSeriesRead(active);
+        renderReader();
+        seriesToggle.focus();
+      });
+    }
+  }
+
+  function ensureSeriesToggle() {
+    var existing = $("series-read-toggle");
+    if (existing) return existing;
+    var actions = document.querySelector(".reader-actions");
+    if (!actions) return null;
+    var button = el("button", {
+      className: "button",
+      text: "Toggle read/unread all",
+      attrs: {
+        type: "button",
+        id: "series-read-toggle",
+        "aria-pressed": "false"
+      }
+    });
+    actions.append(button);
+    return button;
   }
 
   function prepareCatalog(data) {
