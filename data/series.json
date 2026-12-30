@@ -2796,14 +2796,14 @@
     },
     {
       "id": "wattpad-guardbro-harry-potter-and-the-sorcerers-tsundere",
-      "hidden": true,
+      "locked": true,
       "title": "Harry Potter and the Sorcerer's Tsundere",
       "author": "Guardbro",
       "author_handle": "@GuardTm",
       "author_url": "https://x.com/GuardTm",
       "source_type": "googledocs",
       "platform": "googledocs",
-      "story_url": "https://docs.google.com/document/d/e/2PACX-1vTCyvYG20DIbcuwXhC1nOdRzQLF4YL5JF5B6mlpToCP34eKcuRZqQX7ykxruu-hLMGr-ZWEi8dptgu3/pub",
+      "story_url": null,
       "story_cover_url": "https://img.wattpad.com/cover/418450817-256-k565184.jpg",
       "completed": false,
       "mature": true,
@@ -2824,7 +2824,7 @@
         {
           "id": "guardbro-book-1",
           "title": "Book 1",
-          "url": "https://docs.google.com/document/d/e/2PACX-1vTCyvYG20DIbcuwXhC1nOdRzQLF4YL5JF5B6mlpToCP34eKcuRZqQX7ykxruu-hLMGr-ZWEi8dptgu3/pub",
+          "url": null,
           "created_at": "2026-12-28T00:00:00.000Z",
           "published_date": "2026-12-28",
           "caption": "Copied from Guardbro's first Google Doc.",
@@ -2834,7 +2834,7 @@
         {
           "id": "guardbro-book-2",
           "title": "Book 2",
-          "url": "https://docs.google.com/document/d/e/2PACX-1vTCyvYG20DIbcuwXhC1nOdRzQLF4YL5JF5B6mlpToCP34eKcuRZqQX7ykxruu-hLMGr-ZWEi8dptgu3/pub",
+          "url": null,
           "created_at": "2026-12-28T00:00:00.000Z",
           "published_date": "2026-12-28",
           "caption": "Copied from Guardbro's first Google Doc.",
@@ -2844,7 +2844,7 @@
         {
           "id": "guardbro-book-3",
           "title": "Book 3",
-          "url": "https://docs.google.com/document/d/e/2PACX-1vTCyvYG20DIbcuwXhC1nOdRzQLF4YL5JF5B6mlpToCP34eKcuRZqQX7ykxruu-hLMGr-ZWEi8dptgu3/pub",
+          "url": null,
           "created_at": "2026-12-28T00:00:00.000Z",
           "published_date": "2026-12-28",
           "caption": "Copied from Guardbro's first Google Doc.",
@@ -2854,7 +2854,7 @@
         {
           "id": "guardbro-book-4",
           "title": "Book 4",
-          "url": "https://docs.google.com/document/d/e/2PACX-1vReZgHoNJHJCGJNUmrz6JCzmPZE9tKBppyeyCPLkwqIdIsMhfg2IFiikzQ8boUkILLy8_wyhsBNlLIx/pub",
+          "url": null,
           "created_at": "2026-12-28T00:00:00.000Z",
           "published_date": "2026-12-28",
           "caption": "Copied from Guardbro's second Google Doc.",
@@ -2864,7 +2864,7 @@
         {
           "id": "guardbro-book-5",
           "title": "Book 5",
-          "url": "https://docs.google.com/document/d/e/2PACX-1vSpRIU7tqFGzFsRhoI4dpyrOCTARma7n4GbvxKAUtx3543oWiPIDv0r1XtOwhiBHIK4HZ4zCejYVBFe/pub",
+          "url": null,
           "created_at": "2026-12-28T00:00:00.000Z",
           "published_date": "2026-12-28",
           "caption": "Copied from Guardbro's third Google Doc, continued in the fourth Google Doc.",
@@ -2874,7 +2874,7 @@
         {
           "id": "guardbro-book-6",
           "title": "Book 6",
-          "url": "https://docs.google.com/document/d/e/2PACX-1vT-qEpoLhSZ5tiFcGScOUsnWvuYaP2PREhoysplKVRAyyaQfwPTxrw5_lp1SmB3Kb4WMvnDjuyb1KbP/pub",
+          "url": null,
           "created_at": "2026-12-28T00:00:00.000Z",
           "published_date": "2026-12-28",
           "caption": "Copied from Guardbro's fifth Google Doc.",
@@ -23922,6 +23922,34 @@
           "caption": "",
           "word_count": 5236,
           "cover_url": "read/1681954622/images/cover.webp"
+        }
+      ]
+    },
+    {
+      "id": "googledocs-guardbro-the-sorcerer-and-the-tsundere",
+      "locked": true,
+      "title": "The Sorcerer And The Tsundere",
+      "author": "Guardbro",
+      "author_handle": "@GuardTm",
+      "author_url": "https://x.com/GuardTm",
+      "source_type": "googledocs",
+      "platform": "googledocs",
+      "story_url": null,
+      "completed": false,
+      "tags": [
+        "fanfiction",
+        "originalfiction"
+      ],
+      "description": "A new Guardbro tale, \"Of Lions And Serpents\", kept in a published Google Doc. Members only.",
+      "chapters": [
+        {
+          "id": "guardbro-sorcerer-and-the-tsundere",
+          "title": "The Sorcerer And The Tsundere",
+          "url": null,
+          "created_at": "2026-12-30T00:00:00.000Z",
+          "published_date": "2026-12-30",
+          "caption": "Copied from Guardbro's new Google Doc. Subtitled \"Of Lions And Serpents\".",
+          "word_count": 10260
         }
       ]
     }

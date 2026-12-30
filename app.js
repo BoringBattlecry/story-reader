@@ -507,11 +507,21 @@
     return Boolean(series && series.hidden === true);
   }
 
-  // Index rendering uses only listed series. Hidden series stay in the catalog
-  // so their series pages and hosted books still open from a direct URL.
+  function isLockedSeries(series) {
+    return Boolean(series && series.locked === true);
+  }
+
+  // Index rendering uses only listed series. Hidden and locked series stay in
+  // the catalog so their series pages and hosted books still open from a direct URL.
   function listedSeries() {
     return (catalog.series || []).filter(function (series) {
-      return !isHiddenSeries(series);
+      return !isHiddenSeries(series) && !isLockedSeries(series);
+    });
+  }
+
+  function lockedSeries() {
+    return (catalog.series || []).filter(function (series) {
+      return isLockedSeries(series);
     });
   }
 
@@ -874,6 +884,87 @@
     location.hash = target;
   }
 
+  function lockIconNode() {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "locked-tile-lock");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "28");
+    svg.setAttribute("height", "28");
+    svg.setAttribute("aria-hidden", "true");
+    var shackle = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    shackle.setAttribute("fill", "none");
+    shackle.setAttribute("stroke", "currentColor");
+    shackle.setAttribute("stroke-width", "2");
+    shackle.setAttribute("stroke-linecap", "round");
+    shackle.setAttribute("d", "M8 11V8a4 4 0 0 1 8 0v3");
+    var body = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    body.setAttribute("x", "6");
+    body.setAttribute("y", "11");
+    body.setAttribute("width", "12");
+    body.setAttribute("height", "9");
+    body.setAttribute("rx", "1.6");
+    body.setAttribute("fill", "currentColor");
+    svg.append(shackle, body);
+    return svg;
+  }
+
+  function lockedTileVisual(series) {
+    var cover = series.story_cover_url;
+    var frame = el("span", { className: "author-avatar locked-tile-visual" });
+    if (isImageSrc(cover)) {
+      var image = el("img", {
+        attrs: {
+          src: cover,
+          alt: "",
+          loading: "lazy",
+          decoding: "async"
+        }
+      });
+      image.addEventListener("error", function () {
+        frame.replaceChildren(lockIconNode());
+      });
+      frame.append(image);
+      frame.append(el("span", {
+        className: "locked-tile-badge",
+        attrs: { "aria-hidden": "true" },
+        children: [lockIconNode()]
+      }));
+    } else {
+      frame.append(lockIconNode());
+    }
+    return frame;
+  }
+
+  function lockedTile(series) {
+    var title = series.title || "Untitled story";
+    var author = series.author || "Guardbro";
+    return el("a", {
+      className: "author-tile locked-tile",
+      attrs: {
+        href: seriesHref(series.id),
+        title: title,
+        "aria-label": title + ", " + author + ", locked"
+      },
+      children: [
+        lockedTileVisual(series),
+        el("span", { className: "author-tile-name", text: title }),
+        el("span", { className: "author-tile-meta", text: author })
+      ]
+    });
+  }
+
+  function renderLockedSection() {
+    var section = $("locked-section");
+    var grid = $("locked-grid");
+    if (!section || !grid) return;
+    var items = lockedSeries();
+    grid.replaceChildren();
+    items.forEach(function (series) {
+      grid.append(lockedTile(series));
+    });
+    section.hidden = items.length === 0;
+  }
+
   function authorTile(group) {
     var activeTile = Boolean(selectedAuthorSlug) && group.slug === selectedAuthorSlug;
     var meta = groupMetaText(group);
@@ -1051,6 +1142,7 @@
     }
 
     renderHomeStories(groups, needle);
+    renderLockedSection();
 
     if (homeScrollPending) {
       homeScrollPending = false;
@@ -1142,6 +1234,7 @@
     $("series-title").textContent = active.title || "Untitled story";
     renderSeriesBadges();
     $("series-description").textContent = active.description || "";
+    renderLockedSeriesNote();
     $("progress-label").textContent = progressText(progress);
     var track = $("progress-track");
     track.setAttribute("aria-valuemin", "0");
@@ -1251,13 +1344,16 @@
     if (read) kicker.append(el("span", { className: "read-flag", text: "Read" }));
 
     var caption = typeof chapter.caption === "string" ? chapter.caption.trim() : "";
-    var link = isHttp(chapter.url)
-      ? el("a", {
-          className: "read-link",
-          text: "Read on " + platformName(active),
-          attrs: { href: chapter.url, target: "_blank", rel: "noopener noreferrer" }
-        })
-      : el("span", { className: "read-link", text: "Link unavailable" });
+    var locked = isLockedSeries(active);
+    var link = locked
+      ? null
+      : isHttp(chapter.url)
+        ? el("a", {
+            className: "read-link",
+            text: "Read on " + platformName(active),
+            attrs: { href: chapter.url, target: "_blank", rel: "noopener noreferrer" }
+          })
+        : el("span", { className: "read-link", text: "Link unavailable" });
     // Optional per-chapter mirror. Series-level wattpad_url stays the story link
     // beside the author. Wattpad series already label chapter.url as Wattpad.
     var wattpadChapter = !isWattpad(active) && isHttp(chapter.wattpad_url)
@@ -1277,6 +1373,7 @@
       "gremfoid-gremfoids-cartoons": true,
       "kamikazeeai-art-cartoons": true,
       "wattpad-guardbro-harry-potter-and-the-sorcerers-tsundere": true,
+      "googledocs-guardbro-the-sorcerer-and-the-tsundere": true,
       "wattpad-lazandlaffi-draconia-malfoy-the-snake-and-the-lion": true,
       "wattpad-mattredegar-the-price-of-bravery": true,
       "mattredegar-a-different-kind-of-bravery": true,
@@ -1581,6 +1678,21 @@
       });
       if (next) showChapter(next);
     }
+  }
+
+  function renderLockedSeriesNote() {
+    var existing = $("locked-series-note");
+    if (existing) existing.remove();
+    if (!isLockedSeries(active)) return;
+    var footer = document.querySelector(".site-footer p");
+    if (footer) {
+      footer.textContent = "Each book can be read here after the password is entered. Marking a book read only updates this browser.";
+    }
+    $("series-description").insertAdjacentElement("afterend", el("p", {
+      className: "locked-series-note",
+      text: "Locked: password needed to read",
+      attrs: { id: "locked-series-note" }
+    }));
   }
 
   function renderSeriesBadges() {
