@@ -132,5 +132,9 @@
   "kamikazee": "assets/avatars/kamikazee.webp",
   "kamikazeeai_art": "assets/avatars/kamikazee.webp",
   "@kamikazeeai_art": "assets/avatars/kamikazee.webp",
-  "kamikazeeai-art": "assets/avatars/kamikazee.webp"
+  "kamikazeeai-art": "assets/avatars/kamikazee.webp",
+  "DodgerWing": "assets/avatars/dodgerwing.webp",
+  "dodgerwing": "assets/avatars/dodgerwing.webp",
+  "@DodgerWing": "assets/avatars/dodgerwing.webp",
+  "@dodgerwing": "assets/avatars/dodgerwing.webp"
 }

@@ -24021,6 +24021,387 @@
           "cover_url": "read/1681954622/images/cover.webp"
         }
       ]
+    },
+    {
+      "id": "dodgerwing-flirt-story",
+      "title": "Flirt",
+      "author": "DodgerWing",
+      "author_handle": "@DodgerWing",
+      "author_url": "https://x.com/DodgerWing",
+      "source_type": "ao3",
+      "platform": "ao3",
+      "ao3_work_id": "94638931",
+      "ao3_author": "DodgerTalon",
+      "ao3_username": "DodgerTalon",
+      "story_url": "https://archiveofourown.org/works/94638931",
+      "completed": false,
+      "mature": false,
+      "tags": [
+        "Romance",
+        "Comedy",
+        "Tsundere",
+        "Malfoid",
+        "Flirting",
+        "Pranking",
+        "Shenanigans",
+        "goblet of fire",
+        "Harry Potter Year 4",
+        "Female Draco Malfoy",
+        "Harry Potter"
+      ],
+      "description": "Harry Potter fanfiction by DodgerWing (@DodgerWing), posted on AO3 as DodgerTalon. In fourth year, Harry pranks Lyra Malfoy by flirting with her to make her stop bullying him, and the prank backfires.",
+      "chapters": [
+        {
+          "id": "252649561",
+          "title": "Chapter 1",
+          "url": "https://archiveofourown.org/works/94638931/chapters/252649561",
+          "created_at": "2026-10-14T00:00:00.000Z",
+          "published_date": "2026-10-14",
+          "caption": "",
+          "word_count": 2361,
+          "cover_url": null
+        },
+        {
+          "id": "252963666",
+          "title": "Chapter 2",
+          "url": "https://archiveofourown.org/works/94638931/chapters/252963666",
+          "created_at": "2026-10-15T00:00:00.000Z",
+          "published_date": "2026-10-15",
+          "caption": "Chapter the next...",
+          "word_count": 3958,
+          "cover_url": null
+        },
+        {
+          "id": "253105841",
+          "title": "Chapter 3",
+          "url": "https://archiveofourown.org/works/94638931/chapters/253105841",
+          "created_at": "2026-10-16T00:00:00.000Z",
+          "published_date": "2026-10-16",
+          "caption": "And the next...",
+          "word_count": 3434,
+          "cover_url": null
+        },
+        {
+          "id": "253334671",
+          "title": "Chapter 4",
+          "url": "https://archiveofourown.org/works/94638931/chapters/253334671",
+          "created_at": "2026-10-17T00:00:00.000Z",
+          "published_date": "2026-10-17",
+          "caption": "And the next...",
+          "word_count": 3662,
+          "cover_url": null
+        },
+        {
+          "id": "253705541",
+          "title": "Chapter 5",
+          "url": "https://archiveofourown.org/works/94638931/chapters/253705541",
+          "created_at": "2026-10-19T00:00:00.000Z",
+          "published_date": "2026-10-19",
+          "caption": "And the end of the date but not the end of the story!",
+          "word_count": 2516,
+          "cover_url": null
+        },
+        {
+          "id": "253985456",
+          "title": "Chapter 6",
+          "url": "https://archiveofourown.org/works/94638931/chapters/253985456",
+          "created_at": "2026-10-21T00:00:00.000Z",
+          "published_date": "2026-10-21",
+          "caption": "Potions class...",
+          "word_count": 1203,
+          "cover_url": null
+        },
+        {
+          "id": "254108241",
+          "title": "Chapter 7",
+          "url": "https://archiveofourown.org/works/94638931/chapters/254108241",
+          "created_at": "2026-10-21T00:00:00.000Z",
+          "published_date": "2026-10-21",
+          "caption": "Potions class ends...",
+          "word_count": 1556,
+          "cover_url": null
+        },
+        {
+          "id": "254256006",
+          "title": "Chapter 8",
+          "url": "https://archiveofourown.org/works/94638931/chapters/254256006",
+          "created_at": "2026-10-22T00:00:00.000Z",
+          "published_date": "2026-10-22",
+          "caption": "Harry, Ron and Dumbledore try to talk. And then it gets worse.",
+          "word_count": 1604,
+          "cover_url": null
+        },
+        {
+          "id": "254455051",
+          "title": "Chapter 9",
+          "url": "https://archiveofourown.org/works/94638931/chapters/254455051",
+          "created_at": "2026-10-23T00:00:00.000Z",
+          "published_date": "2026-10-23",
+          "caption": "Meeting the father... Again.",
+          "word_count": 1727,
+          "cover_url": null
+        },
+        {
+          "id": "255707196",
+          "title": "Chapter 10",
+          "url": "https://archiveofourown.org/works/94638931/chapters/255707196",
+          "created_at": "2026-11-15T00:00:00.000Z",
+          "published_date": "2026-11-15",
+          "caption": "Lunchtime! And Dumbledore and Dobby have a battle!",
+          "word_count": 1344,
+          "cover_url": null
+        },
+        {
+          "id": "256481131",
+          "title": "Chapter 11",
+          "url": "https://archiveofourown.org/works/94638931/chapters/256481131",
+          "created_at": "2026-11-16T00:00:00.000Z",
+          "published_date": "2026-11-16",
+          "caption": "Ron meets with Daphne.",
+          "word_count": 1369,
+          "cover_url": null
+        },
+        {
+          "id": "256731331",
+          "title": "Chapter 12",
+          "url": "https://archiveofourown.org/works/94638931/chapters/256731331",
+          "created_at": "2026-11-17T00:00:00.000Z",
+          "published_date": "2026-11-17",
+          "caption": "The aftermath...",
+          "word_count": 2205,
+          "cover_url": null
+        },
+        {
+          "id": "257067051",
+          "title": "Chapter 13",
+          "url": "https://archiveofourown.org/works/94638931/chapters/257067051",
+          "created_at": "2026-11-19T00:00:00.000Z",
+          "published_date": "2026-11-19",
+          "caption": "The Triwizard Champions are announced...",
+          "word_count": 1919,
+          "cover_url": null
+        },
+        {
+          "id": "257109776",
+          "title": "Chapter 14",
+          "url": "https://archiveofourown.org/works/94638931/chapters/257109776",
+          "created_at": "2026-11-19T00:00:00.000Z",
+          "published_date": "2026-11-19",
+          "caption": "And Harry talks with his friends after the conference with Dumbledore...",
+          "word_count": 1381,
+          "cover_url": null
+        },
+        {
+          "id": "257163011",
+          "title": "Chapter 15",
+          "url": "https://archiveofourown.org/works/94638931/chapters/257163011",
+          "created_at": "2026-11-20T00:00:00.000Z",
+          "published_date": "2026-11-20",
+          "caption": "The next day, and the weighing of the wands...",
+          "word_count": 1666,
+          "cover_url": null
+        },
+        {
+          "id": "257447831",
+          "title": "Chapter 16",
+          "url": "https://archiveofourown.org/works/94638931/chapters/257447831",
+          "created_at": "2026-11-21T00:00:00.000Z",
+          "published_date": "2026-11-21",
+          "caption": "The Weighing of the Wands and the interview with Rita...",
+          "word_count": 1827,
+          "cover_url": null
+        },
+        {
+          "id": "257526746",
+          "title": "Chapter 17",
+          "url": "https://archiveofourown.org/works/94638931/chapters/257526746",
+          "created_at": "2026-11-21T00:00:00.000Z",
+          "published_date": "2026-11-21",
+          "caption": "Ron tries to be a good friend and Dumbledore thinks on the challenge facing them...",
+          "word_count": 2043,
+          "cover_url": null
+        },
+        {
+          "id": "258238861",
+          "title": "Chapter 18",
+          "url": "https://archiveofourown.org/works/94638931/chapters/258238861",
+          "created_at": "2026-11-24T00:00:00.000Z",
+          "published_date": "2026-11-24",
+          "caption": "Lyra and Harry contemplate things separately.",
+          "word_count": 1671,
+          "cover_url": null
+        },
+        {
+          "id": "258382601",
+          "title": "Chapter 19",
+          "url": "https://archiveofourown.org/works/94638931/chapters/258382601",
+          "created_at": "2026-11-25T00:00:00.000Z",
+          "published_date": "2026-11-25",
+          "caption": "Class continue and Harry realizes something with Moody's help...",
+          "word_count": 2057,
+          "cover_url": null
+        },
+        {
+          "id": "258543771",
+          "title": "Chapter 20",
+          "url": "https://archiveofourown.org/works/94638931/chapters/258543771",
+          "created_at": "2026-11-26T00:00:00.000Z",
+          "published_date": "2026-11-26",
+          "caption": "Harry and Lyra's second date is going to be a double with Cedric and Cho... And Hermione learns something.",
+          "word_count": 1547,
+          "cover_url": null
+        },
+        {
+          "id": "258752591",
+          "title": "Chapter 21",
+          "url": "https://archiveofourown.org/works/94638931/chapters/258752591",
+          "created_at": "2026-11-27T00:00:00.000Z",
+          "published_date": "2026-11-27",
+          "caption": "Harry and Lyra's second date is pretty momentous.",
+          "word_count": 2079,
+          "cover_url": null
+        },
+        {
+          "id": "259007536",
+          "title": "Chapter 22",
+          "url": "https://archiveofourown.org/works/94638931/chapters/259007536",
+          "created_at": "2026-11-28T00:00:00.000Z",
+          "published_date": "2026-11-28",
+          "caption": "Meanwhile, with Lyra and Harry's friends...",
+          "word_count": 1332,
+          "cover_url": null
+        },
+        {
+          "id": "259198836",
+          "title": "Chapter 23",
+          "url": "https://archiveofourown.org/works/94638931/chapters/259198836",
+          "created_at": "2026-11-29T00:00:00.000Z",
+          "published_date": "2026-11-29",
+          "caption": "Harry plans and Lyra reveals something.",
+          "word_count": 1961,
+          "cover_url": null
+        },
+        {
+          "id": "259617416",
+          "title": "Chapter 24",
+          "url": "https://archiveofourown.org/works/94638931/chapters/259617416",
+          "created_at": "2026-12-01T00:00:00.000Z",
+          "published_date": "2026-12-01",
+          "caption": "The First Task...",
+          "word_count": 1313,
+          "cover_url": null
+        },
+        {
+          "id": "259786541",
+          "title": "Chapter 25",
+          "url": "https://archiveofourown.org/works/94638931/chapters/259786541",
+          "created_at": "2026-12-02T00:00:00.000Z",
+          "published_date": "2026-12-02",
+          "caption": "The First task is ended.",
+          "word_count": 1560,
+          "cover_url": null
+        },
+        {
+          "id": "260014316",
+          "title": "Chapter 26",
+          "url": "https://archiveofourown.org/works/94638931/chapters/260014316",
+          "created_at": "2026-12-03T00:00:00.000Z",
+          "published_date": "2026-12-03",
+          "caption": "The Party after and a revelation...",
+          "word_count": 1351,
+          "cover_url": null
+        },
+        {
+          "id": "260163461",
+          "title": "Chapter 27",
+          "url": "https://archiveofourown.org/works/94638931/chapters/260163461",
+          "created_at": "2026-12-04T00:00:00.000Z",
+          "published_date": "2026-12-04",
+          "caption": "Lyra gets to know Harry's godfather...",
+          "word_count": 1563,
+          "cover_url": null
+        },
+        {
+          "id": "260165231",
+          "title": "Chapter 28",
+          "url": "https://archiveofourown.org/works/94638931/chapters/260165231",
+          "created_at": "2026-12-04T00:00:00.000Z",
+          "published_date": "2026-12-04",
+          "caption": "The Unexpected task...",
+          "word_count": 1790,
+          "cover_url": null
+        },
+        {
+          "id": "260351946",
+          "title": "Chapter 29",
+          "url": "https://archiveofourown.org/works/94638931/chapters/260351946",
+          "created_at": "2026-12-05T00:00:00.000Z",
+          "published_date": "2026-12-05",
+          "caption": "The unexpected task part 2!",
+          "word_count": 1018,
+          "cover_url": null
+        },
+        {
+          "id": "261101411",
+          "title": "Chapter 30",
+          "url": "https://archiveofourown.org/works/94638931/chapters/261101411",
+          "created_at": "2026-12-09T00:00:00.000Z",
+          "published_date": "2026-12-09",
+          "caption": "Lyra takes care of business, as does Harry.",
+          "word_count": 1482,
+          "cover_url": null
+        },
+        {
+          "id": "262044936",
+          "title": "Chapter 31",
+          "url": "https://archiveofourown.org/works/94638931/chapters/262044936",
+          "created_at": "2026-12-14T00:00:00.000Z",
+          "published_date": "2026-12-14",
+          "caption": "The Yule Ball begins!",
+          "word_count": 1929,
+          "cover_url": null
+        },
+        {
+          "id": "262403711",
+          "title": "Chapter 32",
+          "url": "https://archiveofourown.org/works/94638931/chapters/262403711",
+          "created_at": "2026-12-16T00:00:00.000Z",
+          "published_date": "2026-12-16",
+          "caption": "The Yule Ball begins!",
+          "word_count": 1245,
+          "cover_url": null
+        },
+        {
+          "id": "263368571",
+          "title": "Chapter 33",
+          "url": "https://archiveofourown.org/works/94638931/chapters/263368571",
+          "created_at": "2026-12-21T00:00:00.000Z",
+          "published_date": "2026-12-21",
+          "caption": "Yule Ball continues!",
+          "word_count": 1713,
+          "cover_url": null
+        },
+        {
+          "id": "263758601",
+          "title": "Chapter 34",
+          "url": "https://archiveofourown.org/works/94638931/chapters/263758601",
+          "created_at": "2026-12-23T00:00:00.000Z",
+          "published_date": "2026-12-23",
+          "caption": "The Yule Ball Drama increases.",
+          "word_count": 1450,
+          "cover_url": null
+        },
+        {
+          "id": "264786596",
+          "title": "Chapter 35",
+          "url": "https://archiveofourown.org/works/94638931/chapters/264786596",
+          "created_at": "2026-12-28T00:00:00.000Z",
+          "published_date": "2026-12-28",
+          "caption": "Harry deals with Fleur.",
+          "word_count": 2362,
+          "cover_url": null
+        }
+      ]
     }
   ]
 }
