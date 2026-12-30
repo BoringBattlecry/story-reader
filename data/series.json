@@ -2795,95 +2795,6 @@
       ]
     },
     {
-      "id": "wattpad-guardbro-harry-potter-and-the-sorcerers-tsundere",
-      "locked": true,
-      "title": "Harry Potter and the Sorcerer's Tsundere",
-      "author": "Guardbro",
-      "author_handle": "@GuardTm",
-      "author_url": "https://x.com/GuardTm",
-      "source_type": "googledocs",
-      "platform": "googledocs",
-      "story_url": null,
-      "story_cover_url": "https://img.wattpad.com/cover/418450817-256-k565184.jpg",
-      "completed": false,
-      "mature": true,
-      "tags": [
-        "dracoalternativegender",
-        "draconia",
-        "enemiestolovers",
-        "fanfiction",
-        "femaledraco",
-        "femdraco",
-        "harrypotter",
-        "harryxdraconia",
-        "hp",
-        "malfoid"
-      ],
-      "description": "The Malfoid meme, but serious. Guardbro now keeps the books in published Google Docs.",
-      "chapters": [
-        {
-          "id": "guardbro-book-1",
-          "title": "Book 1",
-          "url": null,
-          "created_at": "2026-12-28T00:00:00.000Z",
-          "published_date": "2026-12-28",
-          "caption": "Copied from Guardbro's first Google Doc.",
-          "word_count": 56655,
-          "cover_url": "https://img.wattpad.com/cover/418450817-256-k565184.jpg"
-        },
-        {
-          "id": "guardbro-book-2",
-          "title": "Book 2",
-          "url": null,
-          "created_at": "2026-12-28T00:00:00.000Z",
-          "published_date": "2026-12-28",
-          "caption": "Copied from Guardbro's first Google Doc.",
-          "word_count": 73108,
-          "cover_url": "https://img.wattpad.com/cover/418450817-256-k565184.jpg"
-        },
-        {
-          "id": "guardbro-book-3",
-          "title": "Book 3",
-          "url": null,
-          "created_at": "2026-12-28T00:00:00.000Z",
-          "published_date": "2026-12-28",
-          "caption": "Copied from Guardbro's first Google Doc.",
-          "word_count": 74248,
-          "cover_url": "https://img.wattpad.com/cover/418450817-256-k565184.jpg"
-        },
-        {
-          "id": "guardbro-book-4",
-          "title": "Book 4",
-          "url": null,
-          "created_at": "2026-12-28T00:00:00.000Z",
-          "published_date": "2026-12-28",
-          "caption": "Copied from Guardbro's second Google Doc.",
-          "word_count": 245088,
-          "cover_url": "https://img.wattpad.com/cover/418450817-256-k565184.jpg"
-        },
-        {
-          "id": "guardbro-book-5",
-          "title": "Book 5",
-          "url": null,
-          "created_at": "2026-12-28T00:00:00.000Z",
-          "published_date": "2026-12-28",
-          "caption": "Copied from Guardbro's third Google Doc, continued in the fourth Google Doc.",
-          "word_count": 388954,
-          "cover_url": "https://img.wattpad.com/cover/418450817-256-k565184.jpg"
-        },
-        {
-          "id": "guardbro-book-6",
-          "title": "Book 6",
-          "url": null,
-          "created_at": "2026-12-28T00:00:00.000Z",
-          "published_date": "2026-12-28",
-          "caption": "Copied from Guardbro's fifth Google Doc.",
-          "word_count": 86421,
-          "cover_url": "https://img.wattpad.com/cover/418450817-256-k565184.jpg"
-        }
-      ]
-    },
-    {
       "id": "wattpad-fiction8619-a-world-where-we-never-existed",
       "title": "A World Where We Never Existed",
       "author": "Fiction",
@@ -23922,34 +23833,6 @@
           "caption": "",
           "word_count": 5236,
           "cover_url": "read/1681954622/images/cover.webp"
-        }
-      ]
-    },
-    {
-      "id": "googledocs-guardbro-the-sorcerer-and-the-tsundere",
-      "locked": true,
-      "title": "The Sorcerer And The Tsundere",
-      "author": "Guardbro",
-      "author_handle": "@GuardTm",
-      "author_url": "https://x.com/GuardTm",
-      "source_type": "googledocs",
-      "platform": "googledocs",
-      "story_url": null,
-      "completed": false,
-      "tags": [
-        "fanfiction",
-        "originalfiction"
-      ],
-      "description": "A new Guardbro tale, \"Of Lions And Serpents\", kept in a published Google Doc. Members only.",
-      "chapters": [
-        {
-          "id": "guardbro-sorcerer-and-the-tsundere",
-          "title": "The Sorcerer And The Tsundere",
-          "url": null,
-          "created_at": "2026-12-30T00:00:00.000Z",
-          "published_date": "2026-12-30",
-          "caption": "Copied from Guardbro's new Google Doc. Subtitled \"Of Lions And Serpents\".",
-          "word_count": 10260
         }
       ]
     }

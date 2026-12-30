@@ -110,9 +110,15 @@
     </div>
   </footer>
 
-  <section id="locked-section" class="wrap locked-section" hidden>
-    <h2 id="locked-heading">Locked section</h2>
-    <div id="locked-grid" class="author-grid locked-grid"></div>
+  <section id="members-section" class="wrap members-section" aria-label="Login">
+    <button type="button" id="members-login" class="members-login">Login</button>
+    <form id="members-form" class="members-form" hidden autocomplete="off">
+      <label class="visually-hidden" for="members-password">Password</label>
+      <input id="members-password" name="members-password" type="password" autocomplete="current-password">
+      <button type="submit" class="members-login">Unlock</button>
+    </form>
+    <p id="members-error" class="members-error" role="alert" hidden></p>
+    <div id="members-area" hidden></div>
   </section>
 
 <footer lang="zh-Hans">
@@ -143,6 +149,7 @@
   </p>
 </footer>
 
+  <script src="assets/locked.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

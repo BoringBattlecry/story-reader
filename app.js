@@ -309,7 +309,7 @@
   // before Part 1, so that series must keep the catalog sequence.
   // Wattpad parts are the story order. Their dates are not, so never sort them by date.
   // AO3 chapters are already in reading order, and several can share a date.
-  // Guardbro's Google Docs books are listed in reading order.
+  // Google Docs books are listed in reading order.
   function preservesCatalogOrder(series) {
     if (!series) return false;
     if (series.id === "mattredegar-a-different-kind-of-bravery") return true;
@@ -507,21 +507,11 @@
     return Boolean(series && series.hidden === true);
   }
 
-  function isLockedSeries(series) {
-    return Boolean(series && series.locked === true);
-  }
-
-  // Index rendering uses only listed series. Hidden and locked series stay in
+  // Index rendering uses only listed series. Hidden series stay in
   // the catalog so their series pages and hosted books still open from a direct URL.
   function listedSeries() {
     return (catalog.series || []).filter(function (series) {
-      return !isHiddenSeries(series) && !isLockedSeries(series);
-    });
-  }
-
-  function lockedSeries() {
-    return (catalog.series || []).filter(function (series) {
-      return isLockedSeries(series);
+      return !isHiddenSeries(series);
     });
   }
 
@@ -884,34 +874,31 @@
     location.hash = target;
   }
 
-  function lockIconNode() {
-    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("class", "locked-tile-lock");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("width", "28");
-    svg.setAttribute("height", "28");
-    svg.setAttribute("aria-hidden", "true");
-    var shackle = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    shackle.setAttribute("fill", "none");
-    shackle.setAttribute("stroke", "currentColor");
-    shackle.setAttribute("stroke-width", "2");
-    shackle.setAttribute("stroke-linecap", "round");
-    shackle.setAttribute("d", "M8 11V8a4 4 0 0 1 8 0v3");
-    var body = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-    body.setAttribute("x", "6");
-    body.setAttribute("y", "11");
-    body.setAttribute("width", "12");
-    body.setAttribute("height", "9");
-    body.setAttribute("rx", "1.6");
-    body.setAttribute("fill", "currentColor");
-    svg.append(shackle, body);
-    return svg;
+  var membersCatalog = null;
+  var membersSeriesId = "";
+  var membersBound = false;
+
+  function membersApi() {
+    return window.StoryReaderLocked || null;
   }
 
-  function lockedTileVisual(series) {
-    var cover = series.story_cover_url;
-    var frame = el("span", { className: "author-avatar locked-tile-visual" });
-    if (isImageSrc(cover)) {
+  function membersCoverSrc(series) {
+    var cover = series && series.cover_data_uri;
+    return typeof cover === "string" && cover.indexOf("data:image/") === 0 ? cover : "";
+  }
+
+  function membersPlaceholder() {
+    return el("span", {
+      className: "author-monogram",
+      text: "•",
+      attrs: { "aria-hidden": "true" }
+    });
+  }
+
+  function membersTileVisual(series) {
+    var frame = el("span", { className: "author-avatar" });
+    var cover = membersCoverSrc(series);
+    if (cover) {
       var image = el("img", {
         attrs: {
           src: cover,
@@ -921,48 +908,247 @@
         }
       });
       image.addEventListener("error", function () {
-        frame.replaceChildren(lockIconNode());
+        frame.replaceChildren(membersPlaceholder());
       });
       frame.append(image);
-      frame.append(el("span", {
-        className: "locked-tile-badge",
-        attrs: { "aria-hidden": "true" },
-        children: [lockIconNode()]
-      }));
     } else {
-      frame.append(lockIconNode());
+      frame.append(membersPlaceholder());
     }
     return frame;
   }
 
-  function lockedTile(series) {
+  function membersTile(series) {
     var title = series.title || "Untitled story";
-    var author = series.author || "Guardbro";
-    return el("a", {
-      className: "author-tile locked-tile",
+    var author = series.author || "";
+    return el("button", {
+      className: "author-tile",
       attrs: {
-        href: seriesHref(series.id),
+        type: "button",
         title: title,
-        "aria-label": title + ", " + author + ", locked"
+        "aria-label": author ? title + ", " + author : title,
+        "data-members-series": series.id || ""
       },
       children: [
-        lockedTileVisual(series),
+        membersTileVisual(series),
         el("span", { className: "author-tile-name", text: title }),
         el("span", { className: "author-tile-meta", text: author })
       ]
     });
   }
 
-  function renderLockedSection() {
-    var section = $("locked-section");
-    var grid = $("locked-grid");
-    if (!section || !grid) return;
-    var items = lockedSeries();
-    grid.replaceChildren();
-    items.forEach(function (series) {
-      grid.append(lockedTile(series));
+  function membersChapterHref(chapter) {
+    var path = chapter && typeof chapter.path === "string" ? chapter.path.trim() : "";
+    if (!path || /^https?:\/\//i.test(path) || path.indexOf("..") !== -1) return "";
+    return path;
+  }
+
+  function membersChapterRow(series, chapter) {
+    var title = chapter.title || "Untitled chapter";
+    var href = membersChapterHref(chapter);
+    var read = Boolean(series.id && chapter.id && isRead(series.id, chapter.id));
+    var words = positiveCount(chapter.word_count);
+    var caption = typeof chapter.caption === "string" ? chapter.caption.trim() : "";
+    var heading = el("p", { className: "members-chapter-title", text: title });
+    if (read) heading.append(el("span", { className: "read-flag", text: "Read" }));
+    var children = [heading];
+    if (words) {
+      children.push(el("p", {
+        className: "members-chapter-meta",
+        text: words.toLocaleString("en-US") + " words"
+      }));
+    }
+    if (caption) children.push(el("p", { className: "members-chapter-caption", text: caption }));
+    if (!href) {
+      return el("div", { className: "members-chapter", children: children });
+    }
+    return el("a", {
+      className: "members-chapter",
+      attrs: { href: href },
+      children: children
     });
-    section.hidden = items.length === 0;
+  }
+
+  function showMembersError(message) {
+    var errorEl = $("members-error");
+    if (!errorEl) return;
+    errorEl.textContent = message;
+    errorEl.hidden = false;
+  }
+
+  function clearMembersError() {
+    var errorEl = $("members-error");
+    if (!errorEl) return;
+    errorEl.textContent = "";
+    errorEl.hidden = true;
+  }
+
+  function renderMembersLogin() {
+    membersCatalog = null;
+    membersSeriesId = "";
+    var login = $("members-login");
+    var form = $("members-form");
+    var area = $("members-area");
+    var input = $("members-password");
+    if (login) login.hidden = false;
+    if (form) form.hidden = true;
+    if (area) {
+      area.hidden = true;
+      area.replaceChildren();
+    }
+    if (input) input.value = "";
+    clearMembersError();
+  }
+
+  function renderMembersForm() {
+    var login = $("members-login");
+    var form = $("members-form");
+    var area = $("members-area");
+    var input = $("members-password");
+    if (login) login.hidden = true;
+    if (form) form.hidden = false;
+    if (area) {
+      area.hidden = true;
+      area.replaceChildren();
+    }
+    clearMembersError();
+    if (input) input.focus();
+  }
+
+  function renderMembersArea() {
+    var login = $("members-login");
+    var form = $("members-form");
+    var area = $("members-area");
+    if (!area || !membersCatalog) return;
+    if (login) login.hidden = true;
+    if (form) form.hidden = true;
+    clearMembersError();
+    area.hidden = false;
+    area.replaceChildren();
+
+    var toolbar = el("div", { className: "members-toolbar" });
+    if (membersSeriesId) {
+      toolbar.append(el("button", {
+        className: "members-back",
+        text: "Back",
+        attrs: { type: "button", id: "members-back" }
+      }));
+    }
+    toolbar.append(el("button", {
+      className: "members-logout",
+      text: "Log out",
+      attrs: { type: "button", id: "members-logout" }
+    }));
+    area.append(toolbar);
+
+    var seriesList = Array.isArray(membersCatalog.series) ? membersCatalog.series : [];
+    var activeSeries = seriesList.find(function (series) {
+      return series && series.id === membersSeriesId;
+    });
+
+    if (activeSeries) {
+      area.append(el("div", {
+        className: "members-series-head",
+        children: [
+          el("h2", { text: activeSeries.title || "Untitled story" }),
+          activeSeries.author ? el("p", { text: activeSeries.author }) : null
+        ]
+      }));
+      var list = el("div", { className: "members-chapters" });
+      (activeSeries.chapters || []).forEach(function (chapter) {
+        list.append(membersChapterRow(activeSeries, chapter || {}));
+      });
+      area.append(list);
+      return;
+    }
+
+    membersSeriesId = "";
+    var grid = el("div", { className: "author-grid members-grid" });
+    seriesList.forEach(function (series) {
+      if (series) grid.append(membersTile(series));
+    });
+    area.append(grid);
+  }
+
+  function unlockMembers(password) {
+    var api = membersApi();
+    if (!api) {
+      showMembersError("This browser can't unlock the page. Please use a current browser over https.");
+      return Promise.resolve(false);
+    }
+    var request = password === undefined ? api.unlockCatalog() : api.unlockCatalog(password);
+    return request.then(function (catalogData) {
+      membersCatalog = catalogData && typeof catalogData === "object" ? catalogData : { series: [] };
+      membersSeriesId = "";
+      renderMembersArea();
+      return true;
+    }).catch(function (err) {
+      if (err && err.code === "wrong-password") {
+        showMembersError("That password didn't work. Please check it and try again.");
+        var input = $("members-password");
+        if (input) {
+          input.select();
+          input.focus();
+        }
+      } else if (err && err.code === "no-session") {
+        renderMembersLogin();
+      } else if (err && err.code === "unsupported") {
+        showMembersError("This browser can't unlock the page. Please use a current browser over https.");
+      } else {
+        showMembersError("The members-only catalog could not be opened. Please try again.");
+      }
+      return false;
+    });
+  }
+
+  function bindMembers() {
+    if (page !== "home" || membersBound) return;
+    membersBound = true;
+    var login = $("members-login");
+    var form = $("members-form");
+    var area = $("members-area");
+    if (login) {
+      login.addEventListener("click", function () {
+        renderMembersForm();
+      });
+    }
+    if (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var input = $("members-password");
+        var password = input ? input.value : "";
+        if (!password) {
+          showMembersError("Please enter the password.");
+          if (input) input.focus();
+          return;
+        }
+        unlockMembers(password);
+      });
+    }
+    if (area) {
+      area.addEventListener("click", function (event) {
+        var logout = event.target.closest("#members-logout");
+        if (logout) {
+          var api = membersApi();
+          if (api) api.logout();
+          renderMembersLogin();
+          return;
+        }
+        var back = event.target.closest("#members-back");
+        if (back) {
+          membersSeriesId = "";
+          renderMembersArea();
+          return;
+        }
+        var tile = event.target.closest("[data-members-series]");
+        if (tile && membersCatalog) {
+          membersSeriesId = tile.getAttribute("data-members-series") || "";
+          renderMembersArea();
+        }
+      });
+    }
+    var api = membersApi();
+    if (api && api.hasSession()) unlockMembers();
+    else renderMembersLogin();
   }
 
   function authorTile(group) {
@@ -1142,7 +1328,6 @@
     }
 
     renderHomeStories(groups, needle);
-    renderLockedSection();
 
     if (homeScrollPending) {
       homeScrollPending = false;
@@ -1234,7 +1419,6 @@
     $("series-title").textContent = active.title || "Untitled story";
     renderSeriesBadges();
     $("series-description").textContent = active.description || "";
-    renderLockedSeriesNote();
     $("progress-label").textContent = progressText(progress);
     var track = $("progress-track");
     track.setAttribute("aria-valuemin", "0");
@@ -1344,16 +1528,13 @@
     if (read) kicker.append(el("span", { className: "read-flag", text: "Read" }));
 
     var caption = typeof chapter.caption === "string" ? chapter.caption.trim() : "";
-    var locked = isLockedSeries(active);
-    var link = locked
-      ? null
-      : isHttp(chapter.url)
-        ? el("a", {
-            className: "read-link",
-            text: "Read on " + platformName(active),
-            attrs: { href: chapter.url, target: "_blank", rel: "noopener noreferrer" }
-          })
-        : el("span", { className: "read-link", text: "Link unavailable" });
+    var link = isHttp(chapter.url)
+      ? el("a", {
+          className: "read-link",
+          text: "Read on " + platformName(active),
+          attrs: { href: chapter.url, target: "_blank", rel: "noopener noreferrer" }
+        })
+      : el("span", { className: "read-link", text: "Link unavailable" });
     // Optional per-chapter mirror. Series-level wattpad_url stays the story link
     // beside the author. Wattpad series already label chapter.url as Wattpad.
     var wattpadChapter = !isWattpad(active) && isHttp(chapter.wattpad_url)
@@ -1372,8 +1553,6 @@
       "wattpad-nomoontwo-draconia-malfoy-and-the-boy-who-said-no": true,
       "gremfoid-gremfoids-cartoons": true,
       "kamikazeeai-art-cartoons": true,
-      "wattpad-guardbro-harry-potter-and-the-sorcerers-tsundere": true,
-      "googledocs-guardbro-the-sorcerer-and-the-tsundere": true,
       "wattpad-lazandlaffi-draconia-malfoy-the-snake-and-the-lion": true,
       "wattpad-mattredegar-the-price-of-bravery": true,
       "mattredegar-a-different-kind-of-bravery": true,
@@ -1680,21 +1859,6 @@
     }
   }
 
-  function renderLockedSeriesNote() {
-    var existing = $("locked-series-note");
-    if (existing) existing.remove();
-    if (!isLockedSeries(active)) return;
-    var footer = document.querySelector(".site-footer p");
-    if (footer) {
-      footer.textContent = "Each book can be read here after the password is entered. Marking a book read only updates this browser.";
-    }
-    $("series-description").insertAdjacentElement("afterend", el("p", {
-      className: "locked-series-note",
-      text: "Locked: password needed to read",
-      attrs: { id: "locked-series-note" }
-    }));
-  }
-
   function renderSeriesBadges() {
     var existing = $("series-badges");
     if (existing) existing.remove();
@@ -1710,11 +1874,14 @@
   function refresh() {
     readState = loadRead();
     if (!catalog) return;
-    if (page === "home") renderHome();
-    else if (active) renderReader();
+    if (page === "home") {
+      renderHome();
+      if (membersCatalog) renderMembersArea();
+    } else if (active) renderReader();
   }
 
   initTheme();
+  bindMembers();
 
   function loadJson(url) {
     return fetch(url).then(function (response) {
