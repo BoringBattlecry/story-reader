@@ -1161,61 +1161,130 @@ h1 {
   padding-bottom: 1.15rem;
 }
 
-.locked-section {
+.members-section {
   padding: 0.15rem 0 1.35rem;
 }
 
-.locked-section h2 {
-  margin: 0 0 0.7rem;
+.members-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
   color: var(--muted);
-  font-family: var(--serif);
-  font-size: 0.98rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
 }
 
-.locked-grid {
+.members-login:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.members-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.members-form input {
+  min-height: 2.2rem;
+  min-width: 12rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+.members-error {
+  margin: 0.55rem 0 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.members-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+}
+
+.members-logout,
+.members-back {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.members-grid {
   grid-template-columns: repeat(auto-fill, minmax(9.6rem, 11.2rem));
 }
 
-.locked-tile .locked-tile-visual {
-  position: relative;
-  overflow: visible;
-  margin-bottom: 0.7rem;
-  color: var(--accent);
+.members-series-head {
+  margin: 0 0 0.85rem;
 }
 
-.locked-tile-visual img {
-  border-radius: 50%;
-}
-
-.locked-tile-lock {
-  display: block;
-}
-
-.locked-tile-badge {
-  position: absolute;
-  right: -0.2rem;
-  bottom: -0.15rem;
-  display: grid;
-  place-items: center;
-  width: 1.45rem;
-  height: 1.45rem;
-  border-radius: 50%;
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line);
-  color: var(--accent);
-}
-
-.locked-tile-badge .locked-tile-lock {
-  width: 0.85rem;
-  height: 0.85rem;
-}
-
-.locked-series-note {
-  margin-top: 0.7rem;
-  color: var(--muted);
+.members-series-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.2rem;
   font-weight: 600;
+}
+
+.members-series-head p {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+}
+
+.members-chapters {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.members-chapter {
+  display: block;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+.members-chapter:hover {
+  border-color: var(--accent);
+}
+
+.members-chapter-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.members-chapter-meta,
+.members-chapter-caption {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.members-chapter .read-flag {
+  margin-left: 0.4rem;
 }
 
 footer[lang="zh-Hans"] {
