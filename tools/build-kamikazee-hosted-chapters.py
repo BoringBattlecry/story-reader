@@ -11,7 +11,11 @@ import argparse
 import html
 import json
 import shutil
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from save_webp import save_as_webp, webp_filename
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://boringbattlecry.github.io/story-reader"
@@ -95,8 +99,7 @@ def numbered_chapters(series: dict) -> list:
 
 def filename_from_url(url: str) -> str:
     name = url.rstrip("/").split("/")[-1].split("?")[0]
-    stem = name.rsplit(".", 1)[0]
-    return f"{stem}.webp" if stem else "image.webp"
+    return webp_filename(name, "image.webp")
 
 
 def page_html(
@@ -226,12 +229,12 @@ def copy_source_images(findings: dict, source_dir: Path) -> None:
         dest_dir.mkdir(parents=True, exist_ok=True)
         for name in entry["images"]:
             src = source_dir / name
-            dest = dest_dir / name
+            dest = dest_dir / webp_filename(name)
             if not src.exists():
                 raise FileNotFoundError(src)
-            if dest.exists() and dest.stat().st_size == src.stat().st_size:
+            if dest.exists() and dest.stat().st_size > 0 and src.suffix.lower() == ".webp" and dest.stat().st_size == src.stat().st_size:
                 continue
-            shutil.copy2(src, dest)
+            save_as_webp(src, dest)
 
 
 def catalog_from_findings(findings: dict) -> dict:
@@ -323,7 +326,10 @@ def build_cartoons() -> list[dict]:
         if not names:
             missing.append("post has no recoverable cartoon images")
         for photo_index, name in enumerate(names, 1):
-            dest = image_dir / name
+            dest = image_dir / webp_filename(name)
+            source = image_dir / name
+            if (not dest.exists() or dest.stat().st_size == 0) and source.exists() and source.stat().st_size > 0:
+                save_as_webp(source, dest)
             if not dest.exists() or dest.stat().st_size == 0:
                 missing.append(f"image {photo_index}: missing {name}")
                 continue

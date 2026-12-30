@@ -10,9 +10,13 @@ from __future__ import annotations
 
 import html
 import json
+import sys
 import time
 import urllib.request
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from save_webp import save_as_webp, webp_filename
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = Path("/tmp/fx-articles")
@@ -82,22 +86,26 @@ def download(url: str, dest: Path) -> None:
     orig = url if "name=" in url else f"{url}?name=orig"
     req = urllib.request.Request(orig, headers={"User-Agent": USER_AGENT})
     last_error = None
+    tmp = dest.with_name(dest.name + ".download")
     for attempt in range(4):
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
-                dest.write_bytes(resp.read())
-            if dest.stat().st_size == 0:
+                tmp.write_bytes(resp.read())
+            if tmp.stat().st_size == 0:
                 raise RuntimeError("empty image")
+            save_as_webp(tmp, dest)
+            tmp.unlink(missing_ok=True)
             return
         except Exception as error:  # noqa: BLE001
             last_error = error
+            tmp.unlink(missing_ok=True)
             time.sleep(2 ** attempt)
     raise RuntimeError(f"Could not download {url}: {last_error}")
 
 
 def filename_from_url(url: str) -> str:
     name = url.rstrip("/").split("/")[-1].split("?")[0]
-    return name or "image.jpg"
+    return webp_filename(name, "image.webp")
 
 
 def entity_map(content: dict) -> dict:

@@ -15,11 +15,15 @@ import html
 import json
 import shutil
 import subprocess
+import sys
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from html.parser import HTMLParser
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from save_webp import save_as_webp
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path("/tmp/peterc_wattpad")
@@ -472,8 +476,8 @@ def page_html(
 def save_cover(src: Path, image_dir: Path) -> str:
     if not src.exists() or not looks_like_image(src):
         raise RuntimeError(f"cover is not an image: {src}")
-    name = f"cover{image_extension(src, '.webp')}"
-    shutil.copyfile(src, image_dir / name)
+    name = "cover.webp"
+    save_as_webp(src, image_dir / name)
     return name
 
 
@@ -552,7 +556,7 @@ def build(download: bool) -> list[dict]:
         if index == 0:
             story_cover = SOURCE / "images" / "story-cover.webp"
             if story_cover.exists() and looks_like_image(story_cover):
-                shutil.copyfile(story_cover, image_dir / "story-cover.webp")
+                save_as_webp(story_cover, image_dir / "story-cover.webp")
             else:
                 missing.append("story cover missing")
         source_html = (SOURCE / "chapters" / f"{part_id}.html").read_text(encoding="utf-8")
