@@ -24458,6 +24458,75 @@
           "cover_url": null
         }
       ]
+    },
+    {
+      "id": "wattpad-rickhfox-harry-potter-and-the-serpents-lessons",
+      "title": "Harry Potter and the Serpent's Lessons",
+      "author": "Rick Fox",
+      "author_handle": "@rickhfox",
+      "author_url": "https://x.com/rickhfox",
+      "source_type": "wattpad",
+      "platform": "wattpad",
+      "wattpad_story_id": "421827647",
+      "story_url": "https://www.wattpad.com/story/421827647-harry-potter-and-the-serpent%27s-lessons",
+      "story_cover_url": "read/1680611891/images/story-cover.webp",
+      "completed": false,
+      "mature": false,
+      "tags": [
+        "combat",
+        "competentquirrell",
+        "draconiamalfoy",
+        "dueling",
+        "femaledraco",
+        "firstyear",
+        "harrypotter",
+        "philosphersstone",
+        "rivalry",
+        "slowburn"
+      ],
+      "description": "A first-year Harry Potter fanfiction by Rick Fox (@rickhfox) featuring Draconia Malfoy. Professor Quirrell drops his nervous stammer and teaches Defense Against the Dark Arts as practical dueling, Harry keeps winning every class duel, and Draconia is determined to end his streak.",
+      "chapters": [
+        {
+          "id": "1680611891",
+          "title": "Harry Potter and the Serpent's Lessons 1",
+          "url": "https://www.wattpad.com/1680611891-harry-potter-and-the-serpent%27s-lessons-1",
+          "created_at": "2026-12-23T21:31:04.000Z",
+          "published_date": "2026-12-23",
+          "caption": "",
+          "word_count": 4803,
+          "cover_url": "read/1680611891/images/story-cover.webp"
+        },
+        {
+          "id": "1680622595",
+          "title": "Harry Potter and the Serpent's Lessons 2",
+          "url": "https://www.wattpad.com/1680622595-harry-potter-and-the-serpent%27s-lessons-2",
+          "created_at": "2026-12-23T21:30:52.000Z",
+          "published_date": "2026-12-23",
+          "caption": "",
+          "word_count": 4066,
+          "cover_url": "read/1680611891/images/story-cover.webp"
+        },
+        {
+          "id": "1680623183",
+          "title": "Draconia Malfoy and the Three Headed Dog",
+          "url": "https://www.wattpad.com/1680623183-harry-potter-and-the-serpent%27s-lessons-draconia",
+          "created_at": "2026-12-23T19:57:21.000Z",
+          "published_date": "2026-12-23",
+          "caption": "",
+          "word_count": 4046,
+          "cover_url": "read/1680611891/images/story-cover.webp"
+        },
+        {
+          "id": "1682038450",
+          "title": "Harry Potter and the Serpent's Lessons 3",
+          "url": "https://www.wattpad.com/1682038450-harry-potter-and-the-serpent%27s-lessons-3",
+          "created_at": "2026-12-29T21:41:49.000Z",
+          "published_date": "2026-12-29",
+          "caption": "",
+          "word_count": 4387,
+          "cover_url": "read/1680611891/images/story-cover.webp"
+        }
+      ]
     }
   ]
 }
