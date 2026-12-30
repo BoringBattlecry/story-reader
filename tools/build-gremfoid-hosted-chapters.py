@@ -10,9 +10,13 @@ from __future__ import annotations
 import gzip
 import html
 import json
+import sys
 import time
 import urllib.request
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from save_webp import save_as_webp, webp_filename
 
 ROOT = Path(__file__).resolve().parents[1]
 FX_CACHE = Path("/tmp/fx-gremfoid")
@@ -68,12 +72,17 @@ def download(url: str, dest: Path) -> None:
     data = fetch_bytes(url)
     if not data:
         raise RuntimeError(f"empty download {url}")
-    dest.write_bytes(data)
+    tmp = dest.with_name(dest.name + ".download")
+    tmp.write_bytes(data)
+    try:
+        save_as_webp(tmp, dest)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def filename_from_url(url: str) -> str:
     name = url.rstrip("/").split("/")[-1].split("?")[0]
-    return name or "image.jpg"
+    return webp_filename(name, "image.webp")
 
 
 def looks_like_image(path: Path) -> bool:

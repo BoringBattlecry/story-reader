@@ -13,10 +13,14 @@ import binascii
 import gzip
 import html
 import json
+import sys
 import time
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from save_webp import save_as_webp, webp_filename
 
 ROOT = Path(__file__).resolve().parents[1]
 WATTPAD_CACHE = Path("/tmp/wattpad-legyarn")
@@ -80,7 +84,7 @@ def download(url: str, dest: Path) -> None:
 
 def filename_from_url(url: str) -> str:
     name = url.rstrip("/").split("/")[-1].split("?")[0]
-    return name or "image.jpg"
+    return webp_filename(name, "image.webp")
 
 
 def looks_like_image(path: Path) -> bool:
@@ -206,10 +210,10 @@ class WattpadConverter(HTMLParser):
                 if not looks_like_image(tmp):
                     tmp.unlink(missing_ok=True)
                     raise RuntimeError("not an image")
-                ext = image_extension(tmp, ".png")
-                saved_name = f"inline-{self.inline_count + 1:02d}{ext}"
+                saved_name = f"inline-{self.inline_count + 1:02d}.webp"
                 dest = self.image_dir / saved_name
-                tmp.replace(dest)
+                save_as_webp(tmp, dest)
+                tmp.unlink(missing_ok=True)
                 break
             except Exception as error:  # noqa: BLE001
                 last_error = error
@@ -413,8 +417,9 @@ def save_cover(url: str | None, image_dir: Path) -> str | None:
     if not looks_like_image(tmp):
         tmp.unlink(missing_ok=True)
         raise RuntimeError(f"cover is not an image: {url}")
-    name = f"cover{image_extension(tmp)}"
-    tmp.replace(image_dir / name)
+    name = "cover.webp"
+    save_as_webp(tmp, image_dir / name)
+    tmp.unlink(missing_ok=True)
     return name
 
 
@@ -494,12 +499,16 @@ def build_comics() -> list[dict]:
                 url = f"{url}?name=orig"
             raw_name = filename_from_url(photo["url"])
             dest = image_dir / raw_name
+            tmp = image_dir / f".download-{photo_index}-{raw_name}"
             try:
-                download(url, dest)
-                if not looks_like_image(dest):
-                    dest.unlink(missing_ok=True)
+                download(url, tmp)
+                if not looks_like_image(tmp):
+                    tmp.unlink(missing_ok=True)
                     raise RuntimeError("not an image")
+                save_as_webp(tmp, dest)
+                tmp.unlink(missing_ok=True)
             except Exception as error:  # noqa: BLE001
+                tmp.unlink(missing_ok=True)
                 missing.append(f"image {photo_index}: {error}")
                 continue
             if cover_name is None:
