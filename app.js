@@ -1604,7 +1604,8 @@
       "wattpad-nomdyplume-malfoids-from-another-world": true,
       "wattpad-nomdyplume-my-father-must-never-hear-about-this": true,
       "wattpad-nomdyplume-not-a-story-the-galleon-landed-on-tails": true,
-      "wattpad-nomdyplume-snake-charmer": true
+      "wattpad-nomdyplume-snake-charmer": true,
+      "dodgerwing-flirt-story": true
     };
     var hostedChapter = hostedSeries[active.id]
       ? el("a", {
