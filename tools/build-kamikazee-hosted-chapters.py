@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build hosted reading pages for Kamikazee's cartoon posts.
 
-Each cataloged cartoon keeps a local copy of every image in the original X
-post. Images are stored in the repository so the pages do not hotlink X.
+Images for this series live in BoringBattlecry/story-reader-media at the same
+relative path and are referenced by absolute URL. Commit each new image there
+and wait until it is live before merging the matching page in this repository.
 """
 
 from __future__ import annotations
@@ -10,8 +11,10 @@ from __future__ import annotations
 import argparse
 import html
 import json
-import shutil
+import os
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -19,9 +22,15 @@ from save_webp import save_as_webp, webp_filename
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://boringbattlecry.github.io/story-reader"
+MEDIA_BASE = "https://boringbattlecry.github.io/story-reader-media"
+SERIES_MEDIA_BASE = {
+    "kamikazeeai-art-cartoons": MEDIA_BASE,
+}
 AUTHOR = "Kamikazee"
 SERIES_ID = "kamikazeeai-art-cartoons"
 HANDLE = "kamikazeeai_art"
+MEDIA_CACHE = Path("/tmp/story-reader-media-kamikazee")
+USER_AGENT = "StoryReaderCheck/1.0"
 
 THEME_SCRIPT = """  <script>
     (function () {
@@ -102,6 +111,86 @@ def filename_from_url(url: str) -> str:
     return webp_filename(name, "image.webp")
 
 
+def series_media_base(series_id: str = SERIES_ID) -> str:
+    return SERIES_MEDIA_BASE[series_id]
+
+
+def media_image_url(chapter_id: str, name: str) -> str:
+    return f"{series_media_base()}/read/{chapter_id}/images/{webp_filename(name)}"
+
+
+def media_repo_root() -> Path | None:
+    env = os.environ.get("STORY_READER_MEDIA_ROOT")
+    candidates = []
+    if env:
+        candidates.append(Path(env))
+    candidates.append(ROOT.parent / "story-reader-media")
+    for path in candidates:
+        if path.is_dir():
+            return path
+    return None
+
+
+def fetch_media_bytes(url: str) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            if getattr(resp, "status", 200) != 200:
+                raise RuntimeError(f"{url} returned {resp.status}")
+            return resp.read()
+    except urllib.error.HTTPError as error:
+        raise RuntimeError(f"{url} returned {error.code}") from error
+
+
+def ensure_live_media(url: str) -> None:
+    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            status = getattr(resp, "status", 200)
+            if status != 200:
+                raise RuntimeError(f"{url} returned {status}")
+    except urllib.error.HTTPError as error:
+        if error.code in {403, 405, 501}:
+            fetch_media_bytes(url)
+            return
+        raise RuntimeError(
+            f"{url} is not live ({error.code}). Commit the image to "
+            "BoringBattlecry/story-reader-media and wait for GitHub Pages."
+        ) from error
+
+
+def local_media_image(chapter_id: str, name: str) -> Path | None:
+    filename = webp_filename(name)
+    roots = []
+    media_root = media_repo_root()
+    if media_root is not None:
+        roots.append(media_root)
+    roots.append(MEDIA_CACHE)
+    for root in roots:
+        for candidate in (root / "read" / chapter_id / "images" / filename, root / "read" / chapter_id / "images" / name):
+            if candidate.exists() and candidate.stat().st_size > 0:
+                return candidate
+    return None
+
+
+def ensure_media_image(chapter_id: str, name: str) -> Path:
+    filename = webp_filename(name)
+    found = local_media_image(chapter_id, filename)
+    if found is not None:
+        dest = found
+        if found.suffix.lower() != ".webp":
+            dest = MEDIA_CACHE / "read" / chapter_id / "images" / filename
+            save_as_webp(found, dest)
+        ensure_live_media(media_image_url(chapter_id, filename))
+        return dest
+    url = media_image_url(chapter_id, filename)
+    data = fetch_media_bytes(url)
+    dest = MEDIA_CACHE / "read" / chapter_id / "images" / filename
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(data)
+    return dest
+
+
 def page_html(
     *,
     series_id: str,
@@ -133,7 +222,7 @@ def page_html(
     meta = " · ".join(meta_bits)
     caption = chapter.get("caption") or ""
     caption_html = f'<p class="caption">{html.escape(caption)}</p>' if caption.strip() else ""
-    og_image = f"{SITE}/read/{chapter_id}/images/{og_image_name}" if og_image_name else f"{SITE}/assets/og-image.png"
+    og_image = media_image_url(chapter_id, og_image_name) if og_image_name else f"{SITE}/assets/og-image.png"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -224,8 +313,14 @@ def chapter_image_names(chapter: dict, image_dir: Path) -> list[str]:
 
 
 def copy_source_images(findings: dict, source_dir: Path) -> None:
+    media_root = media_repo_root()
+    if media_root is None:
+        raise SystemExit(
+            "Set STORY_READER_MEDIA_ROOT to a checkout of BoringBattlecry/story-reader-media. "
+            "Kamikazee images are committed there, not in this repository."
+        )
     for entry in findings["entries"]:
-        dest_dir = ROOT / "read" / entry["id"] / "images"
+        dest_dir = media_root / "read" / entry["id"] / "images"
         dest_dir.mkdir(parents=True, exist_ok=True)
         for name in entry["images"]:
             src = source_dir / name
@@ -241,7 +336,7 @@ def catalog_from_findings(findings: dict) -> dict:
     series_meta = findings["series"]
     chapters = []
     for entry in findings["entries"]:
-        local_images = [f"read/{entry['id']}/images/{name}" for name in entry["images"]]
+        local_images = [media_image_url(entry["id"], name) for name in entry["images"]]
         chapters.append(
             {
                 "id": entry["id"],
@@ -317,8 +412,9 @@ def build_cartoons() -> list[dict]:
     for index, chapter in enumerate(chapters):
         post_id = chapter["id"]
         page_dir = ROOT / "read" / post_id
-        image_dir = page_dir / "images"
-        image_dir.mkdir(parents=True, exist_ok=True)
+        page_dir.mkdir(parents=True, exist_ok=True)
+        media_root = media_repo_root()
+        image_dir = (media_root / "read" / post_id / "images") if media_root is not None else (MEDIA_CACHE / "read" / post_id / "images")
         names = chapter_image_names(chapter, image_dir)
         missing: list[str] = []
         figures = []
@@ -326,10 +422,12 @@ def build_cartoons() -> list[dict]:
         if not names:
             missing.append("post has no recoverable cartoon images")
         for photo_index, name in enumerate(names, 1):
-            dest = image_dir / webp_filename(name)
-            source = image_dir / name
-            if (not dest.exists() or dest.stat().st_size == 0) and source.exists() and source.stat().st_size > 0:
-                save_as_webp(source, dest)
+            dest_name = webp_filename(name)
+            try:
+                dest = ensure_media_image(post_id, dest_name)
+            except Exception as error:  # noqa: BLE001
+                missing.append(f"image {photo_index}: {error}")
+                continue
             if not dest.exists() or dest.stat().st_size == 0:
                 missing.append(f"image {photo_index}: missing {name}")
                 continue
@@ -345,7 +443,7 @@ def build_cartoons() -> list[dict]:
             alt = html.escape(f"{chapter['title']}, page {photo_index} of {len(names)}")
             figures.append(
                 '<figure class="story-figure">'
-                f'<img src="images/{html.escape(dest.name)}" alt="{alt}" '
+                f'<img src="{html.escape(media_image_url(post_id, dest.name))}" alt="{alt}" '
                 f'loading="lazy" decoding="async"{dims}>'
                 "</figure>"
             )
@@ -384,11 +482,18 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--findings", type=Path, help="Curated findings.json used to seed the catalog")
     parser.add_argument("--images", type=Path, help="Directory of local WebP files named in findings.json")
+    parser.add_argument(
+        "--media-root",
+        type=Path,
+        help="Checkout of BoringBattlecry/story-reader-media (or set STORY_READER_MEDIA_ROOT)",
+    )
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
+    if args.media_root:
+        os.environ["STORY_READER_MEDIA_ROOT"] = str(args.media_root)
     if args.findings:
         findings = json.loads(args.findings.read_text(encoding="utf-8"))
         if args.images:
