@@ -1161,6 +1161,63 @@ h1 {
   padding-bottom: 1.15rem;
 }
 
+.locked-section {
+  padding: 0.15rem 0 1.35rem;
+}
+
+.locked-section h2 {
+  margin: 0 0 0.7rem;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.locked-grid {
+  grid-template-columns: repeat(auto-fill, minmax(9.6rem, 11.2rem));
+}
+
+.locked-tile .locked-tile-visual {
+  position: relative;
+  overflow: visible;
+  margin-bottom: 0.7rem;
+  color: var(--accent);
+}
+
+.locked-tile-visual img {
+  border-radius: 50%;
+}
+
+.locked-tile-lock {
+  display: block;
+}
+
+.locked-tile-badge {
+  position: absolute;
+  right: -0.2rem;
+  bottom: -0.15rem;
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--accent);
+}
+
+.locked-tile-badge .locked-tile-lock {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.locked-series-note {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
 footer[lang="zh-Hans"] {
   width: min(40rem, calc(100% - 2rem));
   margin: 0 auto;
