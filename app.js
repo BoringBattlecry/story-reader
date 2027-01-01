@@ -1608,7 +1608,8 @@
       "dodgerwing-flirt-story": true,
       "wattpad-rickhfox-harry-potter-and-the-serpents-lessons": true,
       "wattpad-storyportaltech-dracaena-malfoy-and-the-pureblood-murders": true,
-      "wattpad-storyportaltech-dracaena-malfoy-and-the-magicians-diary": true
+      "wattpad-storyportaltech-dracaena-malfoy-and-the-magicians-diary": true,
+      "bsgoodwin82-the-road-called-alone": true
     };
     var hostedChapter = hostedSeries[active.id]
       ? el("a", {

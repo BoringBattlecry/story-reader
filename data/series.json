@@ -25499,6 +25499,47 @@
           "cover_url": "read/1671093965/images/story-cover.webp"
         }
       ]
+    },
+    {
+      "id": "bsgoodwin82-the-road-called-alone",
+      "title": "The Road Called Alone",
+      "author": "SpectralLight",
+      "author_handle": "@BSGoodwin82",
+      "author_url": "https://x.com/BSGoodwin82/articles",
+      "source_type": "x-articles",
+      "description": "A series of Malfoid (Harry Potter and Draconia Malfoy) narrative poems by SpectralLight (@BSGoodwin82) on X. It begins in the Forbidden Forest on the night Harry walks to his death, continues at Harry and Draconia's wedding, and ends with their quiet married life.",
+      "chapters": [
+        {
+          "id": "2135937450769801235",
+          "title": "The Road Called Alone",
+          "url": "https://x.com/BSGoodwin82/status/2135937450769801235",
+          "created_at": "2026-12-24T03:15:46.000Z",
+          "published_date": "2026-12-23",
+          "caption": "I've been thinking about this for a while now since this trend started. Years have passed since I wrote poems. Trying to pick it back up again. Hope you enjoy. This is the first in a series.\n#malfoid \n#malfoy \n#harrypotter \n#malfoygirl \n#malfoidxharry https://t.co/lCNzO7AADi",
+          "word_count": 418,
+          "cover_url": "read/2135937450769801235/images/cover.webp"
+        },
+        {
+          "id": "2137010803232440673",
+          "title": "The Aisle Called Ours",
+          "url": "https://x.com/BSGoodwin82/status/2137010803232440673",
+          "created_at": "2026-12-27T02:20:53.000Z",
+          "published_date": "2026-12-26",
+          "caption": "Moments in time make the best poems.\n\n#malfoid\n#harrypotter\n#malfoygirl\n#malfoidxharry https://t.co/rCvvo3fwgk",
+          "word_count": 567,
+          "cover_url": "read/2137010803232440673/images/cover.webp"
+        },
+        {
+          "id": "2138025295873487214",
+          "title": "The Everyday, Ordinary Amazing",
+          "url": "https://x.com/BSGoodwin82/status/2138025295873487214",
+          "created_at": "2026-12-29T21:32:07.000Z",
+          "published_date": "2026-12-29",
+          "caption": "Exploring the simpler things in life.\n\n#mafloid #MalfoidArt #DraconiaMalfoy #MalfoyGirl #malfoidposting #HarryPotter https://t.co/bH8f4cX7Hq",
+          "word_count": 393,
+          "cover_url": "read/2138025295873487214/images/cover.webp"
+        }
+      ]
     }
   ]
 }
