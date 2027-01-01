@@ -1606,7 +1606,9 @@
       "wattpad-nomdyplume-not-a-story-the-galleon-landed-on-tails": true,
       "wattpad-nomdyplume-snake-charmer": true,
       "dodgerwing-flirt-story": true,
-      "wattpad-rickhfox-harry-potter-and-the-serpents-lessons": true
+      "wattpad-rickhfox-harry-potter-and-the-serpents-lessons": true,
+      "wattpad-storyportaltech-dracaena-malfoy-and-the-pureblood-murders": true,
+      "wattpad-storyportaltech-dracaena-malfoy-and-the-magicians-diary": true
     };
     var hostedChapter = hostedSeries[active.id]
       ? el("a", {
